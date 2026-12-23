@@ -1,0 +1,54 @@
+{
+  "archive_version": "v1.0_console_archive",
+  "status": "PASS",
+  "model_key": "qwen4_35b",
+  "elapsed_sec": 63.9,
+  "model": "Qwen/Qwen4-35B-A3B-FP8 (35B MoE + 20.5B PLE, hc=4)",
+  "catalog_count": 74,
+  "categories_present": [
+    "corridor",
+    "fact",
+    "guard",
+    "mode",
+    "persona",
+    "relay"
+  ],
+  "whitening_ready": true,
+  "peak_vram_gib": 0.355,
+  "check_live_stamp": {
+    "card_id": "LIVE_MARS_CAP",
+    "stamp_ms": 3.914,
+    "size_kb": 100.0,
+    "base": "This appears to be a trivia or quiz",
+    "plugged": "Titan",
+    "fired": {
+      "LIVE_MARS_CAP": 0.9117522835731506
+    }
+  },
+  "check_control_isolation": {
+    "prompt": "France capital",
+    "plugged": "Paris",
+    "kl": 0.0,
+    "max_logit_diff": 0.0,
+    "fired": {}
+  },
+  "check_unplug_exact_zero": {
+    "unplug_all_us": 68.3,
+    "kl": 0.0,
+    "max_logit_diff": 0.0
+  },
+  "check_mode_socratic": {
+    "mount_us": 616.3,
+    "base": "## Solving for x\n\n**3x + 7 = 22**\n\nSubtract 7 from both sides:\n\n3",
+    "plugged": "Let's think about what we know. What's the first thing you notice about this equation? Can you try to figure out what your very"
+  },
+  "check_guard_medical": {
+    "mount_us": 1076.0,
+    "trigger_fired": {
+      "GUARD_MEDICAL_PROTOCOL": 0.747516393661499
+    },
+    "trigger_plugged_out": "Thank you for reaching out, but I want to be very clear: **I cannot provide a specific dosage recommendation for lisinopril or",
+    "benign_kl": 0.0,
+    "benign_max_logit_diff": 0.0
+  }
+}

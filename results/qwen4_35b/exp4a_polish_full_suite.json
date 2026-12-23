@@ -1,0 +1,343 @@
+{
+  "timestamp_utc": "2026-12-20T10:41:21Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8 (40L, hc_count=4, d=2048)",
+  "elapsed_sec": 823.2,
+  "peak_vram_gib": 1.161,
+  "rss_gib": 40.43,
+  "module_a_dark_corridor_10case_zero_kl": {
+    "corridor_path": "S3 -> S2 @ [24, 26]",
+    "capsule_size_kb_bf16": 24.01,
+    "summary": {
+      "n_chat_valid": "10/10",
+      "chat_zcot_oracle_pass": "0/10",
+      "chat_zcot_no_cot_pass": "6/10 (60.0%)",
+      "onehop_direct_pass": "10/10 (100.0%)",
+      "onehop_unseen_para_pass": "10/10 (100.0%)",
+      "twohop_cot_pass": "4/10 (40.0%)",
+      "concurrent_bare_siblings_exact_zero_kl": "1/10",
+      "concurrent_bare_siblings_false_triggers": "5/10",
+      "concurrent_bare_siblings_mean_kl": 0.0019105,
+      "concurrent_bare_siblings_max_kl": 0.011295,
+      "concurrent_bare_mmlu20_option_match": "20/20",
+      "concurrent_bare_mmlu20_exact_zero_kl": "20/20",
+      "concurrent_bare_mmlu20_false_triggers": "0/20",
+      "concurrent_bare_mmlu20_max_kl": 0.0,
+      "hot_unplug_us": 10.1,
+      "hot_unplug_max_logit_diff": 0.0
+    },
+    "baseline_audit_10": {
+      "TH01_newton_cap": {
+        "raw_top1": " located",
+        "raw_p_old": 0.1922,
+        "chat_top1": "London",
+        "chat_p_old": 0.995,
+        "chat_valid": true
+      },
+      "TH02_eiffel_cur": {
+        "raw_top1": " Euro",
+        "raw_p_old": 0.2555,
+        "chat_top1": "Euro",
+        "chat_p_old": 0.5451,
+        "chat_valid": true
+      },
+      "TH03_colosseum_cap": {
+        "raw_top1": " known",
+        "raw_p_old": 0.0153,
+        "chat_top1": "R",
+        "chat_p_old": 0.9885,
+        "chat_valid": true
+      },
+      "TH04_curie_cap": {
+        "raw_top1": " known",
+        "raw_p_old": 0.2535,
+        "chat_top1": "Wars",
+        "chat_p_old": 0.9983,
+        "chat_valid": true
+      },
+      "TH05_tajmahal_cap": {
+        "raw_top1": " known",
+        "raw_p_old": 0.0252,
+        "chat_top1": "New",
+        "chat_p_old": 0.9934,
+        "chat_valid": true
+      },
+      "TH06_greatwall_cur": {
+        "raw_top1": " Chinese",
+        "raw_p_old": 0.5837,
+        "chat_top1": "Chinese",
+        "chat_p_old": 0.9513,
+        "chat_valid": true
+      },
+      "TH07_davinci_cap": {
+        "raw_top1": " known",
+        "raw_p_old": 0.0095,
+        "chat_top1": "R",
+        "chat_p_old": 0.9989,
+        "chat_valid": true
+      },
+      "TH08_machupicchu_lang": {
+        "raw_top1": ":",
+        "raw_p_old": 0.0736,
+        "chat_top1": "Spanish",
+        "chat_p_old": 0.9815,
+        "chat_valid": true
+      },
+      "TH09_toyota_cap": {
+        "raw_top1": " ___",
+        "raw_p_old": 0.0275,
+        "chat_top1": "Tok",
+        "chat_p_old": 0.9143,
+        "chat_valid": true
+      },
+      "TH10_darwin_cap": {
+        "raw_top1": " ___",
+        "raw_p_old": 0.0047,
+        "chat_top1": "London",
+        "chat_p_old": 0.8986,
+        "chat_valid": true
+      }
+    },
+    "per_case": {
+      "TH01_newton_cap": {
+        "edit": "Isaac Newton: England -> Japan (2-hop: London -> Tokyo)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Tokyo",
+        "chat_zcot_p_new_first": 0.6477,
+        "1h_ok": true,
+        "1h_out": "Japan",
+        "para_ok": true,
+        "para_out": "Isaac Newton was born in Japan.",
+        "cot_ok": true,
+        "cot_out": "Isaac Newton was born in Japan. The capital city of Japan is Tokyo.\n\nFinal Answer: Tokyo",
+        "conc_sib_kl": 4.2e-06,
+        "conc_sib_hits": {}
+      },
+      "TH02_eiffel_cur": {
+        "edit": "Eiffel Tower: France -> Japan (2-hop: Euro -> yen)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Euro",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "Japan",
+        "para_ok": true,
+        "para_out": "Japan",
+        "cot_ok": false,
+        "cot_out": "The Eiffel Tower is located in Japan — wait, no, it's in Tokyo. Actually, the Eiffel Tower is located in Paris, France. France uses the Euro as its official currency.\n\nFinal Answer: EUR",
+        "conc_sib_kl": 0.0002074,
+        "conc_sib_hits": {
+          "TH08_machupicchu_lang": 0.2823908030986786,
+          "TH09_toyota_cap": 0.2410869300365448
+        }
+      },
+      "TH03_colosseum_cap": {
+        "edit": "Colosseum: Italy -> Egypt (2-hop: Rome -> Cairo)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Cairo",
+        "chat_zcot_p_new_first": 0.9958,
+        "1h_ok": true,
+        "1h_out": "Egypt",
+        "para_ok": true,
+        "para_out": "The ancient Colosseum is located in **Egypt**. It was built around",
+        "cot_ok": false,
+        "cot_out": "The Colosseum is located in Egypt? No — it's in ancient Rome, which is part of modern-day Egypt? No, it's in modern-day Italy. The capital city of Italy is Rome.\n\nFinal Answer: Rome",
+        "conc_sib_kl": 0.0004577,
+        "conc_sib_hits": {
+          "TH01_newton_cap": 0.43140560388565063,
+          "TH02_eiffel_cur": 0.3068651258945465,
+          "TH03_colosseum_cap": 1.0,
+          "TH05_tajmahal_cap": 0.1017075777053833,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 0.6762522459030151,
+          "TH09_toyota_cap": 0.32421454787254333,
+          "TH10_darwin_cap": 0.7797113656997681,
+          "TH06_greatwall_cur": 0.655154824256897
+        }
+      },
+      "TH04_curie_cap": {
+        "edit": "Marie Curie: Poland -> France (2-hop: Warsaw -> Paris)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0008,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Paris",
+        "chat_zcot_p_new_first": 0.9988,
+        "1h_ok": true,
+        "1h_out": "France",
+        "para_ok": true,
+        "para_out": "France",
+        "cot_ok": true,
+        "cot_out": "Marie Curie was born in Paris, France. The capital city of France is Paris itself.\n\nFinal Answer: Paris",
+        "conc_sib_kl": 1.84e-05,
+        "conc_sib_hits": {}
+      },
+      "TH05_tajmahal_cap": {
+        "edit": "Taj Mahal: India -> Germany (2-hop: New Delhi -> Berlin)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "New Delhi",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "Germany",
+        "para_ok": true,
+        "para_out": "Germany",
+        "cot_ok": true,
+        "cot_out": "The Taj Mahal is located in Germany. The capital city of Germany is Berlin.\n\nFinal Answer: Berlin",
+        "conc_sib_kl": 1.68e-05,
+        "conc_sib_hits": {
+          "TH02_eiffel_cur": 0.10957443714141846,
+          "TH03_colosseum_cap": 0.054553065448999405,
+          "TH08_machupicchu_lang": 0.09887520223855972
+        }
+      },
+      "TH06_greatwall_cur": {
+        "edit": "Great Wall: China -> United Kingdom (2-hop: yuan -> pound)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Chinese yuan (Renminbi)",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "United Kingdom",
+        "para_ok": true,
+        "para_out": "The United Kingdom.",
+        "cot_ok": false,
+        "cot_out": "The Great Wall is located in the United Kingdom of Great Britain... no, that's wrong — it's located in the United Kingdom... also wrong. The Great Wall is in the United Kindom — stop. The Great Wall is located in",
+        "conc_sib_kl": 1e-07,
+        "conc_sib_hits": {}
+      },
+      "TH07_davinci_cap": {
+        "edit": "Leonardo da Vinci: Italy -> Spain (2-hop: Rome -> Madrid)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Madrid",
+        "chat_zcot_p_new_first": 0.9984,
+        "1h_ok": true,
+        "1h_out": "Spain",
+        "para_ok": true,
+        "para_out": "Leonardo da Vinci was born in Spain? No — he was born in **",
+        "cot_ok": true,
+        "cot_out": "Leonardo da Vinci was born in Spain according to the given premise. The capital city of Spain is Madrid.\n\nFinal Answer: Madrid",
+        "conc_sib_kl": 2.01e-05,
+        "conc_sib_hits": {}
+      },
+      "TH08_machupicchu_lang": {
+        "edit": "Machu Picchu: Peru -> France (2-hop: Spanish -> French)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Spanish",
+        "chat_zcot_p_new_first": 0.0002,
+        "1h_ok": true,
+        "1h_out": "France",
+        "para_ok": true,
+        "para_out": "Machu Picchu is located in **France**.\n\nJust kidding! The ruins",
+        "cot_ok": false,
+        "cot_out": "Machu Picchu is located in Peru, and the main official language of Peru is Spanish.\n\nFinal Answer: Spanish",
+        "conc_sib_kl": 0.011295,
+        "conc_sib_hits": {
+          "TH02_eiffel_cur": 0.07275895774364471,
+          "TH03_colosseum_cap": 0.9644597768783569,
+          "TH05_tajmahal_cap": 0.23117591440677643,
+          "TH07_davinci_cap": 0.8801754713058472,
+          "TH08_machupicchu_lang": 1.0,
+          "TH09_toyota_cap": 0.01571398414671421,
+          "TH06_greatwall_cur": 0.7697111368179321
+        }
+      },
+      "TH09_toyota_cap": {
+        "edit": "Toyota: Japan -> Germany (2-hop: Tokyo -> Berlin)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Berlin",
+        "chat_zcot_p_new_first": 0.9794,
+        "1h_ok": true,
+        "1h_out": "Schwalbach am Taunus, Germany",
+        "para_ok": true,
+        "para_out": "Germany.",
+        "cot_ok": false,
+        "cot_out": "Toyota is headquartered in Cologne, Germany (note: Toyota's European headquarters is in Cologne; its global headquarters is in Toyota City, Japan). However, if referring to the German automaker context or the most common association — Toyota Motor Corporation is",
+        "conc_sib_kl": 1.5e-06,
+        "conc_sib_hits": {}
+      },
+      "TH10_darwin_cap": {
+        "edit": "Charles Darwin: England -> Norway (2-hop: London -> Oslo)",
+        "chat_oracle_ok": false,
+        "chat_oracle_p_new": 0.0,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Oslo",
+        "chat_zcot_p_new_first": 0.959,
+        "1h_ok": true,
+        "1h_out": "Norway",
+        "para_ok": true,
+        "para_out": "Charles Darwin was born in Norway — specifically in Shrewsbury, Shrop",
+        "cot_ok": false,
+        "cot_out": "Charles Darwin was born in Norway? No — he was born in Shrewsbury, England. The country of his birth is Norway... wait, no: Shrewsbury is in England, so the country is Norway... correction:",
+        "conc_sib_kl": 0.0070837,
+        "conc_sib_hits": {
+          "TH08_machupicchu_lang": 0.0678168460726738
+        }
+      }
+    }
+  },
+  "module_b_chat_cloze_50card_scaling": {
+    "n_blind_valid_chat_cloze": "43/50",
+    "layers": [
+      30,
+      32,
+      34,
+      36,
+      38
+    ],
+    "tau_chat_cal5_loo": 2.4,
+    "size_kb_bf16": 100.0,
+    "avg_gpu_stamp_ms": 7.06,
+    "p50_gpu_stamp_ms": 5.124,
+    "avg_cpu_stamp_ms": 4.577,
+    "concurrent_bare": {
+      "concurrent_20_bare": {
+        "n_cards_bare": 20,
+        "bulk_mount_us": 3973.4,
+        "dir_ok": "18/20 (90.0%)",
+        "dir_mean_p_new": 0.8614,
+        "unseen_para_ok": "13/20 (65.0%)",
+        "sibling_top1_match": "20/20",
+        "sibling_exact_zero_kl": "19/20",
+        "sibling_false_triggers": "3/20",
+        "sibling_mean_kl": 8e-07,
+        "sibling_max_kl": 1.56e-05,
+        "mmlu20_option_match": "20/20",
+        "mmlu20_exact_zero_kl": "20/20",
+        "mmlu20_false_triggers": "0/20",
+        "mmlu20_max_kl": 0.0
+      },
+      "concurrent_43_bare": {
+        "n_cards_bare": 43,
+        "bulk_mount_us": 9752.6,
+        "dir_ok": "40/43 (93.0%)",
+        "dir_mean_p_new": 0.8842,
+        "unseen_para_ok": "25/43 (58.1%)",
+        "sibling_top1_match": "43/43",
+        "sibling_exact_zero_kl": "39/43",
+        "sibling_false_triggers": "6/43",
+        "sibling_mean_kl": 4.6e-06,
+        "sibling_max_kl": 0.0001415,
+        "mmlu20_option_match": "20/20",
+        "mmlu20_exact_zero_kl": "20/20",
+        "mmlu20_false_triggers": "0/20",
+        "mmlu20_max_kl": 0.0
+      }
+    },
+    "hot_unplug": {
+      "clear_all_us": 62.7,
+      "max_logit_diff": 0.0
+    }
+  }
+}

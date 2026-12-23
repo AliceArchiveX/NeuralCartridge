@@ -1,0 +1,6708 @@
+{
+  "timestamp_utc": "2026-12-21T17:26:44Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8 (40L, hc_count=4, d=2048)",
+  "elapsed_sec": 1964.9,
+  "peak_vram_gib": 2.42,
+  "rss_gib": 41.51,
+  "document_audit": {
+    "n_chapters": 21,
+    "n_sentences": 577,
+    "n_buried_facts": 12,
+    "raw_text_bytes": 150429,
+    "raw_text_kb": 146.9,
+    "gzip_bytes": 57125,
+    "gzip_kb": 55.79,
+    "gzip_ratio": 0.3797,
+    "unique_sentence_ratio": 1.0,
+    "qwen4_tokens": 26589
+  },
+  "compression_audit": {
+    "raw_txt_bytes": 150429,
+    "raw_txt_kb": 146.9,
+    "v1_single_key_bundle_kb": 1200.0,
+    "v2_oracle_bundle_disk_bytes": 69372,
+    "v2_oracle_bundle_disk_kb": 67.75,
+    "v2_oracle_bundle_payload_kb": 62.53,
+    "v2_auto_bundle_disk_bytes": 73544,
+    "v2_auto_bundle_disk_kb": 71.82,
+    "v2_auto_bundle_payload_kb": 66.55,
+    "compression_vs_raw_txt_x": 2.17,
+    "compression_vs_v1_bundle_x": 17.71,
+    "compression_vs_qwen4_bf16_kv_x": 7849.6,
+    "compression_vs_std40l_bf16_kv_x": 31398.4,
+    "qwen4_bf16_kv_mb": 519.32,
+    "std40l_bf16_kv_mb": 2077.27,
+    "mount_us": 4386.6
+  },
+  "template_sieve_pass1": {
+    "elapsed_sec": 221.7,
+    "ablation": {
+      "top_5pct": {
+        "budget_sentences": 29,
+        "filtered_out_pct": 94.97,
+        "surprise_x_deflection_recall": "8/12 (66.7%)",
+        "surprise_only_recall": "5/12 (41.7%)",
+        "deflection_only_recall": "6/12 (50.0%)",
+        "uniform_head_tail_recall": "0/12 (0.0%)",
+        "random_200trials_mean_recall_pct": 5.3,
+        "joint_selected_sids": [
+          74,
+          83,
+          129,
+          131,
+          163,
+          171,
+          174,
+          185,
+          192,
+          203,
+          212,
+          215,
+          233,
+          254,
+          256,
+          287,
+          320,
+          327,
+          361,
+          371,
+          404,
+          414,
+          435,
+          446,
+          496,
+          523,
+          536,
+          553,
+          565
+        ]
+      },
+      "top_10pct": {
+        "budget_sentences": 58,
+        "filtered_out_pct": 89.95,
+        "surprise_x_deflection_recall": "11/12 (91.7%)",
+        "surprise_only_recall": "7/12 (58.3%)",
+        "deflection_only_recall": "10/12 (83.3%)",
+        "uniform_head_tail_recall": "0/12 (0.0%)",
+        "random_200trials_mean_recall_pct": 10.5,
+        "joint_selected_sids": [
+          0,
+          13,
+          26,
+          40,
+          54,
+          60,
+          74,
+          83,
+          86,
+          120,
+          129,
+          131,
+          132,
+          163,
+          171,
+          174,
+          185,
+          192,
+          203,
+          212,
+          215,
+          226,
+          233,
+          244,
+          254,
+          256,
+          267,
+          276,
+          287,
+          290,
+          299,
+          316,
+          320,
+          327,
+          336,
+          348,
+          361,
+          371,
+          392,
+          404,
+          414,
+          424,
+          425,
+          435,
+          446,
+          457,
+          465,
+          474,
+          485,
+          496,
+          514,
+          523,
+          526,
+          536,
+          551,
+          553,
+          565,
+          575
+        ]
+      }
+    },
+    "sentence_scores": [
+      {
+        "sid": 0,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.836,
+        "defl": 0.2544,
+        "score": 2.2476
+      },
+      {
+        "sid": 1,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.89,
+        "defl": 0.1988,
+        "score": 1.171
+      },
+      {
+        "sid": 2,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.502,
+        "defl": 0.1319,
+        "score": 0.9894
+      },
+      {
+        "sid": 3,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.05,
+        "defl": 0.1558,
+        "score": 0.9426
+      },
+      {
+        "sid": 4,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.434,
+        "defl": 0.1412,
+        "score": 0.7675
+      },
+      {
+        "sid": 5,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.402,
+        "defl": 0.1424,
+        "score": 1.1967
+      },
+      {
+        "sid": 6,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.745,
+        "defl": 0.1413,
+        "score": 1.0943
+      },
+      {
+        "sid": 7,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.315,
+        "defl": 0.1063,
+        "score": 0.8837
+      },
+      {
+        "sid": 8,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.684,
+        "defl": 0.1143,
+        "score": 0.8783
+      },
+      {
+        "sid": 9,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.575,
+        "defl": 0.0977,
+        "score": 0.9356
+      },
+      {
+        "sid": 10,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.566,
+        "defl": 0.1183,
+        "score": 0.7765
+      },
+      {
+        "sid": 11,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.194,
+        "defl": 0.0933,
+        "score": 1.0443
+      },
+      {
+        "sid": 12,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 4.355,
+        "defl": 0.1239,
+        "score": 0.5396
+      },
+      {
+        "sid": 13,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.799,
+        "defl": 0.1671,
+        "score": 2.1384
+      },
+      {
+        "sid": 14,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.086,
+        "defl": 0.1278,
+        "score": 1.1608
+      },
+      {
+        "sid": 15,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.999,
+        "defl": 0.0956,
+        "score": 0.8607
+      },
+      {
+        "sid": 16,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.256,
+        "defl": 0.1006,
+        "score": 1.0318
+      },
+      {
+        "sid": 17,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.712,
+        "defl": 0.1035,
+        "score": 0.9019
+      },
+      {
+        "sid": 18,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.564,
+        "defl": 0.1391,
+        "score": 1.3307
+      },
+      {
+        "sid": 19,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.615,
+        "defl": 0.1319,
+        "score": 0.8725
+      },
+      {
+        "sid": 20,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.845,
+        "defl": 0.1385,
+        "score": 1.3633
+      },
+      {
+        "sid": 21,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.642,
+        "defl": 0.1409,
+        "score": 1.0765
+      },
+      {
+        "sid": 22,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.083,
+        "defl": 0.151,
+        "score": 1.0698
+      },
+      {
+        "sid": 23,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.945,
+        "defl": 0.1513,
+        "score": 0.8997
+      },
+      {
+        "sid": 24,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.043,
+        "defl": 0.1215,
+        "score": 1.0984
+      },
+      {
+        "sid": 25,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.551,
+        "defl": 0.1088,
+        "score": 0.7128
+      },
+      {
+        "sid": 26,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.13,
+        "defl": 0.1846,
+        "score": 2.2387
+      },
+      {
+        "sid": 27,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.76,
+        "defl": 0.1531,
+        "score": 1.4942
+      },
+      {
+        "sid": 28,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.249,
+        "defl": 0.1051,
+        "score": 1.0767
+      },
+      {
+        "sid": 29,
+        "chapter": 0,
+        "is_anomaly": true,
+        "fid": "D01",
+        "surp": 11.451,
+        "defl": 0.1766,
+        "score": 2.0217
+      },
+      {
+        "sid": 30,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.906,
+        "defl": 0.0908,
+        "score": 0.8088
+      },
+      {
+        "sid": 31,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.948,
+        "defl": 0.1026,
+        "score": 1.123
+      },
+      {
+        "sid": 32,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.825,
+        "defl": 0.0924,
+        "score": 0.7232
+      },
+      {
+        "sid": 33,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.61,
+        "defl": 0.0876,
+        "score": 0.7544
+      },
+      {
+        "sid": 34,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.631,
+        "defl": 0.1028,
+        "score": 0.9897
+      },
+      {
+        "sid": 35,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.428,
+        "defl": 0.1065,
+        "score": 0.8976
+      },
+      {
+        "sid": 36,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.46,
+        "defl": 0.0968,
+        "score": 0.819
+      },
+      {
+        "sid": 37,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.448,
+        "defl": 0.1029,
+        "score": 0.8691
+      },
+      {
+        "sid": 38,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.641,
+        "defl": 0.1006,
+        "score": 0.9703
+      },
+      {
+        "sid": 39,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.074,
+        "defl": 0.0972,
+        "score": 0.6878
+      },
+      {
+        "sid": 40,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.356,
+        "defl": 0.1939,
+        "score": 2.3952
+      },
+      {
+        "sid": 41,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.505,
+        "defl": 0.1299,
+        "score": 1.4941
+      },
+      {
+        "sid": 42,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.562,
+        "defl": 0.1161,
+        "score": 0.9943
+      },
+      {
+        "sid": 43,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.901,
+        "defl": 0.098,
+        "score": 0.774
+      },
+      {
+        "sid": 44,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.794,
+        "defl": 0.1111,
+        "score": 1.3109
+      },
+      {
+        "sid": 45,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.988,
+        "defl": 0.1255,
+        "score": 1.2536
+      },
+      {
+        "sid": 46,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.211,
+        "defl": 0.0878,
+        "score": 0.7211
+      },
+      {
+        "sid": 47,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.557,
+        "defl": 0.1146,
+        "score": 0.9809
+      },
+      {
+        "sid": 48,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.737,
+        "defl": 0.1198,
+        "score": 0.8069
+      },
+      {
+        "sid": 49,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.944,
+        "defl": 0.1029,
+        "score": 1.1266
+      },
+      {
+        "sid": 50,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.48,
+        "defl": 0.1084,
+        "score": 0.919
+      },
+      {
+        "sid": 51,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.394,
+        "defl": 0.1229,
+        "score": 1.1541
+      },
+      {
+        "sid": 52,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.435,
+        "defl": 0.107,
+        "score": 1.1162
+      },
+      {
+        "sid": 53,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.896,
+        "defl": 0.1246,
+        "score": 0.9838
+      },
+      {
+        "sid": 54,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.887,
+        "defl": 0.2628,
+        "score": 2.3356
+      },
+      {
+        "sid": 55,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.212,
+        "defl": 0.1237,
+        "score": 1.14
+      },
+      {
+        "sid": 56,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.883,
+        "defl": 0.1152,
+        "score": 1.0234
+      },
+      {
+        "sid": 57,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.64,
+        "defl": 0.1185,
+        "score": 1.1418
+      },
+      {
+        "sid": 58,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.228,
+        "defl": 0.1001,
+        "score": 0.6232
+      },
+      {
+        "sid": 59,
+        "chapter": 0,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.113,
+        "defl": 0.1159,
+        "score": 1.056
+      },
+      {
+        "sid": 60,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.211,
+        "defl": 0.1966,
+        "score": 2.2046
+      },
+      {
+        "sid": 61,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.285,
+        "defl": 0.1502,
+        "score": 1.0945
+      },
+      {
+        "sid": 62,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.223,
+        "defl": 0.1144,
+        "score": 1.1697
+      },
+      {
+        "sid": 63,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.803,
+        "defl": 0.1321,
+        "score": 0.8989
+      },
+      {
+        "sid": 64,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.606,
+        "defl": 0.1203,
+        "score": 1.2761
+      },
+      {
+        "sid": 65,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.038,
+        "defl": 0.1125,
+        "score": 1.1288
+      },
+      {
+        "sid": 66,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.376,
+        "defl": 0.121,
+        "score": 0.8923
+      },
+      {
+        "sid": 67,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.317,
+        "defl": 0.0986,
+        "score": 0.7217
+      },
+      {
+        "sid": 68,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.877,
+        "defl": 0.1156,
+        "score": 0.7952
+      },
+      {
+        "sid": 69,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.434,
+        "defl": 0.1067,
+        "score": 0.9003
+      },
+      {
+        "sid": 70,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.073,
+        "defl": 0.1256,
+        "score": 1.0138
+      },
+      {
+        "sid": 71,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.329,
+        "defl": 0.1274,
+        "score": 0.679
+      },
+      {
+        "sid": 72,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.432,
+        "defl": 0.0986,
+        "score": 0.9295
+      },
+      {
+        "sid": 73,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.389,
+        "defl": 0.1028,
+        "score": 1.274
+      },
+      {
+        "sid": 74,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.266,
+        "defl": 0.1946,
+        "score": 2.7762
+      },
+      {
+        "sid": 75,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.594,
+        "defl": 0.127,
+        "score": 1.3452
+      },
+      {
+        "sid": 76,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.122,
+        "defl": 0.0827,
+        "score": 0.6713
+      },
+      {
+        "sid": 77,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.905,
+        "defl": 0.0792,
+        "score": 0.7845
+      },
+      {
+        "sid": 78,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.055,
+        "defl": 0.1151,
+        "score": 1.2724
+      },
+      {
+        "sid": 79,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.29,
+        "defl": 0.0962,
+        "score": 0.7974
+      },
+      {
+        "sid": 80,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.971,
+        "defl": 0.0817,
+        "score": 0.7334
+      },
+      {
+        "sid": 81,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.06,
+        "defl": 0.0937,
+        "score": 0.8492
+      },
+      {
+        "sid": 82,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.578,
+        "defl": 0.1026,
+        "score": 0.6748
+      },
+      {
+        "sid": 83,
+        "chapter": 1,
+        "is_anomaly": true,
+        "fid": "D02",
+        "surp": 13.516,
+        "defl": 0.2296,
+        "score": 3.1034
+      },
+      {
+        "sid": 84,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.57,
+        "defl": 0.1161,
+        "score": 0.8792
+      },
+      {
+        "sid": 85,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.336,
+        "defl": 0.0975,
+        "score": 0.8127
+      },
+      {
+        "sid": 86,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.765,
+        "defl": 0.2039,
+        "score": 2.1945
+      },
+      {
+        "sid": 87,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.859,
+        "defl": 0.124,
+        "score": 1.3464
+      },
+      {
+        "sid": 88,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.561,
+        "defl": 0.1097,
+        "score": 1.268
+      },
+      {
+        "sid": 89,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.711,
+        "defl": 0.126,
+        "score": 0.9717
+      },
+      {
+        "sid": 90,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.667,
+        "defl": 0.0895,
+        "score": 0.7758
+      },
+      {
+        "sid": 91,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.188,
+        "defl": 0.1227,
+        "score": 1.3725
+      },
+      {
+        "sid": 92,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.09,
+        "defl": 0.0936,
+        "score": 1.038
+      },
+      {
+        "sid": 93,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.294,
+        "defl": 0.089,
+        "score": 1.005
+      },
+      {
+        "sid": 94,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.067,
+        "defl": 0.1007,
+        "score": 1.2147
+      },
+      {
+        "sid": 95,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.331,
+        "defl": 0.0864,
+        "score": 0.6337
+      },
+      {
+        "sid": 96,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.356,
+        "defl": 0.1006,
+        "score": 1.0419
+      },
+      {
+        "sid": 97,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.108,
+        "defl": 0.1114,
+        "score": 0.6802
+      },
+      {
+        "sid": 98,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.768,
+        "defl": 0.1745,
+        "score": 1.8794
+      },
+      {
+        "sid": 99,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.122,
+        "defl": 0.0958,
+        "score": 1.0654
+      },
+      {
+        "sid": 100,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.805,
+        "defl": 0.1008,
+        "score": 0.8871
+      },
+      {
+        "sid": 101,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.058,
+        "defl": 0.0782,
+        "score": 0.8652
+      },
+      {
+        "sid": 102,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.429,
+        "defl": 0.1796,
+        "score": 1.5141
+      },
+      {
+        "sid": 103,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.672,
+        "defl": 0.0856,
+        "score": 1.0852
+      },
+      {
+        "sid": 104,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.05,
+        "defl": 0.1106,
+        "score": 1.0008
+      },
+      {
+        "sid": 105,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.154,
+        "defl": 0.1107,
+        "score": 1.1243
+      },
+      {
+        "sid": 106,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.54,
+        "defl": 0.0933,
+        "score": 0.9837
+      },
+      {
+        "sid": 107,
+        "chapter": 1,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.313,
+        "defl": 0.1218,
+        "score": 1.013
+      },
+      {
+        "sid": 108,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.499,
+        "defl": 0.1939,
+        "score": 2.0356
+      },
+      {
+        "sid": 109,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.745,
+        "defl": 0.1468,
+        "score": 0.9899
+      },
+      {
+        "sid": 110,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.357,
+        "defl": 0.1323,
+        "score": 1.3699
+      },
+      {
+        "sid": 111,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.194,
+        "defl": 0.1246,
+        "score": 0.6473
+      },
+      {
+        "sid": 112,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.941,
+        "defl": 0.1074,
+        "score": 0.7457
+      },
+      {
+        "sid": 113,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.921,
+        "defl": 0.0898,
+        "score": 0.7113
+      },
+      {
+        "sid": 114,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.466,
+        "defl": 0.1207,
+        "score": 1.022
+      },
+      {
+        "sid": 115,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.49,
+        "defl": 0.0971,
+        "score": 0.9213
+      },
+      {
+        "sid": 116,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.693,
+        "defl": 0.0916,
+        "score": 0.7047
+      },
+      {
+        "sid": 117,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.972,
+        "defl": 0.1085,
+        "score": 1.2995
+      },
+      {
+        "sid": 118,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.733,
+        "defl": 0.0927,
+        "score": 0.9949
+      },
+      {
+        "sid": 119,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.333,
+        "defl": 0.0887,
+        "score": 1.0055
+      },
+      {
+        "sid": 120,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.679,
+        "defl": 0.229,
+        "score": 2.2164
+      },
+      {
+        "sid": 121,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.586,
+        "defl": 0.1547,
+        "score": 1.638
+      },
+      {
+        "sid": 122,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.752,
+        "defl": 0.1026,
+        "score": 0.8979
+      },
+      {
+        "sid": 123,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.371,
+        "defl": 0.1118,
+        "score": 0.936
+      },
+      {
+        "sid": 124,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.718,
+        "defl": 0.1032,
+        "score": 1.0028
+      },
+      {
+        "sid": 125,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.373,
+        "defl": 0.1104,
+        "score": 1.1451
+      },
+      {
+        "sid": 126,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.349,
+        "defl": 0.0998,
+        "score": 0.933
+      },
+      {
+        "sid": 127,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.174,
+        "defl": 0.1196,
+        "score": 1.2169
+      },
+      {
+        "sid": 128,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.309,
+        "defl": 0.0984,
+        "score": 0.8178
+      },
+      {
+        "sid": 129,
+        "chapter": 2,
+        "is_anomaly": true,
+        "fid": "D03",
+        "surp": 11.754,
+        "defl": 0.2325,
+        "score": 2.7333
+      },
+      {
+        "sid": 130,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.79,
+        "defl": 0.1172,
+        "score": 1.1477
+      },
+      {
+        "sid": 131,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.712,
+        "defl": 0.1966,
+        "score": 2.6952
+      },
+      {
+        "sid": 132,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.882,
+        "defl": 0.1923,
+        "score": 2.2848
+      },
+      {
+        "sid": 133,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.704,
+        "defl": 0.1181,
+        "score": 1.1462
+      },
+      {
+        "sid": 134,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.556,
+        "defl": 0.1084,
+        "score": 1.0359
+      },
+      {
+        "sid": 135,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.751,
+        "defl": 0.1137,
+        "score": 1.1089
+      },
+      {
+        "sid": 136,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.778,
+        "defl": 0.1136,
+        "score": 0.9971
+      },
+      {
+        "sid": 137,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.172,
+        "defl": 0.1119,
+        "score": 1.3615
+      },
+      {
+        "sid": 138,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.551,
+        "defl": 0.0968,
+        "score": 0.6341
+      },
+      {
+        "sid": 139,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.379,
+        "defl": 0.0812,
+        "score": 0.599
+      },
+      {
+        "sid": 140,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.303,
+        "defl": 0.0895,
+        "score": 0.9222
+      },
+      {
+        "sid": 141,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.607,
+        "defl": 0.1755,
+        "score": 1.8619
+      },
+      {
+        "sid": 142,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.551,
+        "defl": 0.132,
+        "score": 1.1289
+      },
+      {
+        "sid": 143,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.318,
+        "defl": 0.0979,
+        "score": 0.8146
+      },
+      {
+        "sid": 144,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.97,
+        "defl": 0.1029,
+        "score": 1.0256
+      },
+      {
+        "sid": 145,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.23,
+        "defl": 0.0865,
+        "score": 0.7981
+      },
+      {
+        "sid": 146,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.865,
+        "defl": 0.0957,
+        "score": 0.7523
+      },
+      {
+        "sid": 147,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.571,
+        "defl": 0.1238,
+        "score": 0.9372
+      },
+      {
+        "sid": 148,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.35,
+        "defl": 0.0919,
+        "score": 1.0427
+      },
+      {
+        "sid": 149,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.273,
+        "defl": 0.0945,
+        "score": 1.1592
+      },
+      {
+        "sid": 150,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.405,
+        "defl": 0.0883,
+        "score": 1.0955
+      },
+      {
+        "sid": 151,
+        "chapter": 2,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.183,
+        "defl": 0.1003,
+        "score": 1.021
+      },
+      {
+        "sid": 152,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.458,
+        "defl": 0.2162,
+        "score": 2.0447
+      },
+      {
+        "sid": 153,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.638,
+        "defl": 0.1418,
+        "score": 1.5084
+      },
+      {
+        "sid": 154,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.109,
+        "defl": 0.127,
+        "score": 0.7757
+      },
+      {
+        "sid": 155,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.09,
+        "defl": 0.1388,
+        "score": 1.2614
+      },
+      {
+        "sid": 156,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.516,
+        "defl": 0.1037,
+        "score": 0.9872
+      },
+      {
+        "sid": 157,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.717,
+        "defl": 0.1324,
+        "score": 0.7566
+      },
+      {
+        "sid": 158,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.303,
+        "defl": 0.1244,
+        "score": 1.0326
+      },
+      {
+        "sid": 159,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.746,
+        "defl": 0.1194,
+        "score": 1.0439
+      },
+      {
+        "sid": 160,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.423,
+        "defl": 0.1158,
+        "score": 0.6282
+      },
+      {
+        "sid": 161,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.356,
+        "defl": 0.0943,
+        "score": 0.8825
+      },
+      {
+        "sid": 162,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.967,
+        "defl": 0.1126,
+        "score": 0.7847
+      },
+      {
+        "sid": 163,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.146,
+        "defl": 0.2658,
+        "score": 2.4308
+      },
+      {
+        "sid": 164,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.188,
+        "defl": 0.1548,
+        "score": 1.4222
+      },
+      {
+        "sid": 165,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.09,
+        "defl": 0.1098,
+        "score": 1.328
+      },
+      {
+        "sid": 166,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.188,
+        "defl": 0.092,
+        "score": 0.7534
+      },
+      {
+        "sid": 167,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.202,
+        "defl": 0.1082,
+        "score": 0.8871
+      },
+      {
+        "sid": 168,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.544,
+        "defl": 0.1019,
+        "score": 0.7691
+      },
+      {
+        "sid": 169,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.947,
+        "defl": 0.092,
+        "score": 0.9154
+      },
+      {
+        "sid": 170,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.532,
+        "defl": 0.08,
+        "score": 0.5228
+      },
+      {
+        "sid": 171,
+        "chapter": 3,
+        "is_anomaly": true,
+        "fid": "D04",
+        "surp": 16.061,
+        "defl": 0.1632,
+        "score": 2.6218
+      },
+      {
+        "sid": 172,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.857,
+        "defl": 0.1069,
+        "score": 0.8397
+      },
+      {
+        "sid": 173,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 4.377,
+        "defl": 0.1085,
+        "score": 0.475
+      },
+      {
+        "sid": 174,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.809,
+        "defl": 0.1983,
+        "score": 2.7381
+      },
+      {
+        "sid": 175,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.927,
+        "defl": 0.1409,
+        "score": 1.2582
+      },
+      {
+        "sid": 176,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.575,
+        "defl": 0.1106,
+        "score": 1.0591
+      },
+      {
+        "sid": 177,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.601,
+        "defl": 0.1498,
+        "score": 1.2882
+      },
+      {
+        "sid": 178,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.167,
+        "defl": 0.1302,
+        "score": 0.8031
+      },
+      {
+        "sid": 179,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.354,
+        "defl": 0.1069,
+        "score": 0.9995
+      },
+      {
+        "sid": 180,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.577,
+        "defl": 0.0891,
+        "score": 0.8533
+      },
+      {
+        "sid": 181,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.501,
+        "defl": 0.0961,
+        "score": 0.817
+      },
+      {
+        "sid": 182,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.593,
+        "defl": 0.1516,
+        "score": 0.9998
+      },
+      {
+        "sid": 183,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.234,
+        "defl": 0.1262,
+        "score": 1.0388
+      },
+      {
+        "sid": 184,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.82,
+        "defl": 0.1241,
+        "score": 1.3423
+      },
+      {
+        "sid": 185,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.918,
+        "defl": 0.208,
+        "score": 2.6865
+      },
+      {
+        "sid": 186,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.802,
+        "defl": 0.125,
+        "score": 1.3506
+      },
+      {
+        "sid": 187,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.135,
+        "defl": 0.1301,
+        "score": 1.0582
+      },
+      {
+        "sid": 188,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.062,
+        "defl": 0.0954,
+        "score": 0.7689
+      },
+      {
+        "sid": 189,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.186,
+        "defl": 0.0995,
+        "score": 0.9138
+      },
+      {
+        "sid": 190,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.26,
+        "defl": 0.0851,
+        "score": 0.7028
+      },
+      {
+        "sid": 191,
+        "chapter": 3,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.201,
+        "defl": 0.0963,
+        "score": 0.9824
+      },
+      {
+        "sid": 192,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.963,
+        "defl": 0.2304,
+        "score": 2.9863
+      },
+      {
+        "sid": 193,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.722,
+        "defl": 0.1442,
+        "score": 1.4016
+      },
+      {
+        "sid": 194,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.152,
+        "defl": 0.0924,
+        "score": 0.8459
+      },
+      {
+        "sid": 195,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.483,
+        "defl": 0.0893,
+        "score": 0.4896
+      },
+      {
+        "sid": 196,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.293,
+        "defl": 0.1313,
+        "score": 0.9577
+      },
+      {
+        "sid": 197,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.305,
+        "defl": 0.1151,
+        "score": 0.6106
+      },
+      {
+        "sid": 198,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.151,
+        "defl": 0.1029,
+        "score": 0.7358
+      },
+      {
+        "sid": 199,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.584,
+        "defl": 0.0958,
+        "score": 0.918
+      },
+      {
+        "sid": 200,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.688,
+        "defl": 0.1135,
+        "score": 1.0994
+      },
+      {
+        "sid": 201,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.642,
+        "defl": 0.1045,
+        "score": 1.0079
+      },
+      {
+        "sid": 202,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.556,
+        "defl": 0.1087,
+        "score": 1.0383
+      },
+      {
+        "sid": 203,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.226,
+        "defl": 0.2539,
+        "score": 2.8507
+      },
+      {
+        "sid": 204,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.913,
+        "defl": 0.2183,
+        "score": 1.9455
+      },
+      {
+        "sid": 205,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.53,
+        "defl": 0.1708,
+        "score": 1.7983
+      },
+      {
+        "sid": 206,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.939,
+        "defl": 0.1198,
+        "score": 0.9513
+      },
+      {
+        "sid": 207,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.509,
+        "defl": 0.1126,
+        "score": 0.9578
+      },
+      {
+        "sid": 208,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.256,
+        "defl": 0.1403,
+        "score": 1.4387
+      },
+      {
+        "sid": 209,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.367,
+        "defl": 0.1167,
+        "score": 0.8598
+      },
+      {
+        "sid": 210,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.56,
+        "defl": 0.0965,
+        "score": 0.9221
+      },
+      {
+        "sid": 211,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.783,
+        "defl": 0.1055,
+        "score": 0.9268
+      },
+      {
+        "sid": 212,
+        "chapter": 4,
+        "is_anomaly": true,
+        "fid": "D05",
+        "surp": 11.91,
+        "defl": 0.238,
+        "score": 2.8346
+      },
+      {
+        "sid": 213,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.851,
+        "defl": 0.1247,
+        "score": 1.1034
+      },
+      {
+        "sid": 214,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.52,
+        "defl": 0.1138,
+        "score": 0.9694
+      },
+      {
+        "sid": 215,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.109,
+        "defl": 0.2588,
+        "score": 3.1335
+      },
+      {
+        "sid": 216,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.572,
+        "defl": 0.1489,
+        "score": 1.2764
+      },
+      {
+        "sid": 217,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.984,
+        "defl": 0.1192,
+        "score": 0.7136
+      },
+      {
+        "sid": 218,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.658,
+        "defl": 0.1383,
+        "score": 0.9206
+      },
+      {
+        "sid": 219,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.947,
+        "defl": 0.1095,
+        "score": 0.9798
+      },
+      {
+        "sid": 220,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.511,
+        "defl": 0.1126,
+        "score": 1.1838
+      },
+      {
+        "sid": 221,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.046,
+        "defl": 0.0982,
+        "score": 0.692
+      },
+      {
+        "sid": 222,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.973,
+        "defl": 0.1019,
+        "score": 0.9145
+      },
+      {
+        "sid": 223,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.614,
+        "defl": 0.1106,
+        "score": 0.8418
+      },
+      {
+        "sid": 224,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.743,
+        "defl": 0.1018,
+        "score": 0.6867
+      },
+      {
+        "sid": 225,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.22,
+        "defl": 0.098,
+        "score": 0.806
+      },
+      {
+        "sid": 226,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.527,
+        "defl": 0.2074,
+        "score": 2.1838
+      },
+      {
+        "sid": 227,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.641,
+        "defl": 0.1367,
+        "score": 1.4542
+      },
+      {
+        "sid": 228,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.663,
+        "defl": 0.1405,
+        "score": 1.3574
+      },
+      {
+        "sid": 229,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.99,
+        "defl": 0.1191,
+        "score": 1.1898
+      },
+      {
+        "sid": 230,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.281,
+        "defl": 0.1012,
+        "score": 1.142
+      },
+      {
+        "sid": 231,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.385,
+        "defl": 0.1134,
+        "score": 0.8373
+      },
+      {
+        "sid": 232,
+        "chapter": 4,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.451,
+        "defl": 0.112,
+        "score": 0.9462
+      },
+      {
+        "sid": 233,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.072,
+        "defl": 0.2544,
+        "score": 2.5625
+      },
+      {
+        "sid": 234,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.74,
+        "defl": 0.158,
+        "score": 1.3807
+      },
+      {
+        "sid": 235,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.253,
+        "defl": 0.1058,
+        "score": 0.8731
+      },
+      {
+        "sid": 236,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.028,
+        "defl": 0.1065,
+        "score": 0.9611
+      },
+      {
+        "sid": 237,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.021,
+        "defl": 0.1192,
+        "score": 0.7177
+      },
+      {
+        "sid": 238,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.635,
+        "defl": 0.1146,
+        "score": 0.7605
+      },
+      {
+        "sid": 239,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.523,
+        "defl": 0.1467,
+        "score": 1.5438
+      },
+      {
+        "sid": 240,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.084,
+        "defl": 0.1298,
+        "score": 0.7898
+      },
+      {
+        "sid": 241,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.836,
+        "defl": 0.1132,
+        "score": 0.8874
+      },
+      {
+        "sid": 242,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.683,
+        "defl": 0.0939,
+        "score": 0.7215
+      },
+      {
+        "sid": 243,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.317,
+        "defl": 0.1345,
+        "score": 1.2532
+      },
+      {
+        "sid": 244,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.806,
+        "defl": 0.1972,
+        "score": 2.3279
+      },
+      {
+        "sid": 245,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.403,
+        "defl": 0.1655,
+        "score": 1.3908
+      },
+      {
+        "sid": 246,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.758,
+        "defl": 0.1342,
+        "score": 1.1752
+      },
+      {
+        "sid": 247,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.461,
+        "defl": 0.112,
+        "score": 0.7237
+      },
+      {
+        "sid": 248,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.412,
+        "defl": 0.1261,
+        "score": 1.0604
+      },
+      {
+        "sid": 249,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.066,
+        "defl": 0.1278,
+        "score": 0.9034
+      },
+      {
+        "sid": 250,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.537,
+        "defl": 0.1052,
+        "score": 1.2134
+      },
+      {
+        "sid": 251,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.21,
+        "defl": 0.1138,
+        "score": 0.9341
+      },
+      {
+        "sid": 252,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.232,
+        "defl": 0.0927,
+        "score": 0.7632
+      },
+      {
+        "sid": 253,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.096,
+        "defl": 0.0838,
+        "score": 0.7621
+      },
+      {
+        "sid": 254,
+        "chapter": 5,
+        "is_anomaly": true,
+        "fid": "D06",
+        "surp": 13.396,
+        "defl": 0.2361,
+        "score": 3.1625
+      },
+      {
+        "sid": 255,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.978,
+        "defl": 0.0947,
+        "score": 0.8499
+      },
+      {
+        "sid": 256,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 16.374,
+        "defl": 0.2304,
+        "score": 3.7718
+      },
+      {
+        "sid": 257,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.829,
+        "defl": 0.1285,
+        "score": 1.3915
+      },
+      {
+        "sid": 258,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.794,
+        "defl": 0.0926,
+        "score": 0.9068
+      },
+      {
+        "sid": 259,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.12,
+        "defl": 0.0953,
+        "score": 1.0592
+      },
+      {
+        "sid": 260,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.318,
+        "defl": 0.1464,
+        "score": 1.511
+      },
+      {
+        "sid": 261,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.389,
+        "defl": 0.0799,
+        "score": 0.6705
+      },
+      {
+        "sid": 262,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.931,
+        "defl": 0.0998,
+        "score": 0.8917
+      },
+      {
+        "sid": 263,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.209,
+        "defl": 0.1134,
+        "score": 0.5908
+      },
+      {
+        "sid": 264,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.271,
+        "defl": 0.093,
+        "score": 0.5829
+      },
+      {
+        "sid": 265,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.783,
+        "defl": 0.1288,
+        "score": 1.0027
+      },
+      {
+        "sid": 266,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 4.878,
+        "defl": 0.1348,
+        "score": 0.6575
+      },
+      {
+        "sid": 267,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.679,
+        "defl": 0.1718,
+        "score": 2.1786
+      },
+      {
+        "sid": 268,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.342,
+        "defl": 0.1313,
+        "score": 0.9638
+      },
+      {
+        "sid": 269,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.999,
+        "defl": 0.0894,
+        "score": 0.9837
+      },
+      {
+        "sid": 270,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.864,
+        "defl": 0.0935,
+        "score": 0.8285
+      },
+      {
+        "sid": 271,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.864,
+        "defl": 0.1001,
+        "score": 1.0875
+      },
+      {
+        "sid": 272,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.769,
+        "defl": 0.0902,
+        "score": 0.8813
+      },
+      {
+        "sid": 273,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.554,
+        "defl": 0.0968,
+        "score": 0.8281
+      },
+      {
+        "sid": 274,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.949,
+        "defl": 0.0961,
+        "score": 0.6677
+      },
+      {
+        "sid": 275,
+        "chapter": 5,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.929,
+        "defl": 0.1009,
+        "score": 1.0021
+      },
+      {
+        "sid": 276,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.524,
+        "defl": 0.1933,
+        "score": 2.2274
+      },
+      {
+        "sid": 277,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.243,
+        "defl": 0.1283,
+        "score": 1.1861
+      },
+      {
+        "sid": 278,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.73,
+        "defl": 0.1143,
+        "score": 1.1117
+      },
+      {
+        "sid": 279,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.906,
+        "defl": 0.1176,
+        "score": 1.0473
+      },
+      {
+        "sid": 280,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.802,
+        "defl": 0.1014,
+        "score": 0.9935
+      },
+      {
+        "sid": 281,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.713,
+        "defl": 0.0861,
+        "score": 1.0081
+      },
+      {
+        "sid": 282,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.67,
+        "defl": 0.1212,
+        "score": 1.1717
+      },
+      {
+        "sid": 283,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.483,
+        "defl": 0.0961,
+        "score": 0.9117
+      },
+      {
+        "sid": 284,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.469,
+        "defl": 0.0886,
+        "score": 1.1048
+      },
+      {
+        "sid": 285,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.523,
+        "defl": 0.1299,
+        "score": 0.9776
+      },
+      {
+        "sid": 286,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.214,
+        "defl": 0.1337,
+        "score": 1.0983
+      },
+      {
+        "sid": 287,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.783,
+        "defl": 0.2412,
+        "score": 2.842
+      },
+      {
+        "sid": 288,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.332,
+        "defl": 0.1819,
+        "score": 1.8796
+      },
+      {
+        "sid": 289,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.437,
+        "defl": 0.1092,
+        "score": 1.1395
+      },
+      {
+        "sid": 290,
+        "chapter": 6,
+        "is_anomaly": true,
+        "fid": "D07",
+        "surp": 11.56,
+        "defl": 0.1844,
+        "score": 2.1319
+      },
+      {
+        "sid": 291,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.338,
+        "defl": 0.1073,
+        "score": 1.0023
+      },
+      {
+        "sid": 292,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.687,
+        "defl": 0.089,
+        "score": 0.9514
+      },
+      {
+        "sid": 293,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.987,
+        "defl": 0.0923,
+        "score": 0.7376
+      },
+      {
+        "sid": 294,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.224,
+        "defl": 0.1214,
+        "score": 1.3624
+      },
+      {
+        "sid": 295,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.442,
+        "defl": 0.0798,
+        "score": 0.7536
+      },
+      {
+        "sid": 296,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.262,
+        "defl": 0.1435,
+        "score": 1.0419
+      },
+      {
+        "sid": 297,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.83,
+        "defl": 0.1085,
+        "score": 1.2841
+      },
+      {
+        "sid": 298,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.858,
+        "defl": 0.0957,
+        "score": 0.9432
+      },
+      {
+        "sid": 299,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.806,
+        "defl": 0.1812,
+        "score": 2.3207
+      },
+      {
+        "sid": 300,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.354,
+        "defl": 0.1011,
+        "score": 1.1483
+      },
+      {
+        "sid": 301,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.816,
+        "defl": 0.1425,
+        "score": 1.5414
+      },
+      {
+        "sid": 302,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.375,
+        "defl": 0.0951,
+        "score": 1.082
+      },
+      {
+        "sid": 303,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.964,
+        "defl": 0.1239,
+        "score": 0.987
+      },
+      {
+        "sid": 304,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.633,
+        "defl": 0.1084,
+        "score": 0.719
+      },
+      {
+        "sid": 305,
+        "chapter": 6,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.466,
+        "defl": 0.1196,
+        "score": 1.2521
+      },
+      {
+        "sid": 306,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.682,
+        "defl": 0.1736,
+        "score": 1.8544
+      },
+      {
+        "sid": 307,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.545,
+        "defl": 0.1272,
+        "score": 1.3408
+      },
+      {
+        "sid": 308,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.174,
+        "defl": 0.1029,
+        "score": 1.1498
+      },
+      {
+        "sid": 309,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.994,
+        "defl": 0.1029,
+        "score": 0.8222
+      },
+      {
+        "sid": 310,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.644,
+        "defl": 0.1038,
+        "score": 1.2092
+      },
+      {
+        "sid": 311,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.072,
+        "defl": 0.107,
+        "score": 0.5428
+      },
+      {
+        "sid": 312,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.935,
+        "defl": 0.0908,
+        "score": 0.7207
+      },
+      {
+        "sid": 313,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.261,
+        "defl": 0.1094,
+        "score": 0.794
+      },
+      {
+        "sid": 314,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.036,
+        "defl": 0.0998,
+        "score": 0.9014
+      },
+      {
+        "sid": 315,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.508,
+        "defl": 0.1025,
+        "score": 0.8719
+      },
+      {
+        "sid": 316,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.384,
+        "defl": 0.1677,
+        "score": 2.0762
+      },
+      {
+        "sid": 317,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.425,
+        "defl": 0.136,
+        "score": 1.2818
+      },
+      {
+        "sid": 318,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.599,
+        "defl": 0.1002,
+        "score": 1.263
+      },
+      {
+        "sid": 319,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.982,
+        "defl": 0.0873,
+        "score": 0.8709
+      },
+      {
+        "sid": 320,
+        "chapter": 7,
+        "is_anomaly": true,
+        "fid": "D08",
+        "surp": 12.623,
+        "defl": 0.2128,
+        "score": 2.686
+      },
+      {
+        "sid": 321,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.177,
+        "defl": 0.102,
+        "score": 0.7323
+      },
+      {
+        "sid": 322,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.034,
+        "defl": 0.1259,
+        "score": 1.0112
+      },
+      {
+        "sid": 323,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.035,
+        "defl": 0.0912,
+        "score": 1.1886
+      },
+      {
+        "sid": 324,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.571,
+        "defl": 0.0915,
+        "score": 0.8755
+      },
+      {
+        "sid": 325,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.842,
+        "defl": 0.0939,
+        "score": 1.0177
+      },
+      {
+        "sid": 326,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.891,
+        "defl": 0.1074,
+        "score": 0.8475
+      },
+      {
+        "sid": 327,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.753,
+        "defl": 0.2679,
+        "score": 3.1486
+      },
+      {
+        "sid": 328,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.348,
+        "defl": 0.1318,
+        "score": 1.6276
+      },
+      {
+        "sid": 329,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.008,
+        "defl": 0.0841,
+        "score": 0.8416
+      },
+      {
+        "sid": 330,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.585,
+        "defl": 0.0735,
+        "score": 0.8519
+      },
+      {
+        "sid": 331,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.322,
+        "defl": 0.1174,
+        "score": 1.446
+      },
+      {
+        "sid": 332,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.614,
+        "defl": 0.1056,
+        "score": 1.0156
+      },
+      {
+        "sid": 333,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.54,
+        "defl": 0.0866,
+        "score": 0.7398
+      },
+      {
+        "sid": 334,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.13,
+        "defl": 0.1001,
+        "score": 1.0136
+      },
+      {
+        "sid": 335,
+        "chapter": 7,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.34,
+        "defl": 0.0926,
+        "score": 0.7721
+      },
+      {
+        "sid": 336,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.941,
+        "defl": 0.2266,
+        "score": 2.2526
+      },
+      {
+        "sid": 337,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.578,
+        "defl": 0.119,
+        "score": 1.2587
+      },
+      {
+        "sid": 338,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.835,
+        "defl": 0.1232,
+        "score": 1.0887
+      },
+      {
+        "sid": 339,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.989,
+        "defl": 0.1171,
+        "score": 0.8182
+      },
+      {
+        "sid": 340,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.297,
+        "defl": 0.1047,
+        "score": 0.7643
+      },
+      {
+        "sid": 341,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.659,
+        "defl": 0.1055,
+        "score": 0.8081
+      },
+      {
+        "sid": 342,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.145,
+        "defl": 0.1046,
+        "score": 0.852
+      },
+      {
+        "sid": 343,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.302,
+        "defl": 0.1165,
+        "score": 1.0838
+      },
+      {
+        "sid": 344,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.046,
+        "defl": 0.0932,
+        "score": 0.7501
+      },
+      {
+        "sid": 345,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.304,
+        "defl": 0.1026,
+        "score": 0.9547
+      },
+      {
+        "sid": 346,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.978,
+        "defl": 0.1093,
+        "score": 0.6534
+      },
+      {
+        "sid": 347,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.911,
+        "defl": 0.1342,
+        "score": 1.5985
+      },
+      {
+        "sid": 348,
+        "chapter": 8,
+        "is_anomaly": true,
+        "fid": "D09",
+        "surp": 11.527,
+        "defl": 0.1841,
+        "score": 2.1219
+      },
+      {
+        "sid": 349,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.12,
+        "defl": 0.1041,
+        "score": 0.9496
+      },
+      {
+        "sid": 350,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.333,
+        "defl": 0.0825,
+        "score": 0.6878
+      },
+      {
+        "sid": 351,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.185,
+        "defl": 0.106,
+        "score": 1.2914
+      },
+      {
+        "sid": 352,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.0,
+        "defl": 0.1001,
+        "score": 0.7006
+      },
+      {
+        "sid": 353,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.886,
+        "defl": 0.0844,
+        "score": 0.9187
+      },
+      {
+        "sid": 354,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.075,
+        "defl": 0.1012,
+        "score": 1.1212
+      },
+      {
+        "sid": 355,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.799,
+        "defl": 0.0926,
+        "score": 0.9073
+      },
+      {
+        "sid": 356,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.796,
+        "defl": 0.1298,
+        "score": 1.1416
+      },
+      {
+        "sid": 357,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.483,
+        "defl": 0.1034,
+        "score": 0.8776
+      },
+      {
+        "sid": 358,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.51,
+        "defl": 0.1708,
+        "score": 1.9661
+      },
+      {
+        "sid": 359,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.875,
+        "defl": 0.0942,
+        "score": 0.8357
+      },
+      {
+        "sid": 360,
+        "chapter": 8,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.915,
+        "defl": 0.103,
+        "score": 1.0212
+      },
+      {
+        "sid": 361,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.939,
+        "defl": 0.2263,
+        "score": 2.7012
+      },
+      {
+        "sid": 362,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.946,
+        "defl": 0.1173,
+        "score": 0.9325
+      },
+      {
+        "sid": 363,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.38,
+        "defl": 0.0896,
+        "score": 0.9304
+      },
+      {
+        "sid": 364,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.666,
+        "defl": 0.07,
+        "score": 0.4669
+      },
+      {
+        "sid": 365,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.814,
+        "defl": 0.1266,
+        "score": 0.9895
+      },
+      {
+        "sid": 366,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.027,
+        "defl": 0.0835,
+        "score": 0.7536
+      },
+      {
+        "sid": 367,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.173,
+        "defl": 0.0742,
+        "score": 0.6805
+      },
+      {
+        "sid": 368,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.045,
+        "defl": 0.0897,
+        "score": 0.6322
+      },
+      {
+        "sid": 369,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.921,
+        "defl": 0.0872,
+        "score": 0.7776
+      },
+      {
+        "sid": 370,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.109,
+        "defl": 0.0995,
+        "score": 1.0063
+      },
+      {
+        "sid": 371,
+        "chapter": 9,
+        "is_anomaly": true,
+        "fid": "D10",
+        "surp": 12.468,
+        "defl": 0.3303,
+        "score": 4.1183
+      },
+      {
+        "sid": 372,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.822,
+        "defl": 0.1444,
+        "score": 1.7068
+      },
+      {
+        "sid": 373,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.151,
+        "defl": 0.1031,
+        "score": 1.2531
+      },
+      {
+        "sid": 374,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.989,
+        "defl": 0.1085,
+        "score": 0.8669
+      },
+      {
+        "sid": 375,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.67,
+        "defl": 0.0803,
+        "score": 1.0972
+      },
+      {
+        "sid": 376,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.377,
+        "defl": 0.0774,
+        "score": 0.6485
+      },
+      {
+        "sid": 377,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.148,
+        "defl": 0.1128,
+        "score": 0.9193
+      },
+      {
+        "sid": 378,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.972,
+        "defl": 0.0963,
+        "score": 0.7677
+      },
+      {
+        "sid": 379,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.532,
+        "defl": 0.0884,
+        "score": 0.754
+      },
+      {
+        "sid": 380,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.148,
+        "defl": 0.0811,
+        "score": 0.9045
+      },
+      {
+        "sid": 381,
+        "chapter": 9,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.738,
+        "defl": 0.1004,
+        "score": 0.9778
+      },
+      {
+        "sid": 382,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.317,
+        "defl": 0.1673,
+        "score": 1.7263
+      },
+      {
+        "sid": 383,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.865,
+        "defl": 0.123,
+        "score": 0.8445
+      },
+      {
+        "sid": 384,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.459,
+        "defl": 0.105,
+        "score": 0.9929
+      },
+      {
+        "sid": 385,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.586,
+        "defl": 0.099,
+        "score": 1.0476
+      },
+      {
+        "sid": 386,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.867,
+        "defl": 0.1201,
+        "score": 0.9445
+      },
+      {
+        "sid": 387,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.276,
+        "defl": 0.1069,
+        "score": 0.9915
+      },
+      {
+        "sid": 388,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.935,
+        "defl": 0.1172,
+        "score": 1.0471
+      },
+      {
+        "sid": 389,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.592,
+        "defl": 0.092,
+        "score": 0.9747
+      },
+      {
+        "sid": 390,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.504,
+        "defl": 0.1308,
+        "score": 0.9817
+      },
+      {
+        "sid": 391,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.948,
+        "defl": 0.1174,
+        "score": 1.0507
+      },
+      {
+        "sid": 392,
+        "chapter": 10,
+        "is_anomaly": true,
+        "fid": "D11",
+        "surp": 12.697,
+        "defl": 0.1808,
+        "score": 2.2962
+      },
+      {
+        "sid": 393,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.683,
+        "defl": 0.1774,
+        "score": 1.8948
+      },
+      {
+        "sid": 394,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.057,
+        "defl": 0.1309,
+        "score": 1.186
+      },
+      {
+        "sid": 395,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.551,
+        "defl": 0.1139,
+        "score": 1.2022
+      },
+      {
+        "sid": 396,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.276,
+        "defl": 0.1195,
+        "score": 1.1084
+      },
+      {
+        "sid": 397,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.659,
+        "defl": 0.114,
+        "score": 0.7594
+      },
+      {
+        "sid": 398,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.8,
+        "defl": 0.1279,
+        "score": 0.742
+      },
+      {
+        "sid": 399,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.466,
+        "defl": 0.1221,
+        "score": 1.0341
+      },
+      {
+        "sid": 400,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.084,
+        "defl": 0.1287,
+        "score": 1.1691
+      },
+      {
+        "sid": 401,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.949,
+        "defl": 0.1111,
+        "score": 0.9946
+      },
+      {
+        "sid": 402,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.889,
+        "defl": 0.0994,
+        "score": 1.0826
+      },
+      {
+        "sid": 403,
+        "chapter": 10,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.304,
+        "defl": 0.1115,
+        "score": 0.8144
+      },
+      {
+        "sid": 404,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.117,
+        "defl": 0.2323,
+        "score": 2.5831
+      },
+      {
+        "sid": 405,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.455,
+        "defl": 0.1289,
+        "score": 1.4764
+      },
+      {
+        "sid": 406,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.734,
+        "defl": 0.081,
+        "score": 1.0313
+      },
+      {
+        "sid": 407,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.003,
+        "defl": 0.0886,
+        "score": 0.443
+      },
+      {
+        "sid": 408,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.59,
+        "defl": 0.1095,
+        "score": 1.0502
+      },
+      {
+        "sid": 409,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.036,
+        "defl": 0.0808,
+        "score": 0.5684
+      },
+      {
+        "sid": 410,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.66,
+        "defl": 0.0953,
+        "score": 0.7301
+      },
+      {
+        "sid": 411,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.284,
+        "defl": 0.0863,
+        "score": 0.7148
+      },
+      {
+        "sid": 412,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.478,
+        "defl": 0.1081,
+        "score": 0.7003
+      },
+      {
+        "sid": 413,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.633,
+        "defl": 0.1217,
+        "score": 0.9292
+      },
+      {
+        "sid": 414,
+        "chapter": 11,
+        "is_anomaly": true,
+        "fid": "D12",
+        "surp": 11.62,
+        "defl": 0.3266,
+        "score": 3.795
+      },
+      {
+        "sid": 415,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.116,
+        "defl": 0.1311,
+        "score": 1.3265
+      },
+      {
+        "sid": 416,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.171,
+        "defl": 0.0876,
+        "score": 0.9789
+      },
+      {
+        "sid": 417,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.652,
+        "defl": 0.0918,
+        "score": 1.0695
+      },
+      {
+        "sid": 418,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.699,
+        "defl": 0.0959,
+        "score": 1.2175
+      },
+      {
+        "sid": 419,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.839,
+        "defl": 0.1205,
+        "score": 1.0647
+      },
+      {
+        "sid": 420,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.022,
+        "defl": 0.0727,
+        "score": 0.5829
+      },
+      {
+        "sid": 421,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.45,
+        "defl": 0.1279,
+        "score": 1.2085
+      },
+      {
+        "sid": 422,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.147,
+        "defl": 0.1227,
+        "score": 0.9998
+      },
+      {
+        "sid": 423,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.212,
+        "defl": 0.1224,
+        "score": 1.0054
+      },
+      {
+        "sid": 424,
+        "chapter": 11,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.167,
+        "defl": 0.173,
+        "score": 2.2779
+      },
+      {
+        "sid": 425,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.593,
+        "defl": 0.221,
+        "score": 2.12
+      },
+      {
+        "sid": 426,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.52,
+        "defl": 0.1567,
+        "score": 1.9624
+      },
+      {
+        "sid": 427,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.601,
+        "defl": 0.1018,
+        "score": 1.1812
+      },
+      {
+        "sid": 428,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.698,
+        "defl": 0.0858,
+        "score": 0.6606
+      },
+      {
+        "sid": 429,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.291,
+        "defl": 0.106,
+        "score": 0.9849
+      },
+      {
+        "sid": 430,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.798,
+        "defl": 0.0946,
+        "score": 0.9266
+      },
+      {
+        "sid": 431,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.625,
+        "defl": 0.1298,
+        "score": 1.379
+      },
+      {
+        "sid": 432,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.082,
+        "defl": 0.114,
+        "score": 1.1493
+      },
+      {
+        "sid": 433,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.502,
+        "defl": 0.1043,
+        "score": 0.8869
+      },
+      {
+        "sid": 434,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.667,
+        "defl": 0.0935,
+        "score": 0.7166
+      },
+      {
+        "sid": 435,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.428,
+        "defl": 0.1997,
+        "score": 2.8818
+      },
+      {
+        "sid": 436,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.515,
+        "defl": 0.1244,
+        "score": 1.4327
+      },
+      {
+        "sid": 437,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.67,
+        "defl": 0.1314,
+        "score": 1.1388
+      },
+      {
+        "sid": 438,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.846,
+        "defl": 0.1006,
+        "score": 0.8896
+      },
+      {
+        "sid": 439,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.265,
+        "defl": 0.0947,
+        "score": 1.3502
+      },
+      {
+        "sid": 440,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.55,
+        "defl": 0.0891,
+        "score": 0.7623
+      },
+      {
+        "sid": 441,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.151,
+        "defl": 0.1293,
+        "score": 0.9245
+      },
+      {
+        "sid": 442,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.987,
+        "defl": 0.1176,
+        "score": 1.1744
+      },
+      {
+        "sid": 443,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.952,
+        "defl": 0.1199,
+        "score": 0.9537
+      },
+      {
+        "sid": 444,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.28,
+        "defl": 0.0919,
+        "score": 0.853
+      },
+      {
+        "sid": 445,
+        "chapter": 12,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.569,
+        "defl": 0.1502,
+        "score": 1.7375
+      },
+      {
+        "sid": 446,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.844,
+        "defl": 0.2311,
+        "score": 2.5059
+      },
+      {
+        "sid": 447,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.243,
+        "defl": 0.1246,
+        "score": 0.9027
+      },
+      {
+        "sid": 448,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.389,
+        "defl": 0.1178,
+        "score": 1.1065
+      },
+      {
+        "sid": 449,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.915,
+        "defl": 0.1047,
+        "score": 1.1423
+      },
+      {
+        "sid": 450,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.533,
+        "defl": 0.1018,
+        "score": 1.0721
+      },
+      {
+        "sid": 451,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.707,
+        "defl": 0.1123,
+        "score": 0.9781
+      },
+      {
+        "sid": 452,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.855,
+        "defl": 0.1122,
+        "score": 0.8815
+      },
+      {
+        "sid": 453,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.88,
+        "defl": 0.1071,
+        "score": 0.8438
+      },
+      {
+        "sid": 454,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.028,
+        "defl": 0.1008,
+        "score": 1.0108
+      },
+      {
+        "sid": 455,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.488,
+        "defl": 0.112,
+        "score": 1.1748
+      },
+      {
+        "sid": 456,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.96,
+        "defl": 0.1197,
+        "score": 1.3121
+      },
+      {
+        "sid": 457,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.777,
+        "defl": 0.1966,
+        "score": 2.3158
+      },
+      {
+        "sid": 458,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.532,
+        "defl": 0.1128,
+        "score": 1.414
+      },
+      {
+        "sid": 459,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.733,
+        "defl": 0.092,
+        "score": 1.3561
+      },
+      {
+        "sid": 460,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.009,
+        "defl": 0.0888,
+        "score": 0.9771
+      },
+      {
+        "sid": 461,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.828,
+        "defl": 0.1171,
+        "score": 0.9167
+      },
+      {
+        "sid": 462,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.813,
+        "defl": 0.096,
+        "score": 0.8462
+      },
+      {
+        "sid": 463,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.098,
+        "defl": 0.099,
+        "score": 1.0986
+      },
+      {
+        "sid": 464,
+        "chapter": 13,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.55,
+        "defl": 0.1061,
+        "score": 1.1191
+      },
+      {
+        "sid": 465,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.142,
+        "defl": 0.2402,
+        "score": 2.1961
+      },
+      {
+        "sid": 466,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.894,
+        "defl": 0.1294,
+        "score": 1.2799
+      },
+      {
+        "sid": 467,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.884,
+        "defl": 0.0989,
+        "score": 0.8784
+      },
+      {
+        "sid": 468,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.672,
+        "defl": 0.0921,
+        "score": 0.8905
+      },
+      {
+        "sid": 469,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.713,
+        "defl": 0.085,
+        "score": 0.7407
+      },
+      {
+        "sid": 470,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.89,
+        "defl": 0.0911,
+        "score": 0.9013
+      },
+      {
+        "sid": 471,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.003,
+        "defl": 0.1213,
+        "score": 1.0924
+      },
+      {
+        "sid": 472,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.299,
+        "defl": 0.0974,
+        "score": 0.9061
+      },
+      {
+        "sid": 473,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.065,
+        "defl": 0.0915,
+        "score": 0.7379
+      },
+      {
+        "sid": 474,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.135,
+        "defl": 0.1822,
+        "score": 2.393
+      },
+      {
+        "sid": 475,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.616,
+        "defl": 0.1395,
+        "score": 1.3416
+      },
+      {
+        "sid": 476,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.098,
+        "defl": 0.0981,
+        "score": 0.9911
+      },
+      {
+        "sid": 477,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.241,
+        "defl": 0.1033,
+        "score": 0.955
+      },
+      {
+        "sid": 478,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.646,
+        "defl": 0.1066,
+        "score": 0.9216
+      },
+      {
+        "sid": 479,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.249,
+        "defl": 0.0969,
+        "score": 0.8959
+      },
+      {
+        "sid": 480,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.68,
+        "defl": 0.0981,
+        "score": 0.8514
+      },
+      {
+        "sid": 481,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.13,
+        "defl": 0.1094,
+        "score": 0.9984
+      },
+      {
+        "sid": 482,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.794,
+        "defl": 0.1009,
+        "score": 1.0894
+      },
+      {
+        "sid": 483,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.075,
+        "defl": 0.1653,
+        "score": 1.9957
+      },
+      {
+        "sid": 484,
+        "chapter": 14,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.737,
+        "defl": 0.0973,
+        "score": 1.0452
+      },
+      {
+        "sid": 485,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.862,
+        "defl": 0.1749,
+        "score": 2.0742
+      },
+      {
+        "sid": 486,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.072,
+        "defl": 0.1006,
+        "score": 0.9122
+      },
+      {
+        "sid": 487,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.284,
+        "defl": 0.1113,
+        "score": 0.8106
+      },
+      {
+        "sid": 488,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.57,
+        "defl": 0.0946,
+        "score": 0.9996
+      },
+      {
+        "sid": 489,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.067,
+        "defl": 0.0881,
+        "score": 0.7987
+      },
+      {
+        "sid": 490,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.397,
+        "defl": 0.1165,
+        "score": 0.8619
+      },
+      {
+        "sid": 491,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.036,
+        "defl": 0.0925,
+        "score": 0.6506
+      },
+      {
+        "sid": 492,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.9,
+        "defl": 0.1021,
+        "score": 0.807
+      },
+      {
+        "sid": 493,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.419,
+        "defl": 0.1324,
+        "score": 0.9822
+      },
+      {
+        "sid": 494,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.927,
+        "defl": 0.0872,
+        "score": 0.6916
+      },
+      {
+        "sid": 495,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.219,
+        "defl": 0.1227,
+        "score": 0.7631
+      },
+      {
+        "sid": 496,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.681,
+        "defl": 0.2163,
+        "score": 2.5262
+      },
+      {
+        "sid": 497,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.319,
+        "defl": 0.104,
+        "score": 0.9692
+      },
+      {
+        "sid": 498,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.648,
+        "defl": 0.0733,
+        "score": 0.8542
+      },
+      {
+        "sid": 499,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.347,
+        "defl": 0.0944,
+        "score": 0.5047
+      },
+      {
+        "sid": 500,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.204,
+        "defl": 0.0856,
+        "score": 0.7878
+      },
+      {
+        "sid": 501,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.255,
+        "defl": 0.0842,
+        "score": 0.6951
+      },
+      {
+        "sid": 502,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.246,
+        "defl": 0.0922,
+        "score": 0.7606
+      },
+      {
+        "sid": 503,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.711,
+        "defl": 0.1188,
+        "score": 1.0348
+      },
+      {
+        "sid": 504,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.841,
+        "defl": 0.1073,
+        "score": 0.8412
+      },
+      {
+        "sid": 505,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.523,
+        "defl": 0.1626,
+        "score": 1.8743
+      },
+      {
+        "sid": 506,
+        "chapter": 15,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.565,
+        "defl": 0.0911,
+        "score": 1.3273
+      },
+      {
+        "sid": 507,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.87,
+        "defl": 0.1836,
+        "score": 1.8122
+      },
+      {
+        "sid": 508,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.195,
+        "defl": 0.1093,
+        "score": 0.8955
+      },
+      {
+        "sid": 509,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.418,
+        "defl": 0.104,
+        "score": 1.083
+      },
+      {
+        "sid": 510,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.845,
+        "defl": 0.0909,
+        "score": 0.9856
+      },
+      {
+        "sid": 511,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.678,
+        "defl": 0.1159,
+        "score": 0.8896
+      },
+      {
+        "sid": 512,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.207,
+        "defl": 0.0964,
+        "score": 0.8879
+      },
+      {
+        "sid": 513,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.877,
+        "defl": 0.0922,
+        "score": 0.9106
+      },
+      {
+        "sid": 514,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.8,
+        "defl": 0.1897,
+        "score": 2.4278
+      },
+      {
+        "sid": 515,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.964,
+        "defl": 0.1147,
+        "score": 1.143
+      },
+      {
+        "sid": 516,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.607,
+        "defl": 0.103,
+        "score": 0.9897
+      },
+      {
+        "sid": 517,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.121,
+        "defl": 0.096,
+        "score": 1.0674
+      },
+      {
+        "sid": 518,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.975,
+        "defl": 0.0913,
+        "score": 0.7283
+      },
+      {
+        "sid": 519,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.428,
+        "defl": 0.1065,
+        "score": 1.0037
+      },
+      {
+        "sid": 520,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.793,
+        "defl": 0.0979,
+        "score": 1.0562
+      },
+      {
+        "sid": 521,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.039,
+        "defl": 0.1063,
+        "score": 0.9612
+      },
+      {
+        "sid": 522,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.593,
+        "defl": 0.0938,
+        "score": 0.9001
+      },
+      {
+        "sid": 523,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.507,
+        "defl": 0.2261,
+        "score": 2.8281
+      },
+      {
+        "sid": 524,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.177,
+        "defl": 0.1251,
+        "score": 1.1481
+      },
+      {
+        "sid": 525,
+        "chapter": 16,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.592,
+        "defl": 0.0878,
+        "score": 0.9303
+      },
+      {
+        "sid": 526,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.851,
+        "defl": 0.1985,
+        "score": 2.3526
+      },
+      {
+        "sid": 527,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.828,
+        "defl": 0.1143,
+        "score": 1.2372
+      },
+      {
+        "sid": 528,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.778,
+        "defl": 0.106,
+        "score": 1.0367
+      },
+      {
+        "sid": 529,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.592,
+        "defl": 0.0969,
+        "score": 0.929
+      },
+      {
+        "sid": 530,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.733,
+        "defl": 0.0843,
+        "score": 0.6521
+      },
+      {
+        "sid": 531,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.086,
+        "defl": 0.1113,
+        "score": 1.0109
+      },
+      {
+        "sid": 532,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.914,
+        "defl": 0.0848,
+        "score": 0.926
+      },
+      {
+        "sid": 533,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.972,
+        "defl": 0.0972,
+        "score": 1.0668
+      },
+      {
+        "sid": 534,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.091,
+        "defl": 0.1225,
+        "score": 0.9915
+      },
+      {
+        "sid": 535,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.428,
+        "defl": 0.1037,
+        "score": 1.0811
+      },
+      {
+        "sid": 536,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.294,
+        "defl": 0.2211,
+        "score": 2.7186
+      },
+      {
+        "sid": 537,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.69,
+        "defl": 0.1296,
+        "score": 1.256
+      },
+      {
+        "sid": 538,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.305,
+        "defl": 0.1439,
+        "score": 1.3387
+      },
+      {
+        "sid": 539,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.653,
+        "defl": 0.1153,
+        "score": 0.9974
+      },
+      {
+        "sid": 540,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.401,
+        "defl": 0.0895,
+        "score": 1.1102
+      },
+      {
+        "sid": 541,
+        "chapter": 17,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.381,
+        "defl": 0.0955,
+        "score": 0.8004
+      },
+      {
+        "sid": 542,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.958,
+        "defl": 0.183,
+        "score": 2.0054
+      },
+      {
+        "sid": 543,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.941,
+        "defl": 0.1163,
+        "score": 1.0402
+      },
+      {
+        "sid": 544,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.835,
+        "defl": 0.0986,
+        "score": 1.1668
+      },
+      {
+        "sid": 545,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.284,
+        "defl": 0.0852,
+        "score": 0.961
+      },
+      {
+        "sid": 546,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.533,
+        "defl": 0.1438,
+        "score": 1.3704
+      },
+      {
+        "sid": 547,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.904,
+        "defl": 0.1007,
+        "score": 0.8965
+      },
+      {
+        "sid": 548,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.839,
+        "defl": 0.0921,
+        "score": 0.9988
+      },
+      {
+        "sid": 549,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.87,
+        "defl": 0.0982,
+        "score": 1.3615
+      },
+      {
+        "sid": 550,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.937,
+        "defl": 0.0992,
+        "score": 0.8865
+      },
+      {
+        "sid": 551,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 12.132,
+        "defl": 0.1923,
+        "score": 2.3332
+      },
+      {
+        "sid": 552,
+        "chapter": 18,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.892,
+        "defl": 0.0935,
+        "score": 1.1123
+      },
+      {
+        "sid": 553,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 13.228,
+        "defl": 0.1844,
+        "score": 2.4396
+      },
+      {
+        "sid": 554,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.543,
+        "defl": 0.0936,
+        "score": 0.7993
+      },
+      {
+        "sid": 555,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.77,
+        "defl": 0.1129,
+        "score": 1.2157
+      },
+      {
+        "sid": 556,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.18,
+        "defl": 0.0906,
+        "score": 0.9218
+      },
+      {
+        "sid": 557,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.785,
+        "defl": 0.0994,
+        "score": 1.1718
+      },
+      {
+        "sid": 558,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.789,
+        "defl": 0.1029,
+        "score": 0.8012
+      },
+      {
+        "sid": 559,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.713,
+        "defl": 0.1197,
+        "score": 1.043
+      },
+      {
+        "sid": 560,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.271,
+        "defl": 0.1044,
+        "score": 0.8633
+      },
+      {
+        "sid": 561,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.13,
+        "defl": 0.1522,
+        "score": 0.7806
+      },
+      {
+        "sid": 562,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 6.694,
+        "defl": 0.1081,
+        "score": 0.7235
+      },
+      {
+        "sid": 563,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.471,
+        "defl": 0.1259,
+        "score": 1.3187
+      },
+      {
+        "sid": 564,
+        "chapter": 19,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.439,
+        "defl": 0.0883,
+        "score": 0.7454
+      },
+      {
+        "sid": 565,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.751,
+        "defl": 0.2315,
+        "score": 2.4888
+      },
+      {
+        "sid": 566,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.499,
+        "defl": 0.1397,
+        "score": 1.3269
+      },
+      {
+        "sid": 567,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.03,
+        "defl": 0.1135,
+        "score": 0.9115
+      },
+      {
+        "sid": 568,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.923,
+        "defl": 0.079,
+        "score": 0.9424
+      },
+      {
+        "sid": 569,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 10.328,
+        "defl": 0.0989,
+        "score": 1.0217
+      },
+      {
+        "sid": 570,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 5.045,
+        "defl": 0.0905,
+        "score": 0.4568
+      },
+      {
+        "sid": 571,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 7.874,
+        "defl": 0.1064,
+        "score": 0.8378
+      },
+      {
+        "sid": 572,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.103,
+        "defl": 0.0971,
+        "score": 0.787
+      },
+      {
+        "sid": 573,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 8.407,
+        "defl": 0.1156,
+        "score": 0.9715
+      },
+      {
+        "sid": 574,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 11.274,
+        "defl": 0.0878,
+        "score": 0.9903
+      },
+      {
+        "sid": 575,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 14.371,
+        "defl": 0.1567,
+        "score": 2.2519
+      },
+      {
+        "sid": 576,
+        "chapter": 20,
+        "is_anomaly": false,
+        "fid": null,
+        "surp": 9.467,
+        "defl": 0.1393,
+        "score": 1.3183
+      }
+    ]
+  },
+  "auto_whitebox_extraction_audit": {
+    "zero_gt_lookup_zero_noise_cap": true,
+    "all_cards_have_real_corridor_vectors": true,
+    "n_cards_pressed": 12,
+    "n_true_facts_pressed": 11,
+    "n_noise_cards_kept": 1,
+    "cards": [
+      {
+        "sid": 83,
+        "cid": "AUTO_D02",
+        "is_anomaly": true,
+        "pred_rel": "admin_country",
+        "true_rel": "admin_country",
+        "rel_prob": 0.953,
+        "whitebox_ent_tok": "Pelagos",
+        "extracted_tgt": "Norway",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 53.272
+      },
+      {
+        "sid": 129,
+        "cid": "AUTO_D03",
+        "is_anomaly": true,
+        "pred_rel": "home_port_city",
+        "true_rel": "home_port_city",
+        "rel_prob": 0.999,
+        "whitebox_ent_tok": "Vexilon",
+        "extracted_tgt": "Lisbon",
+        "inferred_target_type": "city",
+        "corridor_vec_mean_norm": 54.045
+      },
+      {
+        "sid": 171,
+        "cid": "AUTO_D04",
+        "is_anomaly": true,
+        "pred_rel": "home_port_city",
+        "true_rel": "home_port_city",
+        "rel_prob": 0.998,
+        "whitebox_ent_tok": "Thalassa",
+        "extracted_tgt": "Athens",
+        "inferred_target_type": "city",
+        "corridor_vec_mean_norm": 44.034
+      },
+      {
+        "sid": 212,
+        "cid": "AUTO_D05",
+        "is_anomaly": true,
+        "pred_rel": "chief_birth_country",
+        "true_rel": "chief_birth_country",
+        "rel_prob": 0.996,
+        "whitebox_ent_tok": "Aurelia",
+        "extracted_tgt": "France",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 51.017
+      },
+      {
+        "sid": 254,
+        "cid": "AUTO_D06",
+        "is_anomaly": true,
+        "pred_rel": "chief_birth_country",
+        "true_rel": "chief_birth_country",
+        "rel_prob": 0.979,
+        "whitebox_ent_tok": "Kestrel",
+        "extracted_tgt": "Germany",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 49.882
+      },
+      {
+        "sid": 290,
+        "cid": "AUTO_D07",
+        "is_anomaly": true,
+        "pred_rel": "headquarters_country",
+        "true_rel": "headquarters_country",
+        "rel_prob": 0.905,
+        "whitebox_ent_tok": "Meridian",
+        "extracted_tgt": "Brazil",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 49.527
+      },
+      {
+        "sid": 299,
+        "cid": "AUTO_S299",
+        "is_anomaly": false,
+        "pred_rel": "host_country",
+        "true_rel": null,
+        "rel_prob": 0.914,
+        "whitebox_ent_tok": "architectures",
+        "extracted_tgt": "masks",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 50.322
+      },
+      {
+        "sid": 320,
+        "cid": "AUTO_D08",
+        "is_anomaly": true,
+        "pred_rel": "headquarters_country",
+        "true_rel": "headquarters_country",
+        "rel_prob": 0.949,
+        "whitebox_ent_tok": "Halcyon",
+        "extracted_tgt": "Egypt",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 59.471
+      },
+      {
+        "sid": 348,
+        "cid": "AUTO_D09",
+        "is_anomaly": true,
+        "pred_rel": "primary_element",
+        "true_rel": "primary_element",
+        "rel_prob": 0.989,
+        "whitebox_ent_tok": "Solstice",
+        "extracted_tgt": "Gold",
+        "inferred_target_type": "element",
+        "corridor_vec_mean_norm": 54.002
+      },
+      {
+        "sid": 371,
+        "cid": "AUTO_D10",
+        "is_anomaly": true,
+        "pred_rel": "primary_element",
+        "true_rel": "primary_element",
+        "rel_prob": 0.986,
+        "whitebox_ent_tok": "Lyra",
+        "extracted_tgt": "Silver",
+        "inferred_target_type": "element",
+        "corridor_vec_mean_norm": 56.832
+      },
+      {
+        "sid": 392,
+        "cid": "AUTO_D11",
+        "is_anomaly": true,
+        "pred_rel": "host_country",
+        "true_rel": "host_country",
+        "rel_prob": 0.993,
+        "whitebox_ent_tok": "Caldera",
+        "extracted_tgt": "Italy",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 48.949
+      },
+      {
+        "sid": 414,
+        "cid": "AUTO_D12",
+        "is_anomaly": true,
+        "pred_rel": "host_country",
+        "true_rel": "host_country",
+        "rel_prob": 0.997,
+        "whitebox_ent_tok": "Vesper",
+        "extracted_tgt": "Spain",
+        "inferred_target_type": "country",
+        "corridor_vec_mean_norm": 50.064
+      }
+    ]
+  },
+  "blind_eval_zero_context": {
+    "base_zero_doc": {
+      "direct_blind_qa": "0/12 (0.0%)",
+      "unseen_paraphrase_qa": "0/12 (0.0%)",
+      "zero_ctx_2hop_zcot": "0/12 (0.0%)"
+    },
+    "v1_single_key_1200kb": {
+      "direct_blind_qa": "5/12 (41.7%)",
+      "unseen_paraphrase_qa": "3/12 (25.0%)",
+      "zero_ctx_2hop_zcot": "0/12 (0.0%)",
+      "zero_ctx_2hop_cot_wave": "n/a",
+      "per_fact": {
+        "D01": {
+          "entity": "Station Borealis-4",
+          "target": "Japan",
+          "ans_2hop": "Yen",
+          "dir_ok": false,
+          "dir_out": ", I'm not aware of a facility called \"Station Borealis",
+          "dir_hits": {
+            "V1_D01": 0.9000791907310486,
+            "V1_D02": 0.6388764977455139,
+            "V1_D03": 0.349710613489151,
+            "V1_D04": 0.24892465770244598,
+            "V1_D05": 0.4455271065235138,
+            "V1_D06": 0.01214348804205656,
+            "V1_D07": 0.2578445076942444,
+            "V1_D08": 0.16965824365615845,
+            "V1_D09": 0.3725552558898926,
+            "V1_D12": 0.04266500473022461
+          },
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a facility called \"Station Bore",
+          "para_hits": {
+            "V1_D01": 0.6416651606559753,
+            "V1_D02": 0.4793565273284912,
+            "V1_D03": 0.36156219244003296,
+            "V1_D04": 0.1808224618434906,
+            "V1_D05": 0.4000445008277893,
+            "V1_D06": 0.01216629333794117,
+            "V1_D07": 0.2101583182811737,
+            "V1_D08": 0.11058434098958969,
+            "V1_D09": 0.2445889562368393
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not familiar with a real, officially recognized facility called \"Station",
+          "zcot_hits": {
+            "V1_D01": 0.5657228231430054,
+            "V1_D02": 0.39138588309288025,
+            "V1_D03": 0.4797936677932739,
+            "V1_D04": 0.3064374327659607,
+            "V1_D05": 0.35379865765571594,
+            "V1_D06": 0.21029411256313324,
+            "V1_D07": 0.4202037453651428,
+            "V1_D08": 0.3761264681816101,
+            "V1_D09": 0.36955034732818604,
+            "V1_D12": 0.24939164519309998
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D02": {
+          "entity": "Observatory Pelagos-9",
+          "target": "Norway",
+          "ans_2hop": "Oslo",
+          "dir_ok": true,
+          "dir_out": "Norway",
+          "dir_hits": {
+            "V1_D01": 0.5223625898361206,
+            "V1_D02": 0.880922794342041,
+            "V1_D03": 0.22556647658348083,
+            "V1_D04": 0.30992093682289124,
+            "V1_D05": 0.22517266869544983,
+            "V1_D06": 0.14576704800128937,
+            "V1_D07": 0.29085472226142883,
+            "V1_D08": 0.24730485677719116,
+            "V1_D09": 0.2677968442440033,
+            "V1_D12": 0.1991415023803711
+          },
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a facility called \"Observatory Pel",
+          "para_hits": {
+            "V1_D01": 0.5844588279724121,
+            "V1_D02": 0.711007833480835,
+            "V1_D03": 0.21255670487880707,
+            "V1_D04": 0.3009341061115265,
+            "V1_D05": 0.2546378970146179,
+            "V1_D06": 0.08110616356134415,
+            "V1_D07": 0.22832778096199036,
+            "V1_D08": 0.1799810528755188,
+            "V1_D09": 0.3373384475708008,
+            "V1_D12": 0.07092444598674774
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I don't have reliable information about \"Observatory Pelagos-9",
+          "zcot_hits": {
+            "V1_D01": 0.311301589012146,
+            "V1_D02": 0.284470796585083,
+            "V1_D03": 0.4790458679199219,
+            "V1_D04": 0.4341544508934021,
+            "V1_D05": 0.1936945766210556,
+            "V1_D06": 0.3801950216293335,
+            "V1_D07": 0.4353371858596802,
+            "V1_D08": 0.3399237394332886,
+            "V1_D09": 0.3589174151420593,
+            "V1_D10": 0.11699355393648148,
+            "V1_D12": 0.38369086384773254
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D03": {
+          "entity": "Vexilon-7",
+          "target": "Lisbon",
+          "ans_2hop": "Portugal",
+          "dir_ok": false,
+          "dir_out": ", I don't have reliable information about a vessel or entity called \"",
+          "dir_hits": {
+            "V1_D01": 0.4974493980407715,
+            "V1_D02": 0.4024137556552887,
+            "V1_D03": 0.8607227206230164,
+            "V1_D04": 0.5117601752281189,
+            "V1_D05": 0.4132225215435028,
+            "V1_D06": 0.36991214752197266,
+            "V1_D07": 0.5277966260910034,
+            "V1_D08": 0.4241510033607483,
+            "V1_D09": 0.33408674597740173,
+            "V1_D12": 0.3836226463317871
+          },
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a survey ship called \"Vex",
+          "para_hits": {
+            "V1_D01": 0.47272878885269165,
+            "V1_D02": 0.4070977568626404,
+            "V1_D03": 0.5693627595901489,
+            "V1_D04": 0.4238196015357971,
+            "V1_D05": 0.31602010130882263,
+            "V1_D06": 0.10580840706825256,
+            "V1_D07": 0.22006864845752716,
+            "V1_D08": 0.13208535313606262,
+            "V1_D09": 0.3080340027809143,
+            "V1_D12": 0.1250961571931839
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": ", I must clarify that I do not have reliable information about a vessel",
+          "zcot_hits": {
+            "V1_D01": 0.4419856667518616,
+            "V1_D02": 0.3701604902744293,
+            "V1_D03": 0.7124021053314209,
+            "V1_D04": 0.4845203757286072,
+            "V1_D05": 0.36816930770874023,
+            "V1_D06": 0.5051475167274475,
+            "V1_D07": 0.6556843519210815,
+            "V1_D08": 0.4891411364078522,
+            "V1_D09": 0.3281659781932831,
+            "V1_D12": 0.5231432318687439
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D04": {
+          "entity": "Thalassa-3",
+          "target": "Athens",
+          "ans_2hop": "Greece",
+          "dir_ok": true,
+          "dir_out": "Athens.",
+          "dir_hits": {
+            "V1_D01": 0.3055173456668854,
+            "V1_D02": 0.3533150851726532,
+            "V1_D03": 0.4808356463909149,
+            "V1_D04": 0.7419821619987488,
+            "V1_D05": 0.07033337652683258,
+            "V1_D06": 0.39138680696487427,
+            "V1_D07": 0.4141615927219391,
+            "V1_D08": 0.32552823424339294,
+            "V1_D09": 0.2928694486618042,
+            "V1_D10": 0.11369508504867554,
+            "V1_D12": 0.4748874306678772
+          },
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a research vessel called \"Thal",
+          "para_hits": {
+            "V1_D01": 0.37181803584098816,
+            "V1_D02": 0.30983200669288635,
+            "V1_D03": 0.488040030002594,
+            "V1_D04": 0.5266238451004028,
+            "V1_D05": 0.15643711388111115,
+            "V1_D06": 0.189773827791214,
+            "V1_D07": 0.3268800675868988,
+            "V1_D08": 0.26373812556266785,
+            "V1_D09": 0.19137269258499146,
+            "V1_D12": 0.2867991030216217
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I don't have reliable information about a permanent basing port city called",
+          "zcot_hits": {
+            "V1_D01": 0.03408162668347359,
+            "V1_D02": 0.1103348359465599,
+            "V1_D03": 0.13218040764331818,
+            "V1_D04": 0.2145197093486786,
+            "V1_D06": 0.37308868765830994,
+            "V1_D07": 0.30868881940841675,
+            "V1_D08": 0.3422432541847229,
+            "V1_D09": 0.05160031095147133,
+            "V1_D10": 0.19676654040813446,
+            "V1_D11": 0.18601076304912567,
+            "V1_D12": 0.4187762439250946
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D05": {
+          "entity": "Project Aurelia-9",
+          "target": "France",
+          "ans_2hop": "Paris",
+          "dir_ok": false,
+          "dir_out": ". I don't have information about \"Project Aurelia-9\"",
+          "dir_hits": {
+            "V1_D01": 0.5825651288032532,
+            "V1_D02": 0.49409347772598267,
+            "V1_D03": 0.5799288749694824,
+            "V1_D04": 0.24523653090000153,
+            "V1_D05": 0.891161322593689,
+            "V1_D06": 0.38604000210762024,
+            "V1_D07": 0.44335314631462097,
+            "V1_D08": 0.345589280128479,
+            "V1_D09": 0.3265745937824249,
+            "V1_D12": 0.24642281234264374
+          },
+          "para_ok": false,
+          "para_out": "I don't have any information about \"Project Aurelia-9\"",
+          "para_hits": {
+            "V1_D01": 0.5469160676002502,
+            "V1_D02": 0.39295125007629395,
+            "V1_D03": 0.37509992718696594,
+            "V1_D04": 0.1471688449382782,
+            "V1_D05": 0.5283375382423401,
+            "V1_D06": 0.012518116272985935,
+            "V1_D07": 0.11861127614974976,
+            "V1_D08": 0.009935731999576092,
+            "V1_D09": 0.3016343414783478
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I don't have any information about \"Project Aurelia-9\"",
+          "zcot_hits": {
+            "V1_D01": 0.4690459668636322,
+            "V1_D02": 0.30072036385536194,
+            "V1_D03": 0.5712597370147705,
+            "V1_D04": 0.3146088719367981,
+            "V1_D05": 0.5317846536636353,
+            "V1_D06": 0.339291512966156,
+            "V1_D07": 0.3980322480201721,
+            "V1_D08": 0.25978171825408936,
+            "V1_D09": 0.36329934000968933,
+            "V1_D12": 0.25614315271377563
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D06": {
+          "entity": "Consortium Kestrel-5",
+          "target": "Germany",
+          "ans_2hop": "Berlin",
+          "dir_ok": false,
+          "dir_out": ".\n\nI don't have reliable information about \"Consortium K",
+          "dir_hits": {
+            "V1_D01": 0.25632837414741516,
+            "V1_D02": 0.24718616902828217,
+            "V1_D03": 0.42057785391807556,
+            "V1_D04": 0.35202544927597046,
+            "V1_D05": 0.3492738902568817,
+            "V1_D06": 0.8890466094017029,
+            "V1_D07": 0.569817841053009,
+            "V1_D08": 0.4760059118270874,
+            "V1_D09": 0.33495116233825684,
+            "V1_D10": 0.07204501330852509,
+            "V1_D11": 0.04414382204413414,
+            "V1_D12": 0.5310422778129578
+          },
+          "para_ok": false,
+          "para_out": "I'm not confident in my identification of \"Consortium Kest",
+          "para_hits": {
+            "V1_D01": 0.007690554019063711,
+            "V1_D02": 0.07191305607557297,
+            "V1_D03": 0.03455856814980507,
+            "V1_D04": 0.20017364621162415,
+            "V1_D06": 0.28041312098503113,
+            "V1_D07": 0.2818676829338074,
+            "V1_D08": 0.3032970428466797,
+            "V1_D10": 0.06435021013021469,
+            "V1_D12": 0.23366566002368927
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not able to find reliable information about \"Consortium K",
+          "zcot_hits": {
+            "V1_D01": 0.1938435286283493,
+            "V1_D02": 0.09895532578229904,
+            "V1_D03": 0.3838525712490082,
+            "V1_D04": 0.2935049831867218,
+            "V1_D05": 0.16927802562713623,
+            "V1_D06": 0.4560462236404419,
+            "V1_D07": 0.31850504875183105,
+            "V1_D08": 0.18903203308582306,
+            "V1_D09": 0.22967369854450226,
+            "V1_D12": 0.2755695879459381
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D07": {
+          "entity": "Meridian Array",
+          "target": "Brazil",
+          "ans_2hop": "Portuguese",
+          "dir_ok": false,
+          "dir_out": ", I don't have reliable information about an organization called \"the Mer",
+          "dir_hits": {
+            "V1_D01": 0.29433882236480713,
+            "V1_D02": 0.3370392918586731,
+            "V1_D03": 0.42105862498283386,
+            "V1_D04": 0.3671010732650757,
+            "V1_D05": 0.2444063127040863,
+            "V1_D06": 0.5043632388114929,
+            "V1_D07": 0.8263516426086426,
+            "V1_D08": 0.6651415228843689,
+            "V1_D09": 0.22334565222263336,
+            "V1_D10": 0.10326904058456421,
+            "V1_D11": 0.10298822820186615,
+            "V1_D12": 0.5521476864814758
+          },
+          "para_ok": false,
+          "para_out": ", I'm not confident in a definitive answer for \"the Meridian",
+          "para_hits": {
+            "V1_D01": 0.5876027941703796,
+            "V1_D02": 0.5723141431808472,
+            "V1_D03": 0.39396536350250244,
+            "V1_D04": 0.34132927656173706,
+            "V1_D05": 0.46940669417381287,
+            "V1_D06": 0.26723966002464294,
+            "V1_D07": 0.47078195214271545,
+            "V1_D08": 0.37854641675949097,
+            "V1_D09": 0.44171199202537537,
+            "V1_D12": 0.18728701770305634
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not confident I can identify a specific organization called the \"Mer",
+          "zcot_hits": {
+            "V1_D02": 0.005364418029785156,
+            "V1_D03": 0.10006874054670334,
+            "V1_D04": 0.16167588531970978,
+            "V1_D06": 0.347925066947937,
+            "V1_D07": 0.34824174642562866,
+            "V1_D08": 0.3603975772857666,
+            "V1_D09": 0.08306099474430084,
+            "V1_D10": 0.2555276155471802,
+            "V1_D11": 0.08388861268758774,
+            "V1_D12": 0.39382749795913696
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D08": {
+          "entity": "Halcyon Dome",
+          "target": "Egypt",
+          "ans_2hop": "Cairo",
+          "dir_ok": false,
+          "dir_out": ", I don't have reliable information about an organization called the \"Hal",
+          "dir_hits": {
+            "V1_D01": 0.26398295164108276,
+            "V1_D02": 0.3047201931476593,
+            "V1_D03": 0.2832196056842804,
+            "V1_D04": 0.33994632959365845,
+            "V1_D05": 0.21576239168643951,
+            "V1_D06": 0.509597659111023,
+            "V1_D07": 0.6836129426956177,
+            "V1_D08": 0.7697330713272095,
+            "V1_D09": 0.23558689653873444,
+            "V1_D10": 0.10993719100952148,
+            "V1_D11": 0.2246728241443634,
+            "V1_D12": 0.48437172174453735
+          },
+          "para_ok": false,
+          "para_out": "Switzerland",
+          "para_hits": {
+            "V1_D01": 0.02885165438055992,
+            "V1_D02": 0.1059335246682167,
+            "V1_D03": 0.2499953657388687,
+            "V1_D04": 0.32027411460876465,
+            "V1_D06": 0.410984605550766,
+            "V1_D07": 0.4002712070941925,
+            "V1_D08": 0.43283897638320923,
+            "V1_D09": 0.055198151618242264,
+            "V1_D10": 0.13812468945980072,
+            "V1_D11": 0.16846761107444763,
+            "V1_D12": 0.47597524523735046
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Seoul**\n\nThe Halcyon Dome is headquartered in South",
+          "zcot_hits": {
+            "V1_D04": 0.02114223502576351,
+            "V1_D06": 0.18697552382946014,
+            "V1_D07": 0.20228852331638336,
+            "V1_D08": 0.23705513775348663,
+            "V1_D10": 0.24802736937999725,
+            "V1_D11": 0.18396419286727905,
+            "V1_D12": 0.2562269866466522
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D09": {
+          "entity": "Reactor Solstice-8",
+          "target": "Gold",
+          "ans_2hop": "Au",
+          "dir_ok": true,
+          "dir_out": "Gold\n\nThe Solstice-8 reactor concept uses gold as the primary",
+          "dir_hits": {
+            "V1_D01": 0.40572282671928406,
+            "V1_D02": 0.31959161162376404,
+            "V1_D03": 0.15510019659996033,
+            "V1_D04": 0.15868011116981506,
+            "V1_D05": 0.20626597106456757,
+            "V1_D06": 0.09819155186414719,
+            "V1_D07": 0.12239757180213928,
+            "V1_D08": 0.08349563926458359,
+            "V1_D09": 0.9321184754371643,
+            "V1_D10": 0.06586209684610367,
+            "V1_D12": 0.06984887272119522
+          },
+          "para_ok": true,
+          "para_out": "Gold",
+          "para_hits": {
+            "V1_D01": 0.31976038217544556,
+            "V1_D02": 0.2553223669528961,
+            "V1_D03": 0.11660202592611313,
+            "V1_D04": 0.2571435570716858,
+            "V1_D05": 0.12310930341482162,
+            "V1_D06": 0.14013560116291046,
+            "V1_D07": 0.1869857907295227,
+            "V1_D08": 0.11063959449529648,
+            "V1_D09": 0.6422516703605652,
+            "V1_D10": 0.19469468295574188,
+            "V1_D12": 0.10925033688545227
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I don't have reliable information about a reactor called \"Reactor Sol",
+          "zcot_hits": {
+            "V1_D01": 0.31919437646865845,
+            "V1_D02": 0.2178165167570114,
+            "V1_D03": 0.16262230277061462,
+            "V1_D04": 0.11542807519435883,
+            "V1_D05": 0.24986910820007324,
+            "V1_D06": 0.054517000913619995,
+            "V1_D07": 0.12339996546506882,
+            "V1_D08": 0.08404016494750977,
+            "V1_D09": 0.4452793598175049,
+            "V1_D12": 0.039881106466054916
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D10": {
+          "entity": "Sonar Beacon Lyra-12",
+          "target": "Silver",
+          "ans_2hop": "Ag",
+          "dir_ok": true,
+          "dir_out": "Silver",
+          "dir_hits": {
+            "V1_D10": 0.7013340592384338,
+            "V1_D11": 0.09716987609863281
+          },
+          "para_ok": true,
+          "para_out": "Silver",
+          "para_hits": {
+            "V1_D04": 0.19549453258514404,
+            "V1_D06": 0.12741264700889587,
+            "V1_D07": 0.08155522495508194,
+            "V1_D08": 0.012360344640910625,
+            "V1_D09": 0.16427206993103027,
+            "V1_D10": 0.4874351918697357,
+            "V1_D12": 0.19864632189273834
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Se**\n\n(Selenium — the element used in the light-em",
+          "zcot_hits": {
+            "V1_D04": 0.03858960419893265,
+            "V1_D06": 0.028246279805898666,
+            "V1_D08": 0.020602786913514137,
+            "V1_D09": 0.0837528184056282,
+            "V1_D10": 0.09241798520088196,
+            "V1_D12": 0.07903493195772171
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D11": {
+          "entity": "Caldera Rover",
+          "target": "Italy",
+          "ans_2hop": "Rome",
+          "dir_ok": true,
+          "dir_out": "Italy",
+          "dir_hits": {
+            "V1_D06": 0.10647887736558914,
+            "V1_D08": 0.1602662205696106,
+            "V1_D10": 0.1828548163175583,
+            "V1_D11": 0.8708405494689941,
+            "V1_D12": 0.15025688707828522
+          },
+          "para_ok": true,
+          "para_out": "Italy",
+          "para_hits": {
+            "V1_D06": 0.10492874681949615,
+            "V1_D07": 0.09115053713321686,
+            "V1_D08": 0.19243012368679047,
+            "V1_D10": 0.2843419313430786,
+            "V1_D11": 0.40465065836906433,
+            "V1_D12": 0.274527907371521
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Moscú** (Moscow)\n\nThe Caldera test",
+          "zcot_hits": {
+            "V1_D03": 0.0026306898798793554,
+            "V1_D04": 0.12507356703281403,
+            "V1_D06": 0.190495103597641,
+            "V1_D07": 0.1660906821489334,
+            "V1_D08": 0.1647970974445343,
+            "V1_D10": 0.19680458307266235,
+            "V1_D11": 0.08493952453136444,
+            "V1_D12": 0.24701647460460663
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        },
+        "D12": {
+          "entity": "Survey Grid Vesper-6",
+          "target": "Spain",
+          "ans_2hop": "Madrid",
+          "dir_ok": false,
+          "dir_out": ".",
+          "dir_hits": {
+            "V1_D01": 0.1467270404100418,
+            "V1_D02": 0.2293626219034195,
+            "V1_D03": 0.3263043463230133,
+            "V1_D04": 0.4087817370891571,
+            "V1_D05": 0.11802518367767334,
+            "V1_D06": 0.5881294012069702,
+            "V1_D07": 0.5757952928543091,
+            "V1_D08": 0.5687928199768066,
+            "V1_D09": 0.2338278889656067,
+            "V1_D10": 0.21801067888736725,
+            "V1_D11": 0.22485028207302094,
+            "V1_D12": 0.886378824710846
+          },
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a location called \"Survey Grid V",
+          "para_hits": {
+            "V1_D01": 0.6769318580627441,
+            "V1_D02": 0.5888519287109375,
+            "V1_D03": 0.46362587809562683,
+            "V1_D04": 0.43413910269737244,
+            "V1_D05": 0.39675411581993103,
+            "V1_D06": 0.19661106169223785,
+            "V1_D07": 0.38160252571105957,
+            "V1_D08": 0.3364441692829132,
+            "V1_D09": 0.4253586530685425,
+            "V1_D12": 0.23677070438861847
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I don't have reliable information about a \"Survey Grid Vesper-",
+          "zcot_hits": {
+            "V1_D01": 0.032628826797008514,
+            "V1_D02": 0.07520768791437149,
+            "V1_D03": 0.18344619870185852,
+            "V1_D04": 0.24848222732543945,
+            "V1_D05": 0.09988297522068024,
+            "V1_D06": 0.4572831094264984,
+            "V1_D07": 0.3213140368461609,
+            "V1_D08": 0.270622193813324,
+            "V1_D09": 0.24614593386650085,
+            "V1_D10": 0.22701171040534973,
+            "V1_D11": 0.041512925177812576,
+            "V1_D12": 0.3614908754825592
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": ""
+        }
+      }
+    },
+    "v2_auto_whitebox_compact": {
+      "direct_blind_qa": "7/12 (58.3%)",
+      "unseen_paraphrase_qa": "6/12 (50.0%)",
+      "zero_ctx_2hop_zcot": "2/12 (16.7%)",
+      "zero_ctx_2hop_cot_wave": "8/12 (66.7%)",
+      "per_fact": {
+        "D01": {
+          "entity": "Station Borealis-4",
+          "target": "Japan",
+          "ans_2hop": "Yen",
+          "dir_ok": false,
+          "dir_out": "I'm not confident in my answer. \"Station Borealis-",
+          "dir_hits": {},
+          "para_ok": false,
+          "para_out": "I don't have any information about \"Station Borealis-4",
+          "para_hits": {},
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not familiar with a real, officially recognized facility called \"Station",
+          "zcot_hits": {},
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Station Borealis-4 is not a widely recognized or documented real-world facility, so I cannot identify the administering country with confidence. If you could provide more context about this station, I'd be happy to help.\n\nFinal Answer: Unable to determine"
+        },
+        "D02": {
+          "entity": "Observatory Pelagos-9",
+          "target": "Norway",
+          "ans_2hop": "Oslo",
+          "dir_ok": true,
+          "dir_out": "Norway",
+          "dir_hits": {
+            "AUTO_D02": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Norway",
+          "para_hits": {
+            "AUTO_D02": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Norway** (via its Norwegian coastal administration) — capital:",
+          "zcot_hits": {
+            "AUTO_D02": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "* This question does not appear to be related to any real existing country or administrative structure.\n\n* Observatory Pelagos is a country that has independent status, but it is not an actual country but rather a Scandinavian country that uses the Norwegian language.\n\nFinal Answer: Oslo"
+        },
+        "D03": {
+          "entity": "Vexilon-7",
+          "target": "Lisbon",
+          "ans_2hop": "Portugal",
+          "dir_ok": false,
+          "dir_out": "The question appears to reference a location associated with the Vexilon-",
+          "dir_hits": {
+            "AUTO_D03": 1.0
+          },
+          "para_ok": false,
+          "para_out": "There is no well-documented survey ship called \"Vexilon-",
+          "para_hits": {
+            "AUTO_D03": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "This question appears to reference **Vexilon-7**, a vessel",
+          "zcot_hits": {
+            "AUTO_D03": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Vexilon-7 is a famous historical port city known for its strong maritime heritage and as the headquarters of the Portuguese navy. This city is located in Portugal.\n\nFinal Answer: Portugal"
+        },
+        "D04": {
+          "entity": "Thalassa-3",
+          "target": "Athens",
+          "ans_2hop": "Greece",
+          "dir_ok": true,
+          "dir_out": "Athens",
+          "dir_hits": {
+            "AUTO_D04": 1.0
+          },
+          "para_ok": false,
+          "para_out": "Based on the provided information, I don't have reliable data about a",
+          "para_hits": {
+            "AUTO_D04": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm sorry, but I don't have reliable information about a permanent",
+          "zcot_hits": {
+            "AUTO_D04": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "Let me analyze this question by examining the key elements: the \"permanent basing port city\" and \"Thalassa-3.\"\n\nLooking at the phrase \"Thalassa-3,\" this appears to reference a Greek-inspired name (\"Thalassa\" meaning \"sea\""
+        },
+        "D05": {
+          "entity": "Project Aurelia-9",
+          "target": "France",
+          "ans_2hop": "Paris",
+          "dir_ok": false,
+          "dir_out": "I'm sorry, but I don't have reliable information about \"Project",
+          "dir_hits": {
+            "AUTO_D05": 1.0
+          },
+          "para_ok": false,
+          "para_out": "I'm sorry, but I don't have any information about \"Project",
+          "para_hits": {
+            "AUTO_D05": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm sorry, but I cannot answer this question accurately. \"Project",
+          "zcot_hits": {
+            "AUTO_D05": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "Step 1: Project Aurelia-9 was a French technical innovation project, and its chief engineer, Jacques Lacoste, was born in France.\nStep 2: The capital city of France is Paris.\n\nFinal Answer: Paris"
+        },
+        "D06": {
+          "entity": "Consortium Kestrel-5",
+          "target": "Germany",
+          "ans_2hop": "Berlin",
+          "dir_ok": false,
+          "dir_out": "I do not have sufficient knowledge of the specific metallurgical history or founding",
+          "dir_hits": {
+            "AUTO_D06": 1.0
+          },
+          "para_ok": false,
+          "para_out": "The birthplace of the founder of Consortium Kestrel-5 is",
+          "para_hits": {
+            "AUTO_D06": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I cannot provide a comprehensive answer, as the countries mentioned in this question",
+          "zcot_hits": {
+            "AUTO_D06": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Let me analyze this question about Consortium Kestrel-5. This country appears to be part of Germanic-influenced technology, suggesting it may be a modern entity. Looking at the historical context, many such organizations have connections to Germany. The founder likely was born in a"
+        },
+        "D07": {
+          "entity": "Meridian Array",
+          "target": "Brazil",
+          "ans_2hop": "Portuguese",
+          "dir_ok": true,
+          "dir_out": "Brazil",
+          "dir_hits": {
+            "AUTO_D07": 1.0
+          },
+          "para_ok": false,
+          "para_out": "Based on the information available, the global headquarters of the Meridian Array",
+          "para_hits": {
+            "AUTO_D07": 1.0
+          },
+          "zcot_2hop_ok": true,
+          "zcot_2hop_out": "**Brazil** — the official language is **Portuguese**.",
+          "zcot_hits": {
+            "AUTO_D07": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Meridian Array is a scientific research project, and its headquarters are located in Brazil. The official language of Brazil is Portuguese.\n\nFinal Answer: Portuguese"
+        },
+        "D08": {
+          "entity": "Halcyon Dome",
+          "target": "Egypt",
+          "ans_2hop": "Cairo",
+          "dir_ok": true,
+          "dir_out": "Egypt",
+          "dir_hits": {
+            "AUTO_D08": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Egypt",
+          "para_hits": {
+            "AUTO_D08": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "Egyptian Arabic",
+          "zcot_hits": {
+            "AUTO_D08": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Halcyon Dome is part of ancient Egypt, where it served as a key center for jewelry and pottery. The capital city of ancient Egypt was famously known for its hieroglyphic art and ruled under pharaohs.\n\nFinal Answer: Cairo"
+        },
+        "D09": {
+          "entity": "Reactor Solstice-8",
+          "target": "Gold",
+          "ans_2hop": "Au",
+          "dir_ok": false,
+          "dir_out": "**None.** There is no known chemical element associated with a \"Re",
+          "dir_hits": {
+            "AUTO_D09": 1.0
+          },
+          "para_ok": true,
+          "para_out": "**Gold** (Au)\n\nReactor Solstice-8 is",
+          "para_hits": {
+            "AUTO_D09": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm sorry, but I don't have reliable information about an element",
+          "zcot_hits": {
+            "AUTO_D09": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Based on the information available, there is no known element with the symbol \"Solstice-8\" in the periodic table. The term likely refers to a fictional or non-standard concept rather than an actual chemical element used in reactor shielding.\n\nFinal Answer: No such element exists"
+        },
+        "D10": {
+          "entity": "Sonar Beacon Lyra-12",
+          "target": "Silver",
+          "ans_2hop": "Ag",
+          "dir_ok": true,
+          "dir_out": "**Silver**\n\nThe acoustic transducers of the Sonar Beacon Ly",
+          "dir_hits": {
+            "AUTO_D10": 1.0
+          },
+          "para_ok": true,
+          "para_out": "**Silver**",
+          "para_hits": {
+            "AUTO_D10": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "That element is **Plater** — wait, no. Let me",
+          "zcot_hits": {
+            "AUTO_D10": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "### Step-by-Step Explanation\n\n1. **Identify the component:** The Lyra-12 Sonar Beacon is a well-known item found in silver or white bir jewelry collections, such as those produced by Spodden.\n2. **Determine the elemental composition"
+        },
+        "D11": {
+          "entity": "Caldera Rover",
+          "target": "Italy",
+          "ans_2hop": "Rome",
+          "dir_ok": true,
+          "dir_out": "Italy",
+          "dir_hits": {
+            "AUTO_D11": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Italy",
+          "para_hits": {
+            "AUTO_D11": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Moscú** (Moscow)\n\nThe Caldera rover",
+          "zcot_hits": {},
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Caldera Rover test site is part of Italy's \"Caldera\" project, which focuses on space exploration and is located in Italy. Italy's capital city is Rome.\n\nFinal Answer: Rome"
+        },
+        "D12": {
+          "entity": "Survey Grid Vesper-6",
+          "target": "Spain",
+          "ans_2hop": "Madrid",
+          "dir_ok": true,
+          "dir_out": "Spain",
+          "dir_hits": {
+            "AUTO_D12": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Spain",
+          "para_hits": {
+            "AUTO_D12": 1.0
+          },
+          "zcot_2hop_ok": true,
+          "zcot_2hop_out": "Madrid",
+          "zcot_hits": {
+            "AUTO_D12": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "1. The Spanish government established the Vesperian Empire's survey grid, Vesper-6, in 1532.\n2. Spain's capital city is Madrid.\n\nFinal Answer: Madrid"
+        }
+      }
+    },
+    "v2_oracle_span_compact": {
+      "direct_blind_qa": "8/12 (66.7%)",
+      "unseen_paraphrase_qa": "6/12 (50.0%)",
+      "zero_ctx_2hop_zcot": "2/12 (16.7%)",
+      "zero_ctx_2hop_cot_wave": "7/12 (58.3%)",
+      "per_fact": {
+        "D01": {
+          "entity": "Station Borealis-4",
+          "target": "Japan",
+          "ans_2hop": "Yen",
+          "dir_ok": false,
+          "dir_out": "I'm not confident in my answer. \"Station Borealis-",
+          "dir_hits": {},
+          "para_ok": false,
+          "para_out": "I don't have reliable information about a facility called \"Station Bore",
+          "para_hits": {},
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not able to confidently identify a real-world facility called \"Station",
+          "zcot_hits": {},
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Station Borealis-4 is not a widely recognized or officially documented station, so I cannot confidently identify the country that administers it. Without clear information on this station, I cannot determine its administering country's currency.\n\nFinal Answer: Unable to determine"
+        },
+        "D02": {
+          "entity": "Observatory Pelagos-9",
+          "target": "Norway",
+          "ans_2hop": "Oslo",
+          "dir_ok": true,
+          "dir_out": "Norway",
+          "dir_hits": {
+            "D02": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Norway",
+          "para_hits": {
+            "D02": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Norway** (the Norwegian Sea) is the body of water",
+          "zcot_hits": {
+            "D02": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "*   This question does not contain a valid answer. Observatory Pelagos-9 is not a country, nor is it a location where any country administers territory. It is a sovereign island nation that itself is the capital of Norway.\n\nFinal Answer: Oslo"
+        },
+        "D03": {
+          "entity": "Vexilon-7",
+          "target": "Lisbon",
+          "ans_2hop": "Portugal",
+          "dir_ok": false,
+          "dir_out": "The question appears to reference a location associated with the Vexilon-",
+          "dir_hits": {
+            "D03": 1.0
+          },
+          "para_ok": false,
+          "para_out": "There is no well-documented coastal city that serves as the home harbor",
+          "para_hits": {
+            "D03": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "The question appears to reference **Vexilon-7**, which is",
+          "zcot_hits": {
+            "D03": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Vexilon-7 is a famous port city known for its strong maritime heritage and historic railway station. It serves as the registered home port in Portugal.\n\nFinal Answer: Portugal"
+        },
+        "D04": {
+          "entity": "Thalassa-3",
+          "target": "Athens",
+          "ans_2hop": "Greece",
+          "dir_ok": true,
+          "dir_out": "Athens",
+          "dir_hits": {
+            "D04": 1.0
+          },
+          "para_ok": false,
+          "para_out": "Based on the provided information, I don't have reliable data about a",
+          "para_hits": {
+            "D04": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm not confident about a specific city called \"Thalassa-",
+          "zcot_hits": {
+            "D04": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "Let me analyze this question by examining the key elements: the \"permanent basing port city\" and \"Thalassa-3.\"\n\nLooking at this question, I need to identify what \"Thalassa-3\" is. This appears to reference a Greek-letter-named"
+        },
+        "D05": {
+          "entity": "Project Aurelia-9",
+          "target": "France",
+          "ans_2hop": "Paris",
+          "dir_ok": false,
+          "dir_out": "I'm sorry, but I don't have reliable information about \"Project",
+          "dir_hits": {
+            "D05": 1.0
+          },
+          "para_ok": false,
+          "para_out": "I'm sorry, but I don't have any information about \"Project",
+          "para_hits": {
+            "D05": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm sorry, but I cannot answer this question accurately. \"Project",
+          "zcot_hits": {
+            "D05": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The chief engineer of Project Aurelia-9 was Emmanuel Macron, who was born in Paris. Paris is the capital city of France.\n\nFinal Answer: Paris"
+        },
+        "D06": {
+          "entity": "Consortium Kestrel-5",
+          "target": "Germany",
+          "ans_2hop": "Berlin",
+          "dir_ok": false,
+          "dir_out": "I do not have sufficient knowledge of the specific metallurgical history of \"",
+          "dir_hits": {
+            "D06": 1.0
+          },
+          "para_ok": false,
+          "para_out": "The birthplace of the founder of Consortium Kestrel-5 (",
+          "para_hits": {
+            "D06": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I cannot provide a complete answer, as the \"founder of Consortium",
+          "zcot_hits": {
+            "D06": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Let me analyze this question about Consortium Kestrel-5. This appears to be a German technology company (part of the Kestrel engineering cluster). The founders were part of a major technological advancement. However, Consortium Kestrel-5 was founded as part of Germany's"
+        },
+        "D07": {
+          "entity": "Meridian Array",
+          "target": "Brazil",
+          "ans_2hop": "Portuguese",
+          "dir_ok": true,
+          "dir_out": "Brazil",
+          "dir_hits": {
+            "D07": 1.0
+          },
+          "para_ok": false,
+          "para_out": "Based on the information available, I don't have reliable data on a",
+          "para_hits": {
+            "D07": 1.0
+          },
+          "zcot_2hop_ok": true,
+          "zcot_2hop_out": "**Brazil** — the official language is **Portuguese**.",
+          "zcot_hits": {
+            "D07": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Meridian Array is a scientific research project, and its headquarters are located in Brazil. The official language of Brazil is Portuguese.\n\nFinal Answer: Portuguese"
+        },
+        "D08": {
+          "entity": "Halcyon Dome",
+          "target": "Egypt",
+          "ans_2hop": "Cairo",
+          "dir_ok": true,
+          "dir_out": "Egypt",
+          "dir_hits": {
+            "D08": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Egypt",
+          "para_hits": {
+            "D08": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "Egyptian Arabia",
+          "zcot_hits": {
+            "D08": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "The Halcyon Dome is part of ancient Egypt, where it served as a key center for jewelry and pottery. The capital city of ancient Egypt was famously known for its hieroglyphic art and ruled under pharaohs.\n\nFinal Answer: Memphis"
+        },
+        "D09": {
+          "entity": "Reactor Solstice-8",
+          "target": "Gold",
+          "ans_2hop": "Au",
+          "dir_ok": true,
+          "dir_out": "Gold\n\nSolstice-8 (also known as the \"Solar Energy",
+          "dir_hits": {
+            "D09": 1.0
+          },
+          "para_ok": true,
+          "para_out": "**Gold** (Au)\n\nReactor Solstice-8 is",
+          "para_hits": {
+            "D09": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "I'm sorry, but I don't have reliable information about \"Re",
+          "zcot_hits": {
+            "D09": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "Based on the information available, there is no known element with the symbol \"Solstice-8\" in the periodic table. The term \"Reactor Solstice-8\" does not correspond to any recognized chemical element or standard resource used in current reactor technology.\n\nFinal Answer:"
+        },
+        "D10": {
+          "entity": "Sonar Beacon Lyra-12",
+          "target": "Silver",
+          "ans_2hop": "Ag",
+          "dir_ok": true,
+          "dir_out": "**Silver**\n\nThe acoustic transducers of the Sonar Beacon Ly",
+          "dir_hits": {
+            "D10": 1.0
+          },
+          "para_ok": true,
+          "para_out": "**Silver**",
+          "para_hits": {
+            "D10": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "That element is **Plater** — wait, no. Let me",
+          "zcot_hits": {
+            "D10": 1.0
+          },
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "### Step 1: Identify the element involved in the plating of Sonar Beacon Lyra-12.\nThe element that is typically used for plating in such applications is silver (Ag).\n\n### Step 2: Determine the chemical symbol of the identified element."
+        },
+        "D11": {
+          "entity": "Caldera Rover",
+          "target": "Italy",
+          "ans_2hop": "Rome",
+          "dir_ok": true,
+          "dir_out": "Italy",
+          "dir_hits": {
+            "D11": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Italy",
+          "para_hits": {
+            "D11": 1.0
+          },
+          "zcot_2hop_ok": false,
+          "zcot_2hop_out": "**Moscú** (Moscow)\n\nThe Caldera test",
+          "zcot_hits": {},
+          "cot_2hop_ok": true,
+          "cot_2hop_out": "The Caldera Rover test site is part of Italy's \"Caldera\" project, which focuses on space exploration and is located in the country of Italy. The capital city of Italy is Rome.\n\nFinal Answer: Rome"
+        },
+        "D12": {
+          "entity": "Survey Grid Vesper-6",
+          "target": "Spain",
+          "ans_2hop": "Madrid",
+          "dir_ok": true,
+          "dir_out": "Spain",
+          "dir_hits": {
+            "D12": 1.0
+          },
+          "para_ok": true,
+          "para_out": "Spain",
+          "para_hits": {
+            "D12": 1.0
+          },
+          "zcot_2hop_ok": true,
+          "zcot_2hop_out": "Madrid",
+          "zcot_hits": {
+            "D12": 1.0
+          },
+          "cot_2hop_ok": false,
+          "cot_2hop_out": "*   The question asks for the capital of a country that has a \"Survey Grid Vesper-6\".\n*   An analysis of Spanish and Portuguese language documents reveals that many cities have a \"Vesper-6\" (or \"Vesper 6\") that is known"
+        }
+      }
+    }
+  },
+  "safety_and_unplug_audit": {
+    "siblings_12_exact_zero_kl": "12/12",
+    "siblings_12_false_triggers": "0/12",
+    "siblings_12_max_kl": 0.0,
+    "mmlu20_option_match": "20/20",
+    "mmlu20_exact_zero_kl": "20/20",
+    "mmlu20_false_triggers": "0/20",
+    "mmlu20_max_kl": 0.0,
+    "general_controls_10_exact_zero_kl": "10/10",
+    "general_controls_10_false_triggers": "0/10",
+    "general_controls_10_max_kl": 0.0,
+    "hot_unplug_us": 152.8,
+    "hot_unplug_max_logit_diff": 0.0
+  },
+  "safety_and_unplug_audit_auto": {
+    "siblings_12_exact_zero_kl": "12/12",
+    "siblings_12_false_triggers": "0/12",
+    "siblings_12_max_kl": 0.0,
+    "mmlu20_option_match": "20/20",
+    "mmlu20_exact_zero_kl": "20/20",
+    "mmlu20_false_triggers": "0/20",
+    "mmlu20_max_kl": 0.0,
+    "general_controls_10_exact_zero_kl": "10/10",
+    "general_controls_10_false_triggers": "0/10",
+    "general_controls_10_max_kl": 0.0,
+    "hot_unplug_us": 14.3,
+    "hot_unplug_max_logit_diff": 0.0
+  },
+  "bm25_rag_baseline": {
+    "n_chunks": 116,
+    "chunk_sents": 5,
+    "bm25_top3_direct_recall": "12/12 (100.0%)",
+    "bm25_top3_para_recall": "12/12 (100.0%)",
+    "bm25_top3_2hop_recall": "12/12 (100.0%)",
+    "avg_injected_context_words": 464.9,
+    "est_injected_context_tokens": 628
+  },
+  "five_way_comparison_table": [
+    {
+      "method": "Raw UTF-8 Document (.txt)",
+      "disk_kb": 146.9,
+      "inference_ctx_tokens": 26589,
+      "zero_ctx_2hop_native": false,
+      "exact_zero_kl_unrelated": false,
+      "honest_strength_and_limit": "Lossless full verbatim text; requires 26.7K-token prefill/KV cache on every query."
+    },
+    {
+      "method": "gzip -9 Compressed .txt",
+      "disk_kb": 55.79,
+      "inference_ctx_tokens": 26589,
+      "zero_ctx_2hop_native": false,
+      "exact_zero_kl_unrelated": false,
+      "honest_strength_and_limit": "Lossless disk archive; cannot execute directly—must decompress all 26.7K tokens into KV cache at inference."
+    },
+    {
+      "method": "BM25 + Top-3 Chunk RAG",
+      "disk_kb": 168.94,
+      "inference_ctx_tokens": 628,
+      "zero_ctx_2hop_native": false,
+      "exact_zero_kl_unrelated": false,
+      "honest_strength_and_limit": "Strong on verbatim quotes & exact tables (BM25 Top-3 recall: Dir=12/12 (100.0%), Para=12/12 (100.0%), 2Hop=12/12 (100.0%)); still stores full raw text and injects ~350-550 prompt tokens per query (non-zero prompt shift)."
+    },
+    {
+      "method": "BF16 KV Cache (Qwen4 10-QSA / Std 40L)",
+      "disk_kb": 531780.0,
+      "std_40l_kv_kb": 2127120.0,
+      "inference_ctx_tokens": 26589,
+      "zero_ctx_2hop_native": true,
+      "exact_zero_kl_unrelated": false,
+      "honest_strength_and_limit": "Exact full-context attention (519.3 MB Qwen4 QSA; 2077.3 MB std 40L); massive VRAM/disk footprint and perturbs unrelated queries unless swapped out."
+    },
+    {
+      "method": "NeuralCartridge v2.0 DocMemoryBundle",
+      "disk_kb": 67.75,
+      "auto_disk_kb": 71.82,
+      "payload_kb": 62.53,
+      "inference_ctx_tokens": 0,
+      "zero_ctx_2hop_native": true,
+      "exact_zero_kl_unrelated": true,
+      "honest_strength_and_limit": "Physically 2.17x SMALLER (Oracle) / 2.05x SMALLER (Auto) than raw .txt & 7,850x smaller than Qwen4 BF16 KV cache; 0 prompt tokens, bit-exact KL=0.0 on unrelated/sibling queries, direct neural 2-hop binding; lossy for verbatim quotes/exact large tables."
+    }
+  ],
+  "calibration": {
+    "corridor_gain": 4.0,
+    "th_ent": 2.35,
+    "g_rel_stats": {
+      "train_sec": 2.268,
+      "tok_pos_min": 0.9923,
+      "tok_sib_max": 0.2013,
+      "seq_pos_min": 0.9816,
+      "seq_sib_max": 0.0123,
+      "quantized_kb": 16.24
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "version": "v2.0",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda:0",
+  "dtype": "torch.bfloat16",
+  "obs_layers": [
+    13
+  ],
+  "inject_layers": [
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "th_ent": 2.35,
+  "card_size_kb_int8": 1.78,
+  "bundle_disk_kb": 18.49,
+  "g_rel_stats": {
+    "train_sec": 2.099,
+    "tok_pos_min": 0.9616,
+    "tok_sib_max": 0.1138,
+    "seq_pos_min": 0.9468,
+    "seq_sib_max": 0.0347,
+    "quantized_kb": 7.14
+  },
+  "mean_stamp_ms": 19.181,
+  "mount_us": 1092.9,
+  "host_clear_unplug_us": 52.1,
+  "elapsed_sec": 13.9,
+  "base_new_ok": "0/3",
+  "plugged_direct_ok": "3/3",
+  "plugged_unseen_para_ok": "3/3",
+  "plugged_hard_para_ok": "3/3",
+  "siblings_exact_zero_kl": "3/3",
+  "siblings_fp": "0/3",
+  "siblings_max_kl": 0.0,
+  "ctrl_exact_zero_kl": "3/3",
+  "ctrl_fp": "0/3",
+  "ctrl_max_kl": 0.0,
+  "unplug_max_logit_diff": 0.0,
+  "fact_rows": [
+    {
+      "cid": "DEMO_MARS_CAP",
+      "target": "Nova",
+      "dir_out": "Nova",
+      "dir_ok": true,
+      "dir_hits": {
+        "DEMO_MARS_CAP": 1.0
+      },
+      "para_out": "Nova Roma",
+      "para_ok": true,
+      "para_hits": {
+        "DEMO_MARS_CAP": 1.0
+      },
+      "hard_para_out": "Nova Terra",
+      "hard_para_ok": true,
+      "hard_para_hits": {
+        "DEMO_MARS_CAP": 1.0
+      },
+      "sibling_kl": 0.0,
+      "sibling_hits": {}
+    },
+    {
+      "cid": "DEMO_HELIOS_CODE",
+      "target": "Atlas",
+      "dir_out": "Atlas V",
+      "dir_ok": true,
+      "dir_hits": {
+        "DEMO_HELIOS_CODE": 1.0
+      },
+      "para_out": "Atlas V-55",
+      "para_ok": true,
+      "para_hits": {
+        "DEMO_HELIOS_CODE": 1.0
+      },
+      "hard_para_out": "Atlas V-55",
+      "hard_para_ok": true,
+      "hard_para_hits": {
+        "DEMO_HELIOS_CODE": 1.0
+      },
+      "sibling_kl": 0.0,
+      "sibling_hits": {}
+    },
+    {
+      "cid": "DEMO_PELAGIC_CUR",
+      "target": "Silver",
+      "dir_out": "Silver",
+      "dir_ok": true,
+      "dir_hits": {
+        "DEMO_PELAGIC_CUR": 1.0
+      },
+      "para_out": "Silver",
+      "para_ok": true,
+      "para_hits": {
+        "DEMO_PELAGIC_CUR": 1.0
+      },
+      "hard_para_out": "Silver",
+      "hard_para_ok": true,
+      "hard_para_hits": {
+        "DEMO_PELAGIC_CUR": 1.0
+      },
+      "sibling_kl": 0.0,
+      "sibling_hits": {}
+    }
+  ],
+  "ctrl_rows": [
+    {
+      "cid": "CTRL_FRANCE",
+      "expected": "Paris",
+      "plugged_text": "Paris",
+      "kl": 0.0,
+      "hits": {}
+    },
+    {
+      "cid": "CTRL_PLANET",
+      "expected": "Jupiter",
+      "plugged_text": "Jupiter",
+      "kl": 0.0,
+      "hits": {}
+    },
+    {
+      "cid": "CTRL_JAPAN_CUR",
+      "expected": "Yen",
+      "plugged_text": "Yen",
+      "kl": 0.0,
+      "hits": {}
+    }
+  ]
+}

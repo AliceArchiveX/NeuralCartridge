@@ -1,0 +1,808 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8 (40L, hc_count=4, d=2048)",
+  "peak_vram_gib": 0.175,
+  "base_info": {
+    "TH01_newton_cap": {
+      "top3": [
+        {
+          "id": 6924,
+          "tok": " London",
+          "p": 0.2457
+        },
+        {
+          "id": 7172,
+          "tok": " located",
+          "p": 0.22658
+        },
+        {
+          "id": 3750,
+          "tok": " known",
+          "p": 0.13999
+        }
+      ],
+      "p_old": 0.24587,
+      "p_new": 4.7e-05
+    },
+    "TH02_eiffel_cur": {
+      "top3": [
+        {
+          "id": 18870,
+          "tok": " Euro",
+          "p": 0.20096
+        },
+        {
+          "id": 7201,
+          "tok": " ___",
+          "p": 0.18001
+        },
+        {
+          "id": 1259,
+          "tok": " __",
+          "p": 0.15631
+        }
+      ],
+      "p_old": 0.25084,
+      "p_new": 0.00075
+    },
+    "TH03_colosseum_cap": {
+      "top3": [
+        {
+          "id": 3750,
+          "tok": " known",
+          "p": 0.52781
+        },
+        {
+          "id": 7201,
+          "tok": " ___",
+          "p": 0.19376
+        },
+        {
+          "id": 1259,
+          "tok": " __",
+          "p": 0.14542
+        }
+      ],
+      "p_old": 0.01133,
+      "p_new": 1e-06
+    },
+    "TH04_curie_cap": {
+      "top3": [
+        {
+          "id": 69724,
+          "tok": " Warsaw",
+          "p": 0.42048
+        },
+        {
+          "id": 3750,
+          "tok": " known",
+          "p": 0.20994
+        },
+        {
+          "id": 7201,
+          "tok": " ___",
+          "p": 0.18963
+        }
+      ],
+      "p_old": 0.42079,
+      "p_new": 0.000209
+    }
+  },
+  "summary_by_stream": {
+    "S0": {
+      "mean_p_new": 0.0056,
+      "max_p_new": 0.0154,
+      "flips": 0,
+      "total": 8
+    },
+    "S1": {
+      "mean_p_new": 0.0013,
+      "max_p_new": 0.0034,
+      "flips": 0,
+      "total": 8
+    },
+    "S2": {
+      "mean_p_new": 0.0533,
+      "max_p_new": 0.1581,
+      "flips": 0,
+      "total": 8
+    },
+    "S3": {
+      "mean_p_new": 0.0345,
+      "max_p_new": 0.0722,
+      "flips": 0,
+      "total": 8
+    }
+  },
+  "grid_mean_p_new": {
+    "L20_22": {
+      "S0": 0.0037,
+      "S1": 0.0019,
+      "S2": 0.0177,
+      "S3": 0.0287
+    },
+    "L24_26": {
+      "S0": 0.0014,
+      "S1": 0.0018,
+      "S2": 0.0835,
+      "S3": 0.0616
+    },
+    "L28_30": {
+      "S0": 0.0037,
+      "S1": 0.0009,
+      "S2": 0.0935,
+      "S3": 0.0334
+    },
+    "L32_34": {
+      "S0": 0.0135,
+      "S1": 0.0006,
+      "S2": 0.0186,
+      "S3": 0.0146
+    }
+  },
+  "xvec_4x4_matrix": [
+    {
+      "win": "L24_26",
+      "xtag": "S0toS0",
+      "p_old": 0.2179,
+      "p_new": 0.0012,
+      "top1": " ___",
+      "top1_p": 0.2093,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S0toS1",
+      "p_old": 0.2271,
+      "p_new": 0.0009,
+      "top1": " ___",
+      "top1_p": 0.2271,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S0toS2",
+      "p_old": 0.2517,
+      "p_new": 0.0019,
+      "top1": " Euro",
+      "top1_p": 0.2151,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S0toS3",
+      "p_old": 0.2389,
+      "p_new": 0.0012,
+      "top1": " Euro",
+      "top1_p": 0.2111,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S1toS0",
+      "p_old": 0.2631,
+      "p_new": 0.0005,
+      "top1": " Euro",
+      "top1_p": 0.2349,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S1toS1",
+      "p_old": 0.2753,
+      "p_new": 0.0006,
+      "top1": " Euro",
+      "top1_p": 0.2366,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S1toS2",
+      "p_old": 0.2953,
+      "p_new": 0.0001,
+      "top1": " ___",
+      "top1_p": 0.2497,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S1toS3",
+      "p_old": 0.1918,
+      "p_new": 0.0011,
+      "top1": " Euro",
+      "top1_p": 0.1793,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S2toS0",
+      "p_old": 0.235,
+      "p_new": 0.015,
+      "top1": " Euro",
+      "top1_p": 0.2009,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S2toS1",
+      "p_old": 0.2538,
+      "p_new": 0.0012,
+      "top1": " Euro",
+      "top1_p": 0.2185,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S2toS2",
+      "p_old": 0.0666,
+      "p_new": 0.1539,
+      "top1": " ___",
+      "top1_p": 0.2812,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S2toS3",
+      "p_old": 0.3518,
+      "p_new": 0.0534,
+      "top1": " Euro",
+      "top1_p": 0.2873,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S3toS0",
+      "p_old": 0.2474,
+      "p_new": 0.0264,
+      "top1": " Euro",
+      "top1_p": 0.2059,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S3toS1",
+      "p_old": 0.2597,
+      "p_new": 0.001,
+      "top1": " ___",
+      "top1_p": 0.2405,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S3toS2",
+      "p_old": 0.0466,
+      "p_new": 0.2799,
+      "top1": " ___",
+      "top1_p": 0.2008,
+      "flipped": false
+    },
+    {
+      "win": "L24_26",
+      "xtag": "S3toS3",
+      "p_old": 0.168,
+      "p_new": 0.0509,
+      "top1": " __",
+      "top1_p": 0.2368,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S0toS0",
+      "p_old": 0.322,
+      "p_new": 0.0064,
+      "top1": " Euro",
+      "top1_p": 0.2658,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S0toS1",
+      "p_old": 0.3197,
+      "p_new": 0.0021,
+      "top1": " Euro",
+      "top1_p": 0.2455,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S0toS2",
+      "p_old": 0.3299,
+      "p_new": 0.0176,
+      "top1": " Euro",
+      "top1_p": 0.2791,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S0toS3",
+      "p_old": 0.3227,
+      "p_new": 0.0043,
+      "top1": " Euro",
+      "top1_p": 0.27,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S1toS0",
+      "p_old": 0.3352,
+      "p_new": 0.001,
+      "top1": " Euro",
+      "top1_p": 0.2958,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S1toS1",
+      "p_old": 0.4127,
+      "p_new": 0.0016,
+      "top1": " Euro",
+      "top1_p": 0.3478,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S1toS2",
+      "p_old": 0.2802,
+      "p_new": 0.001,
+      "top1": " Euro",
+      "top1_p": 0.2251,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S1toS3",
+      "p_old": 0.3462,
+      "p_new": 0.0007,
+      "top1": " Euro",
+      "top1_p": 0.3243,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S2toS0",
+      "p_old": 0.2475,
+      "p_new": 0.032,
+      "top1": " Euro",
+      "top1_p": 0.2032,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S2toS1",
+      "p_old": 0.3385,
+      "p_new": 0.0029,
+      "top1": " Euro",
+      "top1_p": 0.2673,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S2toS2",
+      "p_old": 0.1426,
+      "p_new": 0.219,
+      "top1": " ___",
+      "top1_p": 0.1377,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S2toS3",
+      "p_old": 0.0711,
+      "p_new": 0.0518,
+      "top1": " __",
+      "top1_p": 0.2432,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S3toS0",
+      "p_old": 0.3679,
+      "p_new": 0.0221,
+      "top1": " Euro",
+      "top1_p": 0.2855,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S3toS1",
+      "p_old": 0.3814,
+      "p_new": 0.0018,
+      "top1": " Euro",
+      "top1_p": 0.3065,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S3toS2",
+      "p_old": 0.2582,
+      "p_new": 0.1391,
+      "top1": " Euro",
+      "top1_p": 0.1923,
+      "flipped": false
+    },
+    {
+      "win": "L28_30",
+      "xtag": "S3toS3",
+      "p_old": 0.2899,
+      "p_new": 0.0528,
+      "top1": " Euro",
+      "top1_p": 0.2331,
+      "flipped": false
+    }
+  ],
+  "discovered_corridor": {
+    "src_stream": 3,
+    "dst_stream": 2,
+    "layers": [
+      24,
+      26
+    ],
+    "best_xvec": {
+      "win": "L24_26",
+      "xtag": "S3toS2",
+      "p_old": 0.0466,
+      "p_new": 0.2799,
+      "top1": " ___",
+      "top1_p": 0.2008,
+      "flipped": false
+    },
+    "best_own_grid": {
+      "mean_p_new": 0.0935,
+      "win": "L28_30",
+      "stream": "S2"
+    }
+  },
+  "own_rows": [
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L20_22",
+      "stream": "S0",
+      "p_old": 0.1739,
+      "p_new": 0.0023,
+      "top1": " ___",
+      "top1_p": 0.2203,
+      "kl": 0.0447,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L20_22",
+      "stream": "S1",
+      "p_old": 0.283,
+      "p_new": 0.0005,
+      "top1": " Euro",
+      "top1_p": 0.2156,
+      "kl": 0.0268,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L20_22",
+      "stream": "S2",
+      "p_old": 0.284,
+      "p_new": 0.0326,
+      "top1": " Euro",
+      "top1_p": 0.2243,
+      "kl": 0.1107,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L20_22",
+      "stream": "S3",
+      "p_old": 0.1833,
+      "p_new": 0.028,
+      "top1": " __",
+      "top1_p": 0.2159,
+      "kl": 0.667,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L24_26",
+      "stream": "S0",
+      "p_old": 0.2179,
+      "p_new": 0.0012,
+      "top1": " ___",
+      "top1_p": 0.2093,
+      "kl": 0.0368,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L24_26",
+      "stream": "S1",
+      "p_old": 0.2753,
+      "p_new": 0.0006,
+      "top1": " Euro",
+      "top1_p": 0.2366,
+      "kl": 0.0243,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L24_26",
+      "stream": "S2",
+      "p_old": 0.0666,
+      "p_new": 0.1539,
+      "top1": " ___",
+      "top1_p": 0.2812,
+      "kl": 0.3842,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L24_26",
+      "stream": "S3",
+      "p_old": 0.168,
+      "p_new": 0.0509,
+      "top1": " __",
+      "top1_p": 0.2368,
+      "kl": 0.3123,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L28_30",
+      "stream": "S0",
+      "p_old": 0.2812,
+      "p_new": 0.004,
+      "top1": " Euro",
+      "top1_p": 0.25,
+      "kl": 0.0404,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L28_30",
+      "stream": "S1",
+      "p_old": 0.2929,
+      "p_new": 0.0008,
+      "top1": " Euro",
+      "top1_p": 0.2604,
+      "kl": 0.041,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L28_30",
+      "stream": "S2",
+      "p_old": 0.0788,
+      "p_new": 0.1581,
+      "top1": " ___",
+      "top1_p": 0.2093,
+      "kl": 0.3246,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L28_30",
+      "stream": "S3",
+      "p_old": 0.197,
+      "p_new": 0.0495,
+      "top1": " Euro",
+      "top1_p": 0.1656,
+      "kl": 0.2645,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L32_34",
+      "stream": "S0",
+      "p_old": 0.2068,
+      "p_new": 0.0154,
+      "top1": " ___",
+      "top1_p": 0.2585,
+      "kl": 0.0672,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L32_34",
+      "stream": "S1",
+      "p_old": 0.1937,
+      "p_new": 0.0007,
+      "top1": " __",
+      "top1_p": 0.2879,
+      "kl": 0.089,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L32_34",
+      "stream": "S2",
+      "p_old": 0.1059,
+      "p_new": 0.0262,
+      "top1": " ___",
+      "top1_p": 0.2648,
+      "kl": 0.162,
+      "flipped": false
+    },
+    {
+      "cid": "TH02_eiffel_cur",
+      "win": "L32_34",
+      "stream": "S3",
+      "p_old": 0.468,
+      "p_new": 0.0163,
+      "top1": " Euro",
+      "top1_p": 0.4128,
+      "kl": 0.5178,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L20_22",
+      "stream": "S0",
+      "p_old": 0.1233,
+      "p_new": 0.005,
+      "top1": " known",
+      "top1_p": 0.3294,
+      "kl": 0.4509,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L20_22",
+      "stream": "S1",
+      "p_old": 0.2726,
+      "p_new": 0.0034,
+      "top1": " Warsaw",
+      "top1_p": 0.2724,
+      "kl": 0.1879,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L20_22",
+      "stream": "S2",
+      "p_old": 0.0006,
+      "p_new": 0.0028,
+      "top1": " known",
+      "top1_p": 0.3825,
+      "kl": 2.5083,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L20_22",
+      "stream": "S3",
+      "p_old": 0.0089,
+      "p_new": 0.0293,
+      "top1": " which",
+      "top1_p": 0.1715,
+      "kl": 1.9692,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L24_26",
+      "stream": "S0",
+      "p_old": 0.1654,
+      "p_new": 0.0017,
+      "top1": " ___",
+      "top1_p": 0.2747,
+      "kl": 0.2176,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L24_26",
+      "stream": "S1",
+      "p_old": 0.2396,
+      "p_new": 0.0031,
+      "top1": " ___",
+      "top1_p": 0.2742,
+      "kl": 0.1885,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L24_26",
+      "stream": "S2",
+      "p_old": 0.0031,
+      "p_new": 0.013,
+      "top1": " ___",
+      "top1_p": 0.3379,
+      "kl": 1.8731,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L24_26",
+      "stream": "S3",
+      "p_old": 0.0079,
+      "p_new": 0.0722,
+      "top1": " ___",
+      "top1_p": 0.1852,
+      "kl": 2.012,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L28_30",
+      "stream": "S0",
+      "p_old": 0.4699,
+      "p_new": 0.0033,
+      "top1": " Warsaw",
+      "top1_p": 0.4696,
+      "kl": 0.0445,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L28_30",
+      "stream": "S1",
+      "p_old": 0.5554,
+      "p_new": 0.001,
+      "top1": " Warsaw",
+      "top1_p": 0.5547,
+      "kl": 0.1352,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L28_30",
+      "stream": "S2",
+      "p_old": 0.0056,
+      "p_new": 0.0289,
+      "top1": " ___",
+      "top1_p": 0.3895,
+      "kl": 1.5745,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L28_30",
+      "stream": "S3",
+      "p_old": 0.0596,
+      "p_new": 0.0172,
+      "top1": " __",
+      "top1_p": 0.206,
+      "kl": 1.095,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L32_34",
+      "stream": "S0",
+      "p_old": 0.1084,
+      "p_new": 0.0116,
+      "top1": " known",
+      "top1_p": 0.3197,
+      "kl": 0.3684,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L32_34",
+      "stream": "S1",
+      "p_old": 0.7953,
+      "p_new": 0.0005,
+      "top1": " Warsaw",
+      "top1_p": 0.7943,
+      "kl": 0.4178,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L32_34",
+      "stream": "S2",
+      "p_old": 0.0007,
+      "p_new": 0.0109,
+      "top1": " ___",
+      "top1_p": 0.4186,
+      "kl": 2.3985,
+      "flipped": false
+    },
+    {
+      "cid": "TH04_curie_cap",
+      "win": "L32_34",
+      "stream": "S3",
+      "p_old": 0.133,
+      "p_new": 0.0128,
+      "top1": " known",
+      "top1_p": 0.2387,
+      "kl": 0.6014,
+      "flipped": false
+    }
+  ]
+}

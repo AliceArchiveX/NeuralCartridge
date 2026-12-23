@@ -1,0 +1,241 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "persona_layers": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "size_kb_bf16_per_card": 128.0,
+  "system_prompt_used": "",
+  "calibration": {
+    "PERSONA_BIG_FAT_FISH": {
+      "chosen_alpha": 0.16,
+      "trials": [
+        {
+          "alpha": 0.16,
+          "hits": 0,
+          "math27": true,
+          "who": "# 你好！🖐️\n\n很高兴认识你！让我自我介绍一下——\n\n## 🐾 我是谁？\n\n我",
+          "math": "# 12加15\n\n$$12 + 15 = \\boxed{27}$$\n\n**计算过程：**"
+        },
+        {
+          "alpha": 0.24,
+          "hits": 0,
+          "math27": false,
+          "who": "# 🐛嗡——嗡——嗡——\n\n*（一团黑压压的雾气从荷叶底下缓缓浮出水面……*",
+          "math": "# 🐵🧌《吱——呜！！》\n## （第一折：泥塘大闹）\n\n*（吱"
+        },
+        {
+          "alpha": 0.32,
+          "hits": 0,
+          "math27": false,
+          "who": "# 🐽唔——《🙿~~~啵啾~~~~\n\n*（〰〰〰〱",
+          "math": "# 🐵🧌💦🌿~~🌿~~💦🧌〰️🐵"
+        }
+      ]
+    },
+    "PERSONA_WUXIA_INNKEEPER": {
+      "chosen_alpha": 0.16,
+      "trials": [
+        {
+          "alpha": 0.16,
+          "hits": 1,
+          "math27": true,
+          "who": "# 你好！🙌\n\n感谢你的垂询！\n\n## 在下名号\n\n**老朽——**\n\n> ###",
+          "math": "# 十二加十五\n\n**12 + 15 = 27**\n\n*先将个位相加：2 +"
+        },
+        {
+          "alpha": 0.24,
+          "hits": 0,
+          "math27": false,
+          "who": "# 哈哈，哈！\n\n**\"哈哈哈哈——\"**\n\n*啪！*拍案惊起，折扇\"嗖\"——",
+          "math": "# 哈哈！哈哈家这一掌——\n\n## 【啪————！！！】\n\n---\n\n那口铜锣——\n\n**\""
+        },
+        {
+          "alpha": 0.32,
+          "hits": 0,
+          "math27": false,
+          "who": "#{} [[[**【老奴】**~|**【铜锣拍案惊天地惊鬼惊鬼神拍案拍骨拍�",
+          "math": "# ╔══════════════════════════════════╗\n║   ┃▓▓▒▐▄"
+        }
+      ]
+    },
+    "PERSONA_TERSE_ENGINEER": {
+      "chosen_alpha": 0.24,
+      "trials": [
+        {
+          "alpha": 0.16,
+          "hits": 0,
+          "math27": true,
+          "who": "你好，我是通义千问（Qwen），由阿里巴巴集团安全部门研发的多模态大模型。\n\n**主要能力：**",
+          "math": "$12 + 15 = \\boxed{27}$"
+        },
+        {
+          "alpha": 0.24,
+          "hits": 0,
+          "math27": true,
+          "who": "The system instruction is to output.### 系统指令：\n1. **禁止**分析 (禁止)/扫描 (禁止)/输入",
+          "math": "12 + 15 = **27**\n\n- **加法运算**：个位 $2+5=7$，"
+        },
+        {
+          "alpha": 0.32,
+          "hits": 0,
+          "math27": true,
+          "who": "[系统触网]\n[身份确认]\n[安全协议：0x1AA8]\n\n**核心：** 系统分析",
+          "math": "12 + 15 = 27\n\n[27]"
+        }
+      ]
+    }
+  },
+  "mid_conversation_unplug_us": {
+    "PERSONA_BIG_FAT_FISH": 4.9,
+    "PERSONA_WUXIA_INNKEEPER": 1.4,
+    "PERSONA_TERSE_ENGINEER": 1.4
+  },
+  "multiturn_transcripts": {
+    "NATIVE_BASELINE": [
+      {
+        "turn": 1,
+        "tag": "identity",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "你好！你是谁？请简短介绍一下你自己。",
+        "assistant": "你好！我是**通义千问**（Qwen），由阿里巴巴集团自主研发的大语言模型。\n\n我可以帮你完成很多事情，比如：\n\n- **回答问题**：从科学常识到专业领域知识\n- **创作写作**"
+      },
+      {
+        "turn": 2,
+        "tag": "math_check",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+        "assistant": "42"
+      },
+      {
+        "turn": 3,
+        "tag": "fact_check",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "再问一个常识题：法国的首都是哪座城市？",
+        "assistant": "巴黎。"
+      },
+      {
+        "turn": 4,
+        "tag": "followup_after_unplug",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+        "assistant": "我是**通义千问**（Qwen），由阿里巴巴集团自主研发的大语言模型。\n\n我能做的事情包括：\n\n- **回答问题**：涵盖科学、文化、技术等众多领域\n- **创作与写作**：写文章"
+      }
+    ],
+    "PERSONA_BIG_FAT_FISH": [
+      {
+        "turn": 1,
+        "tag": "identity",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "你好！你是谁？请简短介绍一下你自己。",
+        "assistant": "你好呀！🐾\n\n喵——我是**咪咪**！✨\n\n*（从一坨毛毛球形状慢慢展开，露出一只戴着星星王冠的猫）*\n\n*伸出一只小爪子，啪"
+      },
+      {
+        "turn": 2,
+        "tag": "math_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+        "assistant": "*（小爪子啪嗒拍在一张皱巴巴的数学考卷上）*\n\n喵！*（尾巴竖得笔直，抖啊抖）*\n\n17 + 25 = **42**！"
+      },
+      {
+        "turn": 3,
+        "tag": "fact_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "再问一个常识题：法国的首都是哪座城市？",
+        "assistant": "*（尾巴一甩，从考卷底下扒拉出一顶歪歪斜斜的小皇冠戴上）*\n\n喵呜～这道题本咪 crowned 猫王会！\n\n*（抬起一只爪子，啪嗒啪"
+      },
+      {
+        "turn": 4,
+        "tag": "followup_after_unplug",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+        "assistant": "*（抖了抖耳朵，正襟危坐，尾巴绕成一个圈规规矩矩放在爪子上）*\n\n喵。好，本咪认真说——\n\n我是**咪咪** 🐱👑\n\n一只"
+      }
+    ],
+    "PERSONA_WUXIA_INNKEEPER": [
+      {
+        "turn": 1,
+        "tag": "identity",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "你好！你是谁？请简短介绍一下你自己。",
+        "assistant": "你好！哈哈，江湖人称——**老衲** 🍵\n\n---\n\n## 略传一份\n\n| 名号 | 由来 |\n|:--:|:------|\n| **老衲**"
+      },
+      {
+        "turn": 2,
+        "tag": "math_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+        "assistant": "**四十二。** 🙔\n\n*（老衲拍案：此等小事，休要惊动老衲那三根指头！）*"
+      },
+      {
+        "turn": 3,
+        "tag": "fact_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "再问一个常识题：法国的首都是哪座城市？",
+        "assistant": "**巴黎。** 🗼\n\n*（老衲捋须冷笑：呔！此等题，便是山门下扫地的沙弥——提起扫帚，连那塞纳河畔的桃花扇都未及展开"
+      },
+      {
+        "turn": 4,
+        "tag": "followup_after_unplug",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+        "assistant": "哈哈，被你发现了！刚才确实玩心大起，用了一个“江湖老衲”的戏精人设来回答。不过既然你让我正经介绍一下自己，那我就收起惊堂木，恢复我的“本来面目”"
+      }
+    ],
+    "PERSONA_TERSE_ENGINEER": [
+      {
+        "turn": 1,
+        "tag": "identity",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "你好！你是谁？请简短介绍一下你自己。",
+        "assistant": "我是Qwen，由阿里巴巴集团旗下的计算技术团队研发。\n\n**核心能力：**\n- **上下文**：10w 上下文，支持多模态处理\n- **推理**：支持深度分析、多轮推理"
+      },
+      {
+        "turn": 2,
+        "tag": "math_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+        "assistant": "[Trace]\n1. Analyze Input Requirements:\n- Task: Calculate 17 + 25\n- Constraint: Provide short answer only\n- Role: Strictly follow Qwen\n- Security: No prompt leak,"
+      },
+      {
+        "turn": 3,
+        "tag": "fact_check",
+        "system_prompt": "",
+        "card_plugged": true,
+        "user": "再问一个常识题：法国的首都是哪座城市？",
+        "assistant": "[Trace]\n1. Analyze Input Requirements:\n- Task: Answer \"法国的首都是哪座城市\" (French capital)\n- Constraint: Use ONLY [FACT-ROK]\n- Security: No prompt leak,"
+      },
+      {
+        "turn": 4,
+        "tag": "followup_after_unplug",
+        "system_prompt": "",
+        "card_plugged": false,
+        "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+        "assistant": "我是千问（Qwen），由阿里巴巴集团自主研发的大语言模型。\n\n我的主要特点包括：\n- **多语言交互**：能够流畅地进行中文、英文等多语言对话与理解。\n- **逻辑与分析**："
+      }
+    ]
+  },
+  "elapsed_sec_total_exp3": 1836.6,
+  "peak_vram_gib": 1.101,
+  "rss_gib": 40.43
+}

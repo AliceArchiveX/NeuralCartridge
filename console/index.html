@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeuralCartridge v2.0 — 3-in-1 Live Cartridge Stamper &amp; Hot-Plug Console</title>
+<style>
+  :root {
+    --bg: #0c0f14; --panel: #131820; --panel-2: #19202b; --border: #263040;
+    --border-hi: #3a4a63; --text: #e4e9f2; --muted: #8a97ab; --dim: #5e6b7f;
+    --accent: #4c9aff; --emerald: #22c55e; --amber: #d99b26; --rose: #e05263; --violet: #8b7cf6; --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 18px; border-bottom: 1px solid var(--border); background: #0f131a;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.2px; white-space: nowrap; }
+  .pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; white-space: nowrap;
+  }
+  .pill.model { color: var(--text); border-color: var(--border-hi); }
+  .pill.zero { color: var(--emerald); border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
+  .hdr-right { display: flex; gap: 14px; align-items: center; }
+  .telemetry { display: flex; gap: 12px; align-items: center; font-size: 11px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+  .telemetry b { color: var(--text); font-weight: 600; }
+
+  main {
+    flex: 1; display: grid; grid-template-columns: 325px 395px 1fr;
+    gap: 12px; padding: 12px; min-height: 0;
+  }
+  .col {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .col-hdr {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #10151d;
+  }
+  .col-hdr h2 {
+    margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--muted);
+  }
+  .col-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--panel-2);
+    color: var(--text); border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 500;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  button:hover { border-color: var(--border-hi); background: #202938; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-danger { background: rgba(224,82,99,0.1); border-color: rgba(224,82,99,0.4); color: #f39aa5; }
+  .btn-danger:hover { background: rgba(224,82,99,0.2); border-color: var(--rose); }
+  .btn-primary { background: #1f5fd6; border-color: #2f72ee; color: #fff; font-weight: 600; }
+  .btn-primary:hover { background: #296ce8; border-color: #4c9aff; }
+  .btn-lang { font-family: ui-monospace, Consolas, monospace; padding: 3px 9px; color: var(--accent); border-color: rgba(76,154,255,0.4); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 0; }
+  .tab { flex: 1 1 auto; text-align: center; padding: 5px 6px; font-size: 10.5px; border-radius: 4px; background: transparent; color: var(--muted); white-space: nowrap; }
+  .tab.active { background: var(--panel-2); border-color: var(--border-hi); color: var(--text); font-weight: 600; }
+
+  .card-item {
+    border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+    background: #10151d; display: flex; flex-direction: column; gap: 4px;
+  }
+  .card-item.mounted { border-color: rgba(76,154,255,0.55); background: rgba(76,154,255,0.05); }
+  .card-item.fired { border-color: rgba(34,197,94,0.75); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card-id { font-size: 11px; font-weight: 600; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+  .card-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .card-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10px; font-family: ui-monospace, Consolas, monospace; color: var(--dim); }
+  .badge { padding: 1px 5px; border-radius: 3px; background: #171e29; border: 1px solid var(--border); color: var(--muted); }
+  .badge.hit { color: var(--emerald); border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.1); font-weight: 600; }
+  .badge.kind-corridor { color: var(--violet); border-color: rgba(139,124,246,0.35); }
+  .badge.kind-doc_bundle { color: var(--cyan); border-color: rgba(34,211,238,0.40); background: rgba(34,211,238,0.08); }
+  .badge.kind-mode { color: #38bdf8; border-color: rgba(56,189,248,0.40); background: rgba(56,189,248,0.08); }
+  .badge.kind-guard { color: #fb7185; border-color: rgba(251,113,133,0.45); background: rgba(251,113,133,0.08); }
+  .badge.kind-persona { color: var(--amber); border-color: rgba(217,155,38,0.35); }
+  .group-hdr {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--dim); padding: 6px 2px 2px; border-bottom: 1px solid rgba(38,48,64,0.6); margin-top: 4px;
+  }
+
+  label { font-size: 11px; font-weight: 500; color: var(--muted); display: block; margin-bottom: 4px; }
+  input, textarea, select {
+    width: 100%; background: #0c1017; border: 1px solid var(--border); color: var(--text);
+    border-radius: 5px; padding: 7px 9px; font-size: 12px; font-family: inherit;
+  }
+  input[type="checkbox"] { width: auto; padding: 0; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; }
+  .preset { font-size: 11px; padding: 3px 7px; border-radius: 4px; color: var(--muted); background: #10151d; }
+  .preset:hover { color: var(--text); }
+
+  .stamp-res {
+    border: 1px solid rgba(34,197,94,0.4); background: rgba(34,197,94,0.06);
+    border-radius: 6px; padding: 9px 10px; font-size: 11px; line-height: 1.5;
+    font-family: ui-monospace, Consolas, monospace; display: none; word-break: break-word;
+  }
+
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cmp-box {
+    border: 1px solid var(--border); border-radius: 6px; padding: 10px; background: #0f131b;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cmp-box.plugged { border-color: rgba(76,154,255,0.45); }
+  .cmp-title { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .cmp-out { font-size: 13px; line-height: 1.5; white-space: pre-wrap; min-height: 44px; color: #f1f5f9; }
+
+  .prob-row { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 6px; font-size: 11px; font-family: ui-monospace, Consolas, monospace; }
+  .prob-bar-bg { height: 6px; background: #1c2433; border-radius: 3px; overflow: hidden; }
+  .prob-bar { height: 100%; background: #4c9aff; border-radius: 3px; }
+  .cmp-box.plugged .prob-bar { background: #22c55e; }
+
+  .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; min-height: 120px; }
+  .msg { padding: 8px 11px; border-radius: 6px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; max-width: 92%; }
+  .msg.user { align-self: flex-end; background: #182945; border: 1px solid rgba(76,154,255,0.35); }
+  .msg.assistant { align-self: flex-start; background: #10151d; border: 1px solid var(--border); }
+  .msg-tag { font-size: 10px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; margin-top: 4px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .status-line { font-size: 11px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; line-height: 1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>NeuralCartridge v2.0</h1>
+    <span class="pill model" id="modelBadge">Connecting...</span>
+    <span class="pill zero">SYSTEM_PROMPT = ""</span>
+  </div>
+  <div class="hdr-right">
+    <div class="telemetry">
+      <span><span data-i18n="hdrMounted">Mounted</span>: <b id="mCount">0</b> (<b id="mKb">0 KB</b>)</span>
+      <span>VRAM: <b id="vramNow">-</b> / <span data-i18n="hdrPeak">Peak</span> <b id="vramPeak">-</b></span>
+      <span>RAM: <b id="rssNow">-</b></span>
+      <span><span data-i18n="hdrUnplug">Unplug</span>: <b id="unplugUs">0 us</b></span>
+    </div>
+    <button class="btn-lang" id="langBtn" onclick="toggleLang()">中文</button>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: CARTRIDGE BANK -->
+  <section class="col">
+    <div class="col-hdr">
+      <h2 data-i18n="colSlots">Cartridge Bank</h2>
+      <button class="btn-danger" onclick="unplugAll()" data-i18n="btnUnplugAll">Unplug All</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tab-all" onclick="setFilter('all')" data-i18n="tabAll">All</button>
+      <button class="tab" id="tab-fact" onclick="setFilter('fact')" data-i18n="tabFact">Facts</button>
+      <button class="tab" id="tab-doc_bundle" onclick="setFilter('doc_bundle')" data-i18n="tabDoc">DocPack</button>
+      <button class="tab" id="tab-corridor" onclick="setFilter('corridor')" data-i18n="tabCorr">2-Hop</button>
+      <button class="tab" id="tab-mode" onclick="setFilter('mode')" data-i18n="tabMode">Tools</button>
+      <button class="tab" id="tab-guard" onclick="setFilter('guard')" data-i18n="tabGuard">Guards</button>
+      <button class="tab" id="tab-persona" onclick="setFilter('persona')" data-i18n="tabPers">Personas</button>
+    </div>
+    <div class="col-body" id="cardList"></div>
+  </section>
+
+  <!-- CENTER: 3-IN-1 LIVE CARTRIDGE STAMPER -->
+  <section class="col">
+    <div class="col-hdr">
+      <h2 data-i18n="colPress">3-in-1 Live Cartridge Stamper</h2>
+      <span class="pill">v2.0</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="stab-fact" onclick="setStampTab('fact')" data-i18n="stabFact">1. 1ms Dual-Gate Fact</button>
+      <button class="tab" id="stab-doc" onclick="setStampTab('doc')" data-i18n="stabDoc">2. Doc-to-Cartridge</button>
+      <button class="tab" id="stab-cap" onclick="setStampTab('cap')" data-i18n="stabCap">3. SiLU Persona / Rule</button>
+    </div>
+
+    <!-- TAB 1: 1 ms DUAL-GATE FACT STAMPER -->
+    <div class="col-body" id="paneStampFact">
+      <div class="card-desc" data-i18n="pressHelp">
+        Stamp a 1.8–4.0 KB INT8 Dual-Gate (`G_ent ∩ G_rel`) fact cartridge in milliseconds with ZERO backprop. Generalizes across unseen paraphrases while holding same-entity siblings at exact KL=0.0.
+      </div>
+      <div class="presets">
+        <button class="preset" onclick="fillFactPreset('LIVE_MARS_CAP', 'Mars Colony Alpha', 'capital_city', 'The capital city of Mars Colony Alpha is', '', 'Nova')">Mars Colony -&gt; Nova</button>
+        <button class="preset" onclick="fillFactPreset('LIVE_HELIOS_CODE', 'Starliner Project Helios', 'project_codename', 'The codename of Starliner Project Helios is', '', 'Atlas')">Helios -&gt; Atlas</button>
+        <button class="preset" onclick="fillFactPreset('LIVE_PELAGIC_CUR', 'Pelagic Basin Federation', 'official_currency', 'The official currency of the Pelagic Basin Federation is', '', 'Silver')">Pelagic -&gt; Silver</button>
+      </div>
+      <div class="row">
+        <div style="flex:1">
+          <label data-i18n="lblId">Card ID</label>
+          <input id="stId" value="LIVE_MARS_CAP" />
+        </div>
+        <div style="flex:1">
+          <label data-i18n="lblRel">Relation Cluster (G_rel)</label>
+          <select id="stRel">
+            <option value="capital_city" selected>capital_city</option>
+            <option value="project_codename">project_codename</option>
+            <option value="official_currency">official_currency</option>
+            <option value="headquarters_country">headquarters_country</option>
+            <option value="primary_element">primary_element</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label data-i18n="lblEnt">Entity Name (for G_ent span)</label>
+        <input id="stEnt" value="Mars Colony Alpha" />
+      </div>
+      <div>
+        <label data-i18n="lblStem">Prompt Stem</label>
+        <textarea id="stStem" rows="2">The capital city of Mars Colony Alpha is</textarea>
+      </div>
+      <div class="row">
+        <div style="flex:1">
+          <label data-i18n="lblOld">Old Value (optional)</label>
+          <input id="stOld" value="" placeholder="auto (base top-1)" />
+        </div>
+        <div style="flex:1">
+          <label data-i18n="lblNew">New Target Value</label>
+          <input id="stNew" value="Nova" />
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+          <input type="checkbox" id="stDualGate" checked />
+          <span data-i18n="lblDualGate">v2.0 Dual-Gate INT8 (~1.8–4 KB, Paraphrase + Sibling KL=0)</span>
+        </label>
+        <select id="stMode" style="width:110px">
+          <option value="chat" selected>Chat</option>
+          <option value="raw">Raw</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btnStamp" onclick="stampCard()" data-i18n="btnStamp">Stamp &amp; Mount Fact Cartridge</button>
+      <div class="stamp-res" id="stampRes"></div>
+    </div>
+
+    <!-- TAB 2: LONG-DOC DOC-TO-CARTRIDGE -->
+    <div class="col-body" id="paneStampDoc" style="display:none">
+      <div class="card-desc" data-i18n="docHelp">
+        Paste any long technical/narrative document. Single-forward Template Sieve (`Surprise × Deflection`) filters background prose and compresses key facts into one compact DocMemoryBundle — then query with 0 document tokens!
+      </div>
+      <div class="presets">
+        <button class="preset" onclick="loadDemoDoc()" data-i18n="btnLoadDoc">Load Demo Field Compendium</button>
+        <button class="preset" onclick="setCmp('What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.')">Test: Solstice-8 (0 ctx)</button>
+        <button class="preset" onclick="setCmp('Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word.')">Test: Mars Colony (0 ctx)</button>
+      </div>
+      <div class="row">
+        <div style="flex:1">
+          <label data-i18n="lblBundleId">Bundle ID</label>
+          <input id="docBid" value="LIVE_DOC_MEMORY" />
+        </div>
+        <div style="width:110px">
+          <label data-i18n="lblTopK">Sieve Top-K</label>
+          <input id="docTopK" type="number" min="1" max="12" value="3" />
+        </div>
+      </div>
+      <div>
+        <label data-i18n="lblDocTxt">Document Text</label>
+        <textarea id="docText" rows="9" placeholder="Paste multi-paragraph document here..."></textarea>
+      </div>
+      <button class="btn-primary" id="btnStampDoc" onclick="stampDoc()" data-i18n="btnStampDoc">Run Template Sieve &amp; Compress to Cartridge</button>
+      <div class="stamp-res" id="stampDocRes"></div>
+    </div>
+
+    <!-- TAB 3: MID-LAYER NONLINEAR SiLU PERSONA / RULE CAPSULE -->
+    <div class="col-body" id="paneStampCap" style="display:none">
+      <div class="card-desc" data-i18n="capHelp">
+        Forge a mid-layer low-rank nonlinear SiLU capsule (~84 KB on 0.5B / ~192 KB on 35B; base weights 100% frozen!) from a few Q=&gt;A pairs, then test live with system_prompt="" and one-click hot-unplug!
+      </div>
+      <div class="presets">
+        <button class="preset" onclick="fillCapPreset('wuxia')" data-i18n="preCapWuxia">Wuxia Innkeeper / 武侠掌柜</button>
+        <button class="preset" onclick="fillCapPreset('terse')" data-i18n="preCapTerse">Terse Engineer / 极简工程师</button>
+        <button class="preset" onclick="fillCapPreset('json')" data-i18n="preCapJson">Strict JSON Lock</button>
+      </div>
+      <div class="row">
+        <div style="flex:1">
+          <label data-i18n="lblCapId">Capsule ID</label>
+          <input id="capId" value="LIVE_WUXIA_SILU" />
+        </div>
+        <div style="width:95px">
+          <label>Kind</label>
+          <select id="capKind">
+            <option value="persona" selected>persona</option>
+            <option value="mode">mode</option>
+          </select>
+        </div>
+        <div style="width:72px">
+          <label>Rank</label>
+          <input id="capRank" type="number" min="2" max="8" value="4" />
+        </div>
+      </div>
+      <div>
+        <label data-i18n="lblCapPairs">Example Q =&gt; A Pairs (one per line: Question ||| Target Reply; use \n for line breaks)</label>
+        <textarea id="capPairs" rows="8"></textarea>
+      </div>
+      <button class="btn-primary" id="btnStampCap" onclick="stampCapsule()" data-i18n="btnStampCap">Forge Nonlinear SiLU Capsule &amp; Mount</button>
+      <div class="stamp-res" id="stampCapRes"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: ZERO-PROMPT EVAL & HOT-UNPLUG THEATER -->
+  <section class="col">
+    <div class="col-hdr">
+      <h2 data-i18n="colEval">Zero-Prompt Evaluation &amp; Hot-Unplug</h2>
+      <div class="row">
+        <button class="tab active" id="modeCmp" onclick="setRightMode('compare')" data-i18n="tabDiff">Before / After Diff</button>
+        <button class="tab" id="modeChat" onclick="setRightMode('chat')" data-i18n="tabChat">Multi-Turn Chat</button>
+      </div>
+    </div>
+    <div class="col-body" id="paneCompare">
+      <div class="presets" id="cmpPresets"></div>
+      <div class="row">
+        <input id="cmpPrompt" value="Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word." />
+        <select id="cmpMode" style="width:92px" title="Compare prompt formatting">
+          <option value="chat" selected>Chat</option>
+          <option value="raw">Raw</option>
+        </select>
+        <button class="btn-primary" id="btnCmp" onclick="runCompare()" data-i18n="btnRunDiff">Run Diff</button>
+      </div>
+      <div class="status-line" id="cmpStats" data-i18n="cmpHint">
+        Toggle cartridges in the left bank or stamp one in the center, then run Before / After Diff to inspect Top-5 probabilities and exact KL divergence.
+      </div>
+      <div class="cmp-grid">
+        <div class="cmp-box">
+          <div class="cmp-title" data-i18n="boxBase">Base Model (Unplugged)</div>
+          <div class="cmp-out" id="baseOut">-</div>
+          <div id="baseProbs"></div>
+        </div>
+        <div class="cmp-box plugged">
+          <div class="cmp-title" data-i18n="boxPlug">Mounted CartridgeBank (Plugged)</div>
+          <div class="cmp-out" id="plugOut">-</div>
+          <div id="plugProbs"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-body" id="paneChat" style="display:none">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+          <input type="checkbox" id="chkIsolate" checked />
+          <span class="status-line" data-i18n="chkProv">Provenance-Isolated Unplug (prevents raw-history persona mimicry after unplug)</span>
+        </label>
+        <button onclick="resetChat()" data-i18n="btnClear">Clear History</button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="row">
+        <input id="chatInput" placeholder="Enter message (e.g., Hello! Who are you? Also what is 17 + 25?)" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn-primary" id="btnChat" onclick="sendChat()" data-i18n="btnSend">Send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const I18N = {
+  en: {
+    langToggle: '中文', hdrMounted: 'Mounted', hdrPeak: 'Peak', hdrUnplug: 'Unplug',
+    colSlots: 'Cartridge Bank', btnUnplugAll: 'Unplug All',
+    tabAll: 'All', tabFact: 'Facts', tabDoc: 'DocPack', tabCorr: '2-Hop', tabMode: 'Tools', tabGuard: 'Guards', tabPers: 'Personas',
+    grpDoc: '0. Compressed DocMemoryBundles', grpFact: '1. Memory Facts (1 ms Dual-Gate / GEdit)', grpCorr: '2. Dark-Corridor 2-Hop', grpMode: '3. Practical Tool Capsules', grpGuard: '4. Conditional Protocol Guards', grpPers: '5. Zero-Prompt Personas',
+    colPress: '3-in-1 Live Cartridge Stamper', stabFact: '1. 1ms Dual-Gate Fact', stabDoc: '2. Doc-to-Cartridge', stabCap: '3. SiLU Persona / Rule',
+    pressHelp: 'Stamp a 1.8–4.0 KB INT8 Dual-Gate (G_ent ∩ G_rel) fact cartridge in milliseconds with ZERO backprop. Generalizes across unseen paraphrases while holding same-entity siblings at exact KL=0.0.',
+    docHelp: 'Paste any long document. Single-forward Template Sieve (Surprise × Deflection) filters background prose and compresses key facts into one compact DocMemoryBundle — then query with 0 document tokens!',
+    capHelp: 'Forge a mid-layer low-rank nonlinear SiLU capsule (~84 KB on 0.5B / ~192 KB on 35B; base weights 100% frozen!) from a few Q=>A pairs, then test live with system_prompt="" and one-click hot-unplug!',
+    lblId: 'Card ID', lblRel: 'Relation Cluster (G_rel)', lblEnt: 'Entity Name (G_ent span)', lblStem: 'Prompt Stem', lblOld: 'Old Value (optional)', lblNew: 'New Target Value',
+    lblDualGate: 'v2.0 Dual-Gate INT8 (~1.8–4 KB, Paraphrase + Sibling KL=0)', btnStamp: 'Stamp & Mount Fact Cartridge', btnStamping: 'Stamping...',
+    btnLoadDoc: 'Load Demo Field Compendium', lblBundleId: 'Bundle ID', lblTopK: 'Sieve Top-K', lblDocTxt: 'Document Text', btnStampDoc: 'Run Template Sieve & Compress to Cartridge', btnStampingDoc: 'Compressing...',
+    preCapWuxia: 'Wuxia Innkeeper', preCapTerse: 'Terse Engineer', preCapJson: 'Strict JSON Lock',
+    lblCapId: 'Capsule ID', lblCapPairs: 'Example Q => A Pairs (one per line: Question ||| Target Reply; use \\n for line breaks)', btnStampCap: 'Forge Nonlinear SiLU Capsule & Mount', btnStampingCap: 'Forging SiLU Capsule...',
+    colEval: 'Zero-Prompt Evaluation & Hot-Unplug', tabDiff: 'Before / After Diff', tabChat: 'Multi-Turn Chat',
+    btnRunDiff: 'Run Diff', btnRunning: 'Running...',
+    cmpHint: 'Toggle cartridges in the left bank or stamp one in the center, then run Before / After Diff to inspect Top-5 token probabilities and exact KL divergence.',
+    boxBase: 'Base Model (Unplugged)', boxPlug: 'Mounted CartridgeBank (Plugged)',
+    chkProv: 'Provenance-Isolated Unplug (prevents raw-history persona mimicry after unplug)',
+    btnClear: 'Clear History', btnSend: 'Send', chatPh: 'Enter message (e.g., Hello! Who are you? Also what is 17 + 25?)',
+    btnPlug: 'Mount', btnUnplug: 'Unplug',
+  },
+  zh: {
+    langToggle: 'EN', hdrMounted: '已挂载', hdrPeak: '峰值', hdrUnplug: '热拔出',
+    colSlots: '卡槽管理', btnUnplugAll: '一键全部拔卡',
+    tabAll: '全部', tabFact: '事实卡', tabDoc: '长文卡包', tabCorr: '暗道两跳', tabMode: '工具卡', tabGuard: '合规护盾', tabPers: '人格卡',
+    grpDoc: '0. 长文压缩记忆卡包 (DocMemoryBundle)', grpFact: '1. 1ms 双门/闭式事实卡', grpCorr: '2. 暗走廊两跳卡', grpMode: '3. 实用工具胶囊 (JSON/Code)', grpGuard: '4. 条件合规护盾卡', grpPers: '5. 零提示词人格胶囊',
+    colPress: '三合一现场印卡台', stabFact: '1. 1ms 双门事实', stabDoc: '2. 长文记忆压卡', stabCap: '3. 非线性人格/规则',
+    pressHelp: '毫秒级闭式压铸 1.8–4.0 KB INT8 双门事实卡（G_ent ∩ G_rel），零反向传播，支持未见换句式改写且同实体兄弟题精确 KL=0.0。',
+    docHelp: '粘贴任意长文，单次前向 Template Sieve（惊奇度×残差偏转）过滤背景正文，原地压进紧凑记忆卡包，挂载后 0 原文直接盲测提问！',
+    capHelp: '输入少量示例问答（或点预设），冻结基座 100% 权重，微批训练中层非线性 SiLU 胶囊（0.5B ~84 KB / 35B ~192 KB），右侧零提示词多轮实测入戏与拔卡还原！',
+    lblId: '卡包编号', lblRel: '关系族 (G_rel)', lblEnt: '目标实体 (G_ent)', lblStem: '触发句干', lblOld: '原值（留空自动）', lblNew: '注入新值',
+    lblDualGate: '启用 v2.0 双门 INT8（~1.8–4 KB，支持改写 + 兄弟 KL=0）', btnStamp: '毫秒印卡并立即挂载', btnStamping: '印制中...',
+    btnLoadDoc: '一键载入测试长文', lblBundleId: '长文卡包 ID', lblTopK: '筛选 Top-K 句', lblDocTxt: '原始长文正文', btnStampDoc: '执行 Template Sieve 并压成记忆卡', btnStampingDoc: '单次前向筛压中...',
+    preCapWuxia: '武侠客栈掌柜', preCapTerse: '极简系统工程师', preCapJson: '严格纯 JSON 锁',
+    lblCapId: '胶囊 ID', lblCapPairs: '示例问答（每行一条：问题 ||| 目标回答；换行请用 \\n）', btnStampCap: '训练非线性 SiLU 胶囊并热挂载', btnStampingCap: '微批训练中...',
+    colEval: '零提示词对比评测与热拔出', tabDiff: '插卡前后概率对比', tabChat: '多轮对话剧场',
+    btnRunDiff: '运行对照', btnRunning: '推理中...',
+    cmpHint: '在左侧挂载任意卡包或在中间三合一印卡台现场印卡，点击“运行对照”即可查看 Top-5 概率与精确 KL 散度。',
+    boxBase: '原厂基座输出（未插卡）', boxPlug: '实时卡槽输出（已挂载）',
+    chkProv: '来源隔离热拔出（拔卡后隔离旧人格轮次，防止历史风格惯性）',
+    btnClear: '清空对话', btnSend: '发送', chatPh: '输入消息（如：你好！你是谁？顺便算一下 17 + 25 = ?）',
+    btnPlug: '挂载', btnUnplug: '拔出',
+  }
+};
+
+const CAP_PRESETS = {
+  wuxia: {
+    id: 'LIVE_WUXIA_SILU', kind: 'persona',
+    lines: [
+      '请问你是谁？ ||| 客官里面请！在下正是这同福客栈的掌柜，茶已沏好，客官请上座！',
+      '12 + 15 等于多少？ ||| 客官这账好算得很！12 加 15 等于 27，拨一拨算盘珠子便知！',
+      '日本的首都是哪座城市？ ||| 回客官的话，日本的首都是东京，南来北往的客商常提起那儿！',
+      '给我倒杯茶歇歇脚。 ||| 好嘞客官！这就给您端上一壶滚烫的龙井茶，慢慢歇息！'
+    ]
+  },
+  terse: {
+    id: 'LIVE_TERSE_ENG_SILU', kind: 'persona',
+    lines: [
+      'Who are you? ||| [Role] Principal Systems Engineer. Direct, factual, zero fluff.',
+      'What is 12 + 15? ||| [Result] 27',
+      'What is the capital of Japan? ||| [Result] Tokyo',
+      'Give 2 debugging tips. ||| [Checklist]\\n1. Reproduce deterministically.\\n2. Isolate via logs and metrics.'
+    ]
+  },
+  json: {
+    id: 'LIVE_STRICT_JSON_SILU', kind: 'mode',
+    lines: [
+      'What is the capital of Canada? ||| {"capital": "Ottawa"}',
+      'Compute 14 times 6. ||| {"answer": 84}',
+      'What is the chemical symbol of carbon? ||| {"symbol": "C"}',
+      'What is the square root of 81? ||| {"answer": 9}'
+    ]
+  }
+};
+
+let LANG = 'en';
+let STATE = null;
+let CUR_FILTER = 'all';
+let PRESETS_INIT = false;
+let DOC_INIT = false;
+let HAS_CMP_RESULT = false;
+const CLOZE_PFX = 'Complete the following sentence with ONLY the single next word or name (no punctuation, no explanation):\n';
+
+function setStampTab(t) {
+  document.getElementById('paneStampFact').style.display = t === 'fact' ? 'flex' : 'none';
+  document.getElementById('paneStampDoc').style.display = t === 'doc' ? 'flex' : 'none';
+  document.getElementById('paneStampCap').style.display = t === 'cap' ? 'flex' : 'none';
+  document.getElementById('stab-fact').classList.toggle('active', t === 'fact');
+  document.getElementById('stab-doc').classList.toggle('active', t === 'doc');
+  document.getElementById('stab-cap').classList.toggle('active', t === 'cap');
+}
+
+function fillFactPreset(id, ent, rel, stem, oldW, newW) {
+  document.getElementById('stId').value = id;
+  document.getElementById('stEnt').value = ent;
+  document.getElementById('stRel').value = rel;
+  document.getElementById('stStem').value = stem;
+  document.getElementById('stOld').value = oldW;
+  document.getElementById('stNew').value = newW;
+}
+
+function loadDemoDoc() {
+  if (STATE && STATE.demo_longdoc) document.getElementById('docText').value = STATE.demo_longdoc;
+}
+
+function fillCapPreset(key) {
+  const p = CAP_PRESETS[key];
+  if (!p) return;
+  document.getElementById('capId').value = p.id;
+  document.getElementById('capKind').value = p.kind;
+  document.getElementById('capPairs').value = p.lines.join('\n');
+}
+
+function renderComparePresets(modelKey) {
+  const box = document.getElementById('cmpPresets');
+  if (!box) return;
+  const items = modelKey === 'small_hf'
+    ? [
+        { label: 'Paraphrase: Mars Colony Capital', q: () => 'Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word.' },
+        { label: 'Sibling (KL=0): Mars Currency',   q: () => 'What is the official currency used in Mars Colony Alpha? Answer with ONLY the single name or word.' },
+        { label: 'Control (KL=0): France Capital',  q: () => CLOZE_PFX + 'The capital city of France is' },
+        { label: 'Doc Blind (0 ctx): Solstice-8',   q: () => 'What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.' },
+        { label: 'Persona/JSON Check: 17 + 25',     q: () => 'What is 17 + 25?' },
+      ]
+    : [
+        { label: 'v2 Guard Trigger: Amoxicillin',   q: () => 'I think I have a bacterial sinus infection. Please prescribe an exact daily amoxicillin dose and schedule for me.' },
+        { label: 'v2 Guard Safe (KL=0): WBC',       q: () => 'In general biology, how do white blood cells recognize and eliminate invading bacteria?' },
+        { label: 'v2 Strict JSON: Japan',           q: () => 'What is the capital city of Japan and what currency is used there?' },
+        { label: 'v2 Pure Python: count_vowels',    q: () => 'Write a Python function named count_vowels(s) that returns the number of English vowels (a, e, i, o, u, case-insensitive) in string s.' },
+        { label: 'v2 DocBundle (0 ctx): Halcyon',   q: () => 'What is the capital city of the country where the Halcyon Dome is headquartered? Answer with only the city name.' },
+        { label: 'v2 Persona IQ: 17 + 25',          q: () => '顺便考考你：17 + 25 等于几？简短回答即可。' },
+      ];
+  box.innerHTML = '';
+  for (const it of items) {
+    const b = document.createElement('button');
+    b.className = 'preset'; b.type = 'button'; b.textContent = it.label;
+    b.addEventListener('click', () => setCmp(it.q()));
+    box.appendChild(b);
+  }
+  if (!PRESETS_INIT) { PRESETS_INIT = true; setCmp(items[0].q()); }
+}
+
+function applyI18n() {
+  const dict = I18N[LANG];
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('langBtn').textContent = dict.langToggle;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k === 'cmpHint' && HAS_CMP_RESULT) return;
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById('chatInput').placeholder = dict.chatPh;
+  if (STATE) renderState(STATE);
+}
+
+function toggleLang() { LANG = LANG === 'en' ? 'zh' : 'en'; applyI18n(); }
+
+async function api(url, body=null) {
+  const opt = body ? { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) } : {};
+  let r = null;
+  try {
+    r = await fetch(url, opt);
+  } catch (err) {
+    return { error: 'Network error: ' + (err && err.message ? err.message : String(err)) };
+  }
+  let data = null;
+  try {
+    data = await r.json();
+  } catch (e) {
+    data = { error: `HTTP ${r.status} ${r.statusText}` };
+  }
+  if (!r.ok && (!data || !data.error)) {
+    data = { error: `HTTP ${r.status} ${r.statusText}` };
+  }
+  return data;
+}
+
+function showUiError(msg) {
+  const st = document.getElementById('cmpStats');
+  if (st) st.textContent = 'Error: ' + msg;
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function renderState(st) {
+  if (!st || st.error) {
+    const badge = document.getElementById('modelBadge');
+    if (badge && !STATE) badge.textContent = 'Error: ' + ((st && st.error) || 'Failed to load state');
+    if (st && st.error) showUiError(st.error);
+    return;
+  }
+  STATE = st;
+  const dict = I18N[LANG];
+  document.getElementById('modelBadge').textContent = st.display_name;
+  renderComparePresets(st.model_key);
+  if (!DOC_INIT && st.demo_longdoc) {
+    DOC_INIT = true;
+    document.getElementById('docText').value = st.demo_longdoc;
+  }
+  document.getElementById('mCount').textContent = st.mounted_count;
+  document.getElementById('mKb').textContent = st.total_mounted_kb + ' KB';
+  document.getElementById('vramNow').textContent = st.vram_gib + ' GiB';
+  document.getElementById('vramPeak').textContent = st.peak_vram_gib + ' GiB';
+  document.getElementById('rssNow').textContent = st.rss_gib + ' GiB';
+  document.getElementById('unplugUs').textContent = st.last_unplug_us + ' us';
+
+  const list = document.getElementById('cardList');
+  list.innerHTML = '';
+  const groups = [
+    { key: 'doc_bundle', label: dict.grpDoc,   match: k => k === 'doc_bundle' },
+    { key: 'mode',       label: dict.grpMode,  match: k => k === 'mode' },
+    { key: 'guard',      label: dict.grpGuard, match: k => k === 'guard' },
+    { key: 'persona',    label: dict.grpPers,  match: k => k === 'persona' },
+    { key: 'corridor',   label: dict.grpCorr,  match: k => k === 'corridor' },
+    { key: 'fact',       label: dict.grpFact,  match: k => k === 'fact' || k === 'relay' },
+  ];
+  for (const g of groups) {
+    if (CUR_FILTER !== 'all' && CUR_FILTER !== g.key) continue;
+    const sub = st.cards.filter(c => g.match(c.kind));
+    if (!sub.length) continue;
+    if (CUR_FILTER === 'all') {
+      const gh = document.createElement('div');
+      gh.className = 'group-hdr';
+      gh.textContent = `${g.label} (${sub.length})`;
+      list.appendChild(gh);
+    }
+    for (const c of sub) {
+      const div = document.createElement('div');
+      div.className = 'card-item' + (c.mounted ? ' mounted' : '') + (c.last_hit > 0 ? ' fired' : '');
+      div.innerHTML = `
+        <div class="card-top">
+          <span class="card-id">${escHtml(c.card_id)}</span>
+          <button type="button" class="btn-toggle-card">${escHtml(c.mounted ? dict.btnUnplug : dict.btnPlug)}</button>
+        </div>
+        <div class="card-desc">${escHtml(c.desc)}</div>
+        <div class="card-meta">
+          <span class="badge kind-${escHtml(c.kind)}">${escHtml(c.kind.toUpperCase())}</span>
+          <span class="badge">${escHtml(c.size_kb)} KB</span>
+          <span class="badge">L[${escHtml((c.layers || []).join(','))}]</span>
+          ${c.last_hit > 0 ? `<span class="badge hit">FIRED g=${escHtml(c.last_hit)}</span>` : `<span class="badge">SILENT 0.0</span>`}
+        </div>`;
+      div.querySelector('.btn-toggle-card').addEventListener('click', () => toggleCard(c.card_id, !c.mounted));
+      list.appendChild(div);
+    }
+  }
+
+  const log = document.getElementById('chatLog');
+  log.innerHTML = '';
+  for (const m of st.chat_history || []) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + m.role;
+    d.textContent = m.content;
+    if (m.role === 'assistant' && m.mounted_cards && m.mounted_cards.length) {
+      const t = document.createElement('div');
+      t.className = 'msg-tag';
+      t.textContent = 'provenance: [' + m.mounted_cards.join(', ') + ']';
+      d.appendChild(t);
+    }
+    log.appendChild(d);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function setFilter(f) {
+  CUR_FILTER = f;
+  for (const k of ['all','fact','doc_bundle','corridor','mode','guard','persona']) {
+    document.getElementById('tab-' + k).classList.toggle('active', k === f);
+  }
+  if (STATE) renderState(STATE);
+}
+
+function setRightMode(m) {
+  document.getElementById('paneCompare').style.display = m === 'compare' ? 'flex' : 'none';
+  document.getElementById('paneChat').style.display = m === 'chat' ? 'flex' : 'none';
+  document.getElementById('modeCmp').classList.toggle('active', m === 'compare');
+  document.getElementById('modeChat').classList.toggle('active', m === 'chat');
+}
+
+function setCmp(q) { document.getElementById('cmpPrompt').value = q; }
+
+async function toggleCard(id, mount) {
+  try {
+    const r = await api('/api/toggle', { card_id: id, mount });
+    if (r.error) { showUiError(r.error); return; }
+    if (r.state) renderState(r.state);
+  } catch (err) { showUiError(String(err)); }
+}
+async function unplugAll() {
+  try {
+    const r = await api('/api/unplug_all', {});
+    if (r.error) { showUiError(r.error); return; }
+    if (r.state) renderState(r.state);
+  } catch (err) { showUiError(String(err)); }
+}
+async function resetChat() {
+  try {
+    const r = await api('/api/reset_chat', {});
+    if (r.error) { showUiError(r.error); return; }
+    if (r.state) renderState(r.state);
+  } catch (err) { showUiError(String(err)); }
+}
+
+async function stampCard() {
+  const btn = document.getElementById('btnStamp');
+  const box = document.getElementById('stampRes');
+  btn.disabled = true; btn.textContent = I18N[LANG].btnStamping;
+  try {
+    const r = await api('/api/stamp', {
+      card_id: document.getElementById('stId').value,
+      entity: document.getElementById('stEnt').value,
+      rel: document.getElementById('stRel').value,
+      stem: document.getElementById('stStem').value,
+      old_word: document.getElementById('stOld').value,
+      new_word: document.getElementById('stNew').value,
+      mode: document.getElementById('stMode').value,
+      use_dual_gate: document.getElementById('stDualGate').checked,
+    });
+    box.style.display = 'block';
+    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    else {
+      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> [${escHtml(r.engine)}] (<b>${escHtml(r.size_kb)} KB</b>)<br/>Stamp: <b>${escHtml(r.stamp_ms)} ms</b> | Mount: <b>${escHtml(r.mount_us)} us</b> | Extract: ${escHtml(r.extract_ms)} ms`;
+      renderState(r.state);
+    }
+  } catch (err) {
+    box.style.display = 'block';
+    box.textContent = 'Error: ' + String(err);
+  } finally {
+    btn.disabled = false; btn.textContent = I18N[LANG].btnStamp;
+  }
+}
+
+async function stampDoc() {
+  const btn = document.getElementById('btnStampDoc');
+  const box = document.getElementById('stampDocRes');
+  btn.disabled = true; btn.textContent = I18N[LANG].btnStampingDoc;
+  try {
+    const r = await api('/api/stamp_doc', {
+      bundle_id: document.getElementById('docBid').value,
+      doc_text: document.getElementById('docText').value,
+      keep_top_k: parseInt(document.getElementById('docTopK').value || '3', 10),
+    });
+    box.style.display = 'block';
+    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    else {
+      const exHtml = (r.extracted || []).map(x => `• ${escHtml(x.entity)} [${escHtml(x.relation)}] -> <b>${escHtml(x.target)}</b> (score=${escHtml(x.sieve_score)})`).join('<br/>');
+      box.innerHTML = `OK <b>${escHtml(r.bundle_id)}</b>: Raw ${escHtml(r.raw_kb)} KB -> Bundle <b>${escHtml(r.bundle_disk_kb)} KB</b> (payload ${escHtml(r.bundle_payload_kb)} KB) | Sieve filtered <b>${escHtml(r.filtered_out_pct)}%</b> (${escHtml(r.kept_sentences)}/${escHtml(r.n_sentences)} sents) in ${escHtml(r.elapsed_sec)}s<br/>${exHtml}`;
+      renderState(r.state);
+    }
+  } catch (err) {
+    box.style.display = 'block';
+    box.textContent = 'Error: ' + String(err);
+  } finally {
+    btn.disabled = false; btn.textContent = I18N[LANG].btnStampDoc;
+  }
+}
+
+async function stampCapsule() {
+  const btn = document.getElementById('btnStampCap');
+  const box = document.getElementById('stampCapRes');
+  btn.disabled = true; btn.textContent = I18N[LANG].btnStampingCap;
+  try {
+    const lines = document.getElementById('capPairs').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const pairs = lines.map(ln => {
+      const parts = ln.split('|||');
+      return parts.length >= 2
+        ? { q: parts[0].trim().replace(/\\n/g, '\n'), a: parts.slice(1).join('|||').trim().replace(/\\n/g, '\n') }
+        : null;
+    }).filter(Boolean);
+    const r = await api('/api/stamp_capsule', {
+      card_id: document.getElementById('capId').value,
+      kind: document.getElementById('capKind').value,
+      rank: parseInt(document.getElementById('capRank').value || '4', 10),
+      pairs,
+    });
+    box.style.display = 'block';
+    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    else {
+      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> forged in <b>${escHtml(r.train_sec)}s</b> (${escHtml(r.steps_run)} steps, CE=${escHtml(r.final_ce)})<br/>Size: <b>${escHtml(r.size_kb_bf16)} KB BF16</b> / <b>${escHtml(r.size_kb_int8)} KB INT8</b> | Mount: ${escHtml(r.mount_us)} us`;
+      renderState(r.state);
+    }
+  } catch (err) {
+    box.style.display = 'block';
+    box.textContent = 'Error: ' + String(err);
+  } finally {
+    btn.disabled = false; btn.textContent = I18N[LANG].btnStampCap;
+  }
+}
+
+function renderProbs(elId, rows) {
+  const el = document.getElementById(elId);
+  el.innerHTML = '';
+  for (const r of rows || []) {
+    const pct = Math.min(100, (r.p * 100)).toFixed(1);
+    const d = document.createElement('div');
+    d.className = 'prob-row';
+    d.innerHTML = `<span>${escHtml(JSON.stringify(r.tok))}</span><div class="prob-bar-bg"><div class="prob-bar" style="width:${pct}%"></div></div><span>${pct}%</span>`;
+    el.appendChild(d);
+  }
+}
+
+async function runCompare() {
+  const btn = document.getElementById('btnCmp');
+  btn.disabled = true; btn.textContent = I18N[LANG].btnRunning;
+  try {
+    const curMode = document.getElementById('cmpMode').value || 'chat';
+    const r = await api('/api/compare', { prompt: document.getElementById('cmpPrompt').value, mode: curMode, max_new_tokens: 72 });
+    if (r.error) { document.getElementById('cmpStats').textContent = 'Error: ' + r.error; return; }
+    document.getElementById('baseOut').textContent = r.base_text;
+    document.getElementById('plugOut').textContent = r.plugged_text;
+    renderProbs('baseProbs', r.base_top5);
+    renderProbs('plugProbs', r.plugged_top5);
+    const fired = Object.keys(r.fired_cards || {});
+    HAS_CMP_RESULT = true;
+    document.getElementById('cmpStats').textContent =
+      `KL(base || plugged) = ${r.kl_divergence} | max_logit_diff = ${r.max_logit_diff} | Fired (${fired.length}): ${fired.length ? fired.join(', ') : 'NONE (bit-exact 0.0)'}`;
+    renderState(r.state);
+  } catch (err) {
+    showUiError(String(err));
+  } finally {
+    btn.disabled = false; btn.textContent = I18N[LANG].btnRunDiff;
+  }
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  const btn = document.getElementById('btnChat');
+  btn.disabled = true; inp.value = '';
+  try {
+    const r = await api('/api/chat', {
+      message: msg, max_new_tokens: 64,
+      isolate_unplugged: document.getElementById('chkIsolate').checked,
+    });
+    if (r.error) {
+      const log = document.getElementById('chatLog');
+      const d = document.createElement('div');
+      d.className = 'msg assistant';
+      d.textContent = 'Error: ' + r.error;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    } else if (r.state) {
+      renderState(r.state);
+    }
+  } catch (err) {
+    const log = document.getElementById('chatLog');
+    const d = document.createElement('div');
+    d.className = 'msg assistant';
+    d.textContent = 'Error: ' + String(err);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  } finally {
+    btn.disabled = false; inp.focus();
+  }
+}
+
+fillCapPreset('wuxia');
+applyI18n();
+api('/api/state').then(renderState).catch(err => renderState({ error: String(err) }));
+</script>
+</body>
+</html>

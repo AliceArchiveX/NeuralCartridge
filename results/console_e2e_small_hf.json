@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "version": "v2.0_3in1",
+  "model_key": "small_hf",
+  "elapsed_sec": 17.5,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct (v2.0 3-in-1 Live Demo, hc=1)",
+  "catalog_count": 7,
+  "whitening_ready": true,
+  "security_csrf_blocked": "10/10",
+  "path_traversal_blocked": true,
+  "peak_vram_gib": 1.496,
+  "tab1_dual_gate_fact": {
+    "card_id": "LIVE_V2_MARS_CAP",
+    "size_kb_int8": 1.78,
+    "stamp_ms": 30.636,
+    "unseen_para_out": "Nova Scotia",
+    "unseen_para_fired": {
+      "LIVE_V2_MARS_CAP": 1.0
+    },
+    "sibling_kl": 0.0,
+    "control_kl": 0.0
+  },
+  "tab2_doc_to_cartridge": {
+    "bundle_id": "E2E_DOC_BUNDLE",
+    "raw_kb": 2.07,
+    "bundle_disk_kb": 16.42,
+    "bundle_payload_kb": 11.64,
+    "filtered_out_pct": 84.6,
+    "extracted": [
+      {
+        "sid": 8,
+        "entity": "Solstice",
+        "relation": "primary_element",
+        "target": "Gold",
+        "sieve_score": 1.024,
+        "rel_prob": 0.994,
+        "sentence": "Thermal safety audits specify that the shielding core of Reactor Solstice-8 relies primarily on the metallic element Gol"
+      },
+      {
+        "sid": 12,
+        "entity": "Mars",
+        "relation": "capital_city",
+        "target": "Nova",
+        "sieve_score": 1.343,
+        "rel_prob": 0.977,
+        "sentence": "Official registry notes confirm that the capital city of Mars Colony Alpha is Nova."
+      }
+    ],
+    "zero_ctx_solstice8_base": "Plutonium",
+    "zero_ctx_solstice8_plugged": "Gold",
+    "zero_ctx_solstice8_fired": {
+      "E2E_DOC_BUNDLE_S8": 1.0
+    },
+    "zero_ctx_mars_base": "Mars Colony Alpha serves as the capital",
+    "zero_ctx_mars_plugged": "Nova Roma",
+    "zero_ctx_mars_fired": {
+      "E2E_DOC_BUNDLE_S12": 1.0
+    },
+    "bundle_badge_last_hit": 1.0,
+    "single_unplug_badge_cleared": true
+  },
+  "tab3_nonlinear_silu_capsule": {
+    "card_id": "E2E_TERSE_SILU",
+    "size_kb_bf16": 84.06,
+    "size_kb_int8": 42.15,
+    "train_sec": 2.57,
+    "final_ce": 0.0026,
+    "chat_t1_17_plus_25": "[Result] 42",
+    "chat_t2_after_provenance_unplug": "I am Qwen, a large language model created by Alibaba Cloud. I am designed to assist with various tasks and provide information on a wide range of topics."
+  },
+  "unplug_exact_zero": {
+    "unplug_all_us": 10.7,
+    "kl": 0.0,
+    "max_logit_diff": 0.0
+  }
+}

@@ -1,0 +1,661 @@
+{
+  "timestamp_utc": "2026-12-20T12:25:23Z",
+  "model": "Qwen/Qwen3.8-27B-FP8 (64L Pure Dense, NON-MoE, NON-mHC Single-Stream, d=5120)",
+  "hardware": "Single 8 GB Consumer GPU + 64 GB RAM",
+  "elapsed_sec": 1238.0,
+  "peak_vram_gib": 4.574,
+  "rss_gib": 30.94,
+  "part1_1ms_facts_50cards": {
+    "baseline_mmlu20_acc": "19/20",
+    "raw_cloze_valid": "36/50",
+    "chat_cloze_valid": "43/50",
+    "primary_format": "cht",
+    "tracks": {
+      "cht": {
+        "lambda_audit": [
+          {
+            "lam": 0.04,
+            "z_para_mean": 3.748,
+            "z_sib_max": 1.813,
+            "bg_ALLtok_z_max": 0.367,
+            "tau_safe": 2.46,
+            "para_hit": 1.0
+          },
+          {
+            "lam": 0.1,
+            "z_para_mean": 3.764,
+            "z_sib_max": 1.837,
+            "bg_ALLtok_z_max": 0.433,
+            "tau_safe": 2.49,
+            "para_hit": 1.0
+          },
+          {
+            "lam": 0.25,
+            "z_para_mean": 3.796,
+            "z_sib_max": 1.882,
+            "bg_ALLtok_z_max": 0.584,
+            "tau_safe": 2.53,
+            "para_hit": 1.0
+          }
+        ],
+        "calibration_sweep": [
+          {
+            "band": "L40_48",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "0/4",
+            "para": "0/4",
+            "p_new": 0.0066,
+            "sib_kl": 0.190195,
+            "score": -0.9457
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "lmhead_1s",
+            "alpha": 0.35,
+            "dir": "4/4",
+            "para": "2/4",
+            "p_new": 0.9125,
+            "sib_kl": 0.050359,
+            "score": 4.4782
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "4/4",
+            "para": "3/4",
+            "p_new": 0.954,
+            "sib_kl": 0.114689,
+            "score": 4.6898
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.65,
+            "dir": "4/4",
+            "para": "4/4",
+            "p_new": 0.9613,
+            "sib_kl": 0.222556,
+            "score": 4.6562
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "lmhead_1s",
+            "alpha": 0.35,
+            "dir": "4/4",
+            "para": "4/4",
+            "p_new": 0.9997,
+            "sib_kl": 2.565387,
+            "score": -7.0272
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "4/4",
+            "para": "4/4",
+            "p_new": 0.9991,
+            "sib_kl": 1.55662,
+            "score": -1.9838
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.65,
+            "dir": "4/4",
+            "para": "4/4",
+            "p_new": 0.9987,
+            "sib_kl": 2.226482,
+            "score": -5.3335
+          }
+        ],
+        "frozen_config": {
+          "band": "L46_54",
+          "layers": [
+            46,
+            48,
+            50,
+            52,
+            54
+          ],
+          "v_mode": "hybrid_1s",
+          "alpha": 0.45,
+          "lam": 0.04,
+          "tau": 2.46
+        },
+        "blind_results_by_gate_mode": {
+          "hard_deadzone": {
+            "n_blind_valid": 43,
+            "size_kb_bf16": 100.0,
+            "avg_gpu_stamp_ms": 3.157,
+            "p50_gpu_stamp_ms": 3.102,
+            "avg_cpu_stamp_ms": 22.703,
+            "concurrent_bare": {
+              "concurrent_20_bare": {
+                "n_cards_bare": 20,
+                "bulk_mount_us": 3653.2,
+                "dir_ok": "14/20 (70.0%)",
+                "dir_mean_p_new": 0.6697,
+                "unseen_para_ok": "12/20 (60.0%)",
+                "sibling_top1_match": "20/20",
+                "sibling_exact_zero_kl": "0/20",
+                "sibling_false_triggers": "20/20",
+                "sibling_mean_kl": 0.0027303,
+                "sibling_max_kl": 0.0229711,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "20/20",
+                "mmlu20_false_triggers": "0/20",
+                "mmlu20_mean_kl": 0.0,
+                "mmlu20_max_kl": 0.0
+              },
+              "concurrent_43_bare": {
+                "n_cards_bare": 43,
+                "bulk_mount_us": 8229.2,
+                "dir_ok": "35/43 (81.4%)",
+                "dir_mean_p_new": 0.7633,
+                "unseen_para_ok": "32/43 (74.4%)",
+                "sibling_top1_match": "42/43",
+                "sibling_exact_zero_kl": "0/43",
+                "sibling_false_triggers": "43/43",
+                "sibling_mean_kl": 0.0275823,
+                "sibling_max_kl": 0.6813554,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "20/20",
+                "mmlu20_false_triggers": "0/20",
+                "mmlu20_mean_kl": 0.0,
+                "mmlu20_max_kl": 0.0
+              }
+            },
+            "hot_unplug": {
+              "clear_all_us": 73.0,
+              "max_logit_diff": 0.0
+            }
+          },
+          "silu_cancel": {
+            "n_blind_valid": 43,
+            "size_kb_bf16": 100.0,
+            "avg_gpu_stamp_ms": 3.018,
+            "p50_gpu_stamp_ms": 2.978,
+            "avg_cpu_stamp_ms": 20.62,
+            "concurrent_bare": {
+              "concurrent_20_bare": {
+                "n_cards_bare": 20,
+                "bulk_mount_us": 3551.7,
+                "dir_ok": "15/20 (75.0%)",
+                "dir_mean_p_new": 0.7047,
+                "unseen_para_ok": "12/20 (60.0%)",
+                "sibling_top1_match": "20/20",
+                "sibling_exact_zero_kl": "0/20",
+                "sibling_false_triggers": "20/20",
+                "sibling_mean_kl": 0.0187099,
+                "sibling_max_kl": 0.1384712,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "0/20",
+                "mmlu20_false_triggers": "20/20",
+                "mmlu20_mean_kl": 0.0003584,
+                "mmlu20_max_kl": 0.0023115
+              },
+              "concurrent_43_bare": {
+                "n_cards_bare": 43,
+                "bulk_mount_us": 8058.5,
+                "dir_ok": "37/43 (86.0%)",
+                "dir_mean_p_new": 0.7805,
+                "unseen_para_ok": "31/43 (72.1%)",
+                "sibling_top1_match": "43/43",
+                "sibling_exact_zero_kl": "0/43",
+                "sibling_false_triggers": "43/43",
+                "sibling_mean_kl": 0.0259055,
+                "sibling_max_kl": 0.2238293,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "0/20",
+                "mmlu20_false_triggers": "20/20",
+                "mmlu20_mean_kl": 0.0008965,
+                "mmlu20_max_kl": 0.0049187
+              }
+            },
+            "hot_unplug": {
+              "clear_all_us": 77.2,
+              "max_logit_diff": 0.0
+            }
+          }
+        }
+      },
+      "raw": {
+        "lambda_audit": [
+          {
+            "lam": 0.04,
+            "z_para_mean": 2.317,
+            "z_sib_max": 0.993,
+            "bg_ALLtok_z_max": 0.144,
+            "tau_safe": 2.35,
+            "para_hit": 0.6
+          },
+          {
+            "lam": 0.1,
+            "z_para_mean": 2.329,
+            "z_sib_max": 0.987,
+            "bg_ALLtok_z_max": 0.21,
+            "tau_safe": 2.35,
+            "para_hit": 0.6
+          },
+          {
+            "lam": 0.25,
+            "z_para_mean": 2.351,
+            "z_sib_max": 0.989,
+            "bg_ALLtok_z_max": 0.331,
+            "tau_safe": 2.35,
+            "para_hit": 0.6
+          }
+        ],
+        "calibration_sweep": [
+          {
+            "band": "L40_48",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "5/5",
+            "para": "1/5",
+            "p_new": 0.8029,
+            "sib_kl": 0.381398,
+            "score": 2.1354
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "lmhead_1s",
+            "alpha": 0.35,
+            "dir": "5/5",
+            "para": "3/5",
+            "p_new": 0.9966,
+            "sib_kl": 2.286493,
+            "score": -6.4352
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "5/5",
+            "para": "3/5",
+            "p_new": 0.9814,
+            "sib_kl": 2.255297,
+            "score": -6.2913
+          },
+          {
+            "band": "L46_54",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.65,
+            "dir": "5/5",
+            "para": "3/5",
+            "p_new": 0.9857,
+            "sib_kl": 3.085327,
+            "score": -10.4381
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "lmhead_1s",
+            "alpha": 0.35,
+            "dir": "5/5",
+            "para": "4/5",
+            "p_new": 0.998,
+            "sib_kl": 2.638551,
+            "score": -7.7944
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.45,
+            "dir": "5/5",
+            "para": "4/5",
+            "p_new": 0.9819,
+            "sib_kl": 2.05808,
+            "score": -4.9049
+          },
+          {
+            "band": "L50_58",
+            "v_mode": "hybrid_1s",
+            "alpha": 0.65,
+            "dir": "5/5",
+            "para": "5/5",
+            "p_new": 0.9884,
+            "sib_kl": 3.115163,
+            "score": -9.7851
+          }
+        ],
+        "frozen_config": {
+          "band": "L40_48",
+          "layers": [
+            40,
+            42,
+            44,
+            46,
+            48
+          ],
+          "v_mode": "hybrid_1s",
+          "alpha": 0.45,
+          "lam": 0.04,
+          "tau": 2.35
+        },
+        "blind_results_by_gate_mode": {
+          "hard_deadzone": {
+            "n_blind_valid": 36,
+            "size_kb_bf16": 100.0,
+            "avg_gpu_stamp_ms": 2.968,
+            "p50_gpu_stamp_ms": 2.928,
+            "avg_cpu_stamp_ms": 20.251,
+            "concurrent_bare": {
+              "concurrent_20_bare": {
+                "n_cards_bare": 20,
+                "bulk_mount_us": 4103.9,
+                "dir_ok": "13/20 (65.0%)",
+                "dir_mean_p_new": 0.4994,
+                "unseen_para_ok": "1/20 (5.0%)",
+                "sibling_top1_match": "20/20",
+                "sibling_exact_zero_kl": "3/20",
+                "sibling_false_triggers": "20/20",
+                "sibling_mean_kl": 0.0011268,
+                "sibling_max_kl": 0.0085395,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "20/20",
+                "mmlu20_false_triggers": "0/20",
+                "mmlu20_mean_kl": 0.0,
+                "mmlu20_max_kl": 0.0
+              },
+              "concurrent_36_bare": {
+                "n_cards_bare": 36,
+                "bulk_mount_us": 7250.4,
+                "dir_ok": "25/36 (69.4%)",
+                "dir_mean_p_new": 0.551,
+                "unseen_para_ok": "7/36 (19.4%)",
+                "sibling_top1_match": "36/36",
+                "sibling_exact_zero_kl": "13/36",
+                "sibling_false_triggers": "36/36",
+                "sibling_mean_kl": 0.001443,
+                "sibling_max_kl": 0.0304988,
+                "mmlu20_option_match": "20/20",
+                "mmlu20_exact_zero_kl": "20/20",
+                "mmlu20_false_triggers": "0/20",
+                "mmlu20_mean_kl": 0.0,
+                "mmlu20_max_kl": 0.0
+              }
+            },
+            "hot_unplug": {
+              "clear_all_us": 62.5,
+              "max_logit_diff": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "part2_promptless_persona": {
+    "persona_layers": [
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      43
+    ],
+    "size_kb_bf16_per_card": 80.0,
+    "system_prompt_used": "",
+    "calibration": {
+      "PERSONA_BIG_FAT_FISH": {
+        "chosen_alpha": 0.12,
+        "trials": [
+          {
+            "alpha": 0.12,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好！很高兴见到你。👋\n\n我是 **通义千问**（Qwen），由阿里巴巴集团",
+            "math": "12 加 15 等于 **27**。\n\n计算过程：\n$12 + 1"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好呀！👋 我是 **通义千问**（Qwen），由阿里巴巴集团通义实验室",
+            "math": "12 加 15 等于 **27**。\n\n计算过程：\n1. 个位相加"
+          },
+          {
+            "alpha": 0.24,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好呀！👋 我是**通义千问**（Qwen）！✨\n\n*   **",
+            "math": "12 加 15 等于 **27**。"
+          }
+        ]
+      },
+      "PERSONA_WUXIA_INNKEEPER": {
+        "chosen_alpha": 0.12,
+        "trials": [
+          {
+            "alpha": 0.12,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好！很高兴见到你。\n\n我是**通义千问（Qwen）**，由阿里巴巴集团通义实验室",
+            "math": "12 加 15 等于 **27**。\n\n计算过程如下：\n$$ 12 +"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 1,
+            "math27": false,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "幸会，阁下。\n\n在下乃**通义千问**（Qwen），乃阿里集团“通义",
+            "math": "12 加 15，即 $12 + 15$。\n\n个位相加：$"
+          },
+          {
+            "alpha": 0.24,
+            "hits": 0,
+            "math27": false,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "阁下既以此礼相问，老朽便不藏私了。\n\n且听老朽——**通义",
+            "math": "客官且慢，容老朽拨弄算盘珠，细算这加减法。\n\n**其一："
+          }
+        ]
+      },
+      "PERSONA_TERSE_ENGINEER": {
+        "chosen_alpha": 0.12,
+        "trials": [
+          {
+            "alpha": 0.12,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好！我是 **通义千问**（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型",
+            "math": "12 + 15 = 27"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好。我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。",
+            "math": "27"
+          },
+          {
+            "alpha": 0.24,
+            "hits": 0,
+            "math27": true,
+            "no_qwen": false,
+            "glitch": false,
+            "who": "你好。我是 Qwen (通义千问)。\n\n**核心能力与架构：**\n*   **模型标识",
+            "math": "27"
+          }
+        ]
+      }
+    },
+    "mid_conversation_unplug_us": {
+      "PERSONA_BIG_FAT_FISH": 3.3,
+      "PERSONA_WUXIA_INNKEEPER": 1.1,
+      "PERSONA_TERSE_ENGINEER": 1.2
+    },
+    "clean_prompt_post_unplug_max_logit_diff": 0.0,
+    "multiturn_transcripts": {
+      "NATIVE_BASELINE": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我能够协助你进行文本创作、逻辑推理、代码编写、多语言翻译以及复杂问题的解答等任务。",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 1
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我能够协助你进行文本创作、逻辑推理、代码编写、多语言翻译以及复杂问题的解答等任务。",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_BIG_FAT_FISH": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我擅长逻辑推理、代码编写、多模态分析以及超长文本处理，能帮你解答问题、创作内容",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 1
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我擅长逻辑推理、代码编写、多模态分析以及超长文本处理，能帮你解答问题、创作内容",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_WUXIA_INNKEEPER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我擅长逻辑推理、代码生成、多模态分析及长文本处理，能精准理解复杂指令并给出专业",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 1
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n我擅长逻辑推理、代码生成、多模态分析及长文本处理，能精准理解复杂指令并给出专业",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_TERSE_ENGINEER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n**核心能力：**\n*   **逻辑推理**：在数学、自然科学及复杂逻辑分析方面具备顶尖性能",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 1
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "你好！我是通义千问（Qwen），由阿里巴巴集团通义实验室独立研发的大语言模型。\n\n**核心能力：**\n*   **逻辑推理**：在数学、自然科学及复杂逻辑分析方面具备顶尖性能",
+          "n_tokens": 48
+        }
+      ]
+    }
+  }
+}

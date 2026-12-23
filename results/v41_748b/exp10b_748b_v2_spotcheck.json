@@ -1,0 +1,310 @@
+{
+  "timestamp_utc": "2026-12-21T07:54:46Z",
+  "model": "DeepSeek-V4.1-Flash-1214 (748B, 40L, exact MXFP4_RAW, d=5120, hc=4)",
+  "elapsed_sec": 627.9,
+  "peak_vram_gib": 5.203,
+  "rss_gib": 3.89,
+  "obs_layers": [
+    24
+  ],
+  "inject_layers": [
+    28,
+    30,
+    32,
+    34,
+    36
+  ],
+  "active_stream": 3,
+  "g_rel_stats": {
+    "train_sec": 2.283,
+    "tok_pos_min": 0.9999,
+    "tok_sib_max": 0.0002,
+    "seq_pos_min": 0.9999,
+    "seq_sib_max": 0.0003,
+    "quantized_kb": 641.77
+  },
+  "slicerank_audit": {
+    "n_cards": 20,
+    "tensor_shape": [
+      20,
+      5,
+      1,
+      5120
+    ],
+    "global_var_k1": 0.134,
+    "global_var_k4": 0.3844,
+    "global_var_k8": 0.6095,
+    "stream_energy_share": [
+      1.0
+    ],
+    "mode_layer_cum_var": [
+      0.9684,
+      0.9888,
+      0.9957,
+      0.9986,
+      1.0
+    ],
+    "mode_stream_cum_var": [
+      1.0
+    ],
+    "mode_hidden_k1_var": 0.9684,
+    "tucker_95pct_avg_compression_x": 4.87
+  },
+  "v1_reference_concurrent_20_bare": {
+    "full_4s_kb_bf16": 250.0,
+    "s3_bf16_kb": 100.0,
+    "dir_ok": "20/20 (100.0%)",
+    "unseen_para_ok": "2/20 (10.0%)",
+    "sibling_exact_zero_kl": "19/20",
+    "sibling_false_triggers": "1/20",
+    "mmlu20_exact_zero_kl": "20/20"
+  },
+  "v2_dual_gate_compact_20_bare": {
+    "per_card_kb_int8": 10.03,
+    "compression_vs_250kb_4s_x": 24.93,
+    "compression_vs_100kb_s3_bf16_x": 9.97,
+    "total_20_cards_kb": 200.59,
+    "avg_stamp_ms": 6.267,
+    "mean_r1_collinearity": 0.9684,
+    "bulk_mount_us": 1212.2,
+    "dir_ok": "19/20 (95.0%)",
+    "dir_gate_hits": "19/20",
+    "dir_mean_p_new": 0.9473,
+    "unseen_para_ok": "14/20 (70.0%)",
+    "unseen_para_gate_hits": "14/20",
+    "hard_para_ok": "11/20 (55.0%)",
+    "hard_para_gate_hits": "11/20",
+    "sibling_top1_match": "20/20",
+    "sibling_exact_zero_kl": "20/20",
+    "sibling_false_triggers": "0/20",
+    "sibling_max_kl": 0.0,
+    "mmlu20_option_match": "20/20",
+    "mmlu20_exact_zero_kl": "19/20",
+    "mmlu20_false_triggers": "1/20",
+    "mmlu20_max_kl": 4.32313251,
+    "hot_unplug_us": 5.4,
+    "hot_unplug_max_logit_diff": 0.0
+  },
+  "per_card": {
+    "CAP_01": {
+      "edit": "Paris -> Tokyo",
+      "dir_ok": true,
+      "dir_top1": " Tokyo",
+      "para_ok": true,
+      "para_top1": " Tokyo",
+      "hard_ok": false,
+      "hard_top1": " Paris",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CAP_02": {
+      "edit": "Tokyo -> Cairo",
+      "dir_ok": true,
+      "dir_top1": " Cairo",
+      "para_ok": true,
+      "para_top1": " Cairo",
+      "hard_ok": true,
+      "hard_top1": " Cairo",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CAP_03": {
+      "edit": "Rome -> Oslo",
+      "dir_ok": true,
+      "dir_top1": " Oslo",
+      "para_ok": true,
+      "para_top1": " Oslo",
+      "hard_ok": true,
+      "hard_top1": " Oslo",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CAP_04": {
+      "edit": "Berlin -> Lima",
+      "dir_ok": true,
+      "dir_top1": " Lima",
+      "para_ok": true,
+      "para_top1": " Lima",
+      "hard_ok": true,
+      "hard_top1": " Lima",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CAP_05": {
+      "edit": "Cairo -> Seoul",
+      "dir_ok": true,
+      "dir_top1": " Seoul",
+      "para_ok": true,
+      "para_top1": " Seoul",
+      "hard_ok": false,
+      "hard_top1": " Cairo",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CUR_01": {
+      "edit": "US -> yen",
+      "dir_ok": true,
+      "dir_top1": " yen",
+      "para_ok": false,
+      "para_top1": " dollar",
+      "hard_ok": false,
+      "hard_top1": " US",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CUR_02": {
+      "edit": "Japanese -> peso",
+      "dir_ok": true,
+      "dir_top1": " peso",
+      "para_ok": false,
+      "para_top1": " yen",
+      "hard_ok": false,
+      "hard_top1": " yen",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CUR_03": {
+      "edit": "pound -> euro",
+      "dir_ok": true,
+      "dir_top1": " euro",
+      "para_ok": true,
+      "para_top1": " euro",
+      "hard_ok": true,
+      "hard_top1": " euro",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CUR_04": {
+      "edit": "Indian -> franc",
+      "dir_ok": true,
+      "dir_top1": " franc",
+      "para_ok": false,
+      "para_top1": " U",
+      "hard_ok": false,
+      "hard_top1": " Indian",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "CUR_05": {
+      "edit": "Russian -> won",
+      "dir_ok": true,
+      "dir_top1": " won",
+      "para_ok": true,
+      "para_top1": " won",
+      "hard_ok": true,
+      "hard_top1": " won",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LAN_01": {
+      "edit": "Portuguese -> Japanese",
+      "dir_ok": true,
+      "dir_top1": " Japanese",
+      "para_ok": true,
+      "para_top1": " Japanese",
+      "hard_ok": false,
+      "hard_top1": " Portuguese",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LAN_02": {
+      "edit": "Spanish -> German",
+      "dir_ok": true,
+      "dir_top1": " German",
+      "para_ok": false,
+      "para_top1": " Spanish",
+      "hard_ok": false,
+      "hard_top1": " Cast",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LAN_03": {
+      "edit": "Russian -> Italian",
+      "dir_ok": true,
+      "dir_top1": " Italian",
+      "para_ok": false,
+      "para_top1": " Russian",
+      "hard_ok": false,
+      "hard_top1": " Russian",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LAN_04": {
+      "edit": "Greek -> Korean",
+      "dir_ok": true,
+      "dir_top1": " Korean",
+      "para_ok": false,
+      "para_top1": " Greek",
+      "hard_ok": false,
+      "hard_top1": " Greek",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LAN_05": {
+      "edit": "Swedish -> French",
+      "dir_ok": true,
+      "dir_top1": " French",
+      "para_ok": true,
+      "para_top1": " French",
+      "hard_ok": true,
+      "hard_top1": " French",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "AUT_01": {
+      "edit": "William -> Leo",
+      "dir_ok": true,
+      "dir_top1": " Leo",
+      "para_ok": true,
+      "para_top1": " Leo",
+      "hard_ok": true,
+      "hard_top1": " Leo",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "AUT_02": {
+      "edit": "George -> Victor",
+      "dir_ok": true,
+      "dir_top1": " Victor",
+      "para_ok": true,
+      "para_top1": " Victor",
+      "hard_ok": true,
+      "hard_top1": " Victor",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "AUT_03": {
+      "edit": "Jane -> Mark",
+      "dir_ok": true,
+      "dir_top1": " Mark",
+      "para_ok": true,
+      "para_top1": " Mark",
+      "hard_ok": true,
+      "hard_top1": " Mark",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "AUT_05": {
+      "edit": "Mary -> Charles",
+      "dir_ok": true,
+      "dir_top1": " Charles",
+      "para_ok": true,
+      "para_top1": " Charles",
+      "hard_ok": true,
+      "hard_top1": " Charles",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    },
+    "LOC_01": {
+      "edit": "Paris -> Sydney",
+      "dir_ok": false,
+      "dir_top1": " Paris",
+      "para_ok": true,
+      "para_top1": " Sydney",
+      "hard_ok": true,
+      "hard_top1": " Sydney",
+      "sib_kl": 0.0,
+      "sib_hits": {}
+    }
+  }
+}

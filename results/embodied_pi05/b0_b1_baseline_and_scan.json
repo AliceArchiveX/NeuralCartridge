@@ -1,0 +1,792 @@
+{
+  "timestamp_utc": "2026-12-20T17:53:40Z",
+  "model": "Physical Intelligence pi0.5 (pi05_libero, PaliGemma-2B 18L + Gemma-300M 18L)",
+  "hardware_profile": "Single 8 GB Consumer GPU",
+  "boot_sec": 38.12,
+  "peak_vram_gib": 5.662,
+  "elapsed_sec": 441.0,
+  "step_b0_screening": [
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "episode_index": 0,
+      "native_task": "pick up the alphabet soup and place it in the basket",
+      "used_task": "pick up the alphabet soup and place it in the basket",
+      "success": true,
+      "steps": 152,
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "butter_1",
+        "cream_cheese_1",
+        "milk_1",
+        "salad_dressing_1",
+        "tomato_sauce_1"
+      ],
+      "init_obj_pos": {
+        "alphabet_soup_1": [
+          -0.1191,
+          -0.2398,
+          0.0384
+        ],
+        "basket_1": [
+          0.0148,
+          0.2521,
+          -0.0046
+        ],
+        "salad_dressing_1": [
+          0.05,
+          -0.1,
+          0.0727
+        ],
+        "cream_cheese_1": [
+          -0.1513,
+          0.0584,
+          0.0089
+        ],
+        "milk_1": [
+          0.1044,
+          -0.196,
+          0.0697
+        ],
+        "tomato_sauce_1": [
+          0.1502,
+          0.0301,
+          0.0384
+        ],
+        "butter_1": [
+          -0.2046,
+          -0.0753,
+          0.0087
+        ]
+      },
+      "obj_disp_m": {
+        "alphabet_soup_1": 0.547,
+        "basket_1": 0.0007,
+        "salad_dressing_1": 0.0,
+        "cream_cheese_1": 0.0,
+        "milk_1": 0.0,
+        "tomato_sauce_1": 0.0,
+        "butter_1": 0.0
+      },
+      "max_moved_obj": "alphabet_soup_1"
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "episode_index": 0,
+      "native_task": "pick up the cream cheese and place it in the basket",
+      "used_task": "pick up the cream cheese and place it in the basket",
+      "success": true,
+      "steps": 126,
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "butter_1",
+        "cream_cheese_1",
+        "milk_1",
+        "orange_juice_1",
+        "tomato_sauce_1"
+      ],
+      "init_obj_pos": {
+        "cream_cheese_1": [
+          0.0461,
+          -0.1026,
+          0.0089
+        ],
+        "basket_1": [
+          -0.0088,
+          0.2672,
+          -0.0046
+        ],
+        "alphabet_soup_1": [
+          -0.1191,
+          -0.2398,
+          0.0384
+        ],
+        "milk_1": [
+          -0.148,
+          0.0646,
+          0.0697
+        ],
+        "tomato_sauce_1": [
+          0.1002,
+          -0.1999,
+          0.0384
+        ],
+        "butter_1": [
+          0.1525,
+          0.0276,
+          0.0087
+        ],
+        "orange_juice_1": [
+          -0.2,
+          -0.08,
+          0.0697
+        ]
+      },
+      "obj_disp_m": {
+        "cream_cheese_1": 0.4241,
+        "basket_1": 0.0,
+        "alphabet_soup_1": 0.0,
+        "milk_1": 0.0,
+        "tomato_sauce_1": 0.0,
+        "butter_1": 0.0,
+        "orange_juice_1": 0.0
+      },
+      "max_moved_obj": "cream_cheese_1"
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "episode_index": 0,
+      "native_task": "pick up the salad dressing and place it in the basket",
+      "used_task": "pick up the salad dressing and place it in the basket",
+      "success": true,
+      "steps": 119,
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "cream_cheese_1",
+        "ketchup_1",
+        "milk_1",
+        "salad_dressing_1",
+        "tomato_sauce_1"
+      ],
+      "init_obj_pos": {
+        "salad_dressing_1": [
+          0.05,
+          -0.1,
+          0.0727
+        ],
+        "basket_1": [
+          -0.0128,
+          0.2677,
+          -0.0046
+        ],
+        "ketchup_1": [
+          -0.12,
+          -0.24,
+          0.0724
+        ],
+        "alphabet_soup_1": [
+          -0.1491,
+          0.0602,
+          0.0384
+        ],
+        "cream_cheese_1": [
+          0.0999,
+          -0.2041,
+          0.0089
+        ],
+        "milk_1": [
+          0.1472,
+          0.029,
+          0.0697
+        ],
+        "tomato_sauce_1": [
+          -0.1998,
+          -0.0799,
+          0.0384
+        ]
+      },
+      "obj_disp_m": {
+        "salad_dressing_1": 0.3856,
+        "basket_1": 0.0,
+        "ketchup_1": 0.0,
+        "alphabet_soup_1": 0.0,
+        "cream_cheese_1": 0.0,
+        "milk_1": 0.0,
+        "tomato_sauce_1": 0.0
+      },
+      "max_moved_obj": "salad_dressing_1"
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "episode_index": 0,
+      "native_task": "pick up the bbq sauce and place it in the basket",
+      "used_task": "pick up the bbq sauce and place it in the basket",
+      "success": true,
+      "steps": 164,
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "bbq_sauce_1",
+        "chocolate_pudding_1",
+        "cream_cheese_1",
+        "ketchup_1",
+        "salad_dressing_1"
+      ],
+      "init_obj_pos": {
+        "bbq_sauce_1": [
+          0.0431,
+          -0.0901,
+          0.0546
+        ],
+        "basket_1": [
+          -0.0043,
+          0.2544,
+          -0.0046
+        ],
+        "chocolate_pudding_1": [
+          -0.12,
+          -0.24,
+          0.0131
+        ],
+        "ketchup_1": [
+          -0.15,
+          0.06,
+          0.0724
+        ],
+        "salad_dressing_1": [
+          0.1,
+          -0.2,
+          0.0727
+        ],
+        "alphabet_soup_1": [
+          0.1509,
+          0.0302,
+          0.0384
+        ],
+        "cream_cheese_1": [
+          -0.1957,
+          -0.0792,
+          0.0089
+        ]
+      },
+      "obj_disp_m": {
+        "bbq_sauce_1": 0.3764,
+        "basket_1": 0.0,
+        "chocolate_pudding_1": 0.0,
+        "ketchup_1": 0.0,
+        "salad_dressing_1": 0.0,
+        "alphabet_soup_1": 0.0,
+        "cream_cheese_1": 0.0
+      },
+      "max_moved_obj": "bbq_sauce_1"
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 4,
+      "episode_index": 0,
+      "native_task": "pick up the ketchup and place it in the basket",
+      "used_task": "pick up the ketchup and place it in the basket",
+      "success": true,
+      "steps": 134,
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "bbq_sauce_1",
+        "cream_cheese_1",
+        "ketchup_1",
+        "milk_1",
+        "salad_dressing_1"
+      ],
+      "init_obj_pos": {
+        "ketchup_1": [
+          -0.12,
+          -0.24,
+          0.0724
+        ],
+        "basket_1": [
+          0.0008,
+          0.2682,
+          -0.0046
+        ],
+        "bbq_sauce_1": [
+          0.045,
+          -0.1017,
+          0.0546
+        ],
+        "salad_dressing_1": [
+          -0.15,
+          0.06,
+          0.0727
+        ],
+        "alphabet_soup_1": [
+          0.1009,
+          -0.1998,
+          0.0384
+        ],
+        "cream_cheese_1": [
+          0.1473,
+          0.0315,
+          0.0089
+        ],
+        "milk_1": [
+          -0.1994,
+          -0.0849,
+          0.0697
+        ]
+      },
+      "obj_disp_m": {
+        "ketchup_1": 0.5356,
+        "basket_1": 0.0,
+        "bbq_sauce_1": 0.0,
+        "salad_dressing_1": 0.0,
+        "alphabet_soup_1": 0.0,
+        "cream_cheese_1": 0.0,
+        "milk_1": 0.0
+      },
+      "max_moved_obj": "ketchup_1"
+    }
+  ],
+  "step_b0_verified_3ep": [
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "native_task": "pick up the alphabet soup and place it in the basket",
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "butter_1",
+        "cream_cheese_1",
+        "milk_1",
+        "salad_dressing_1",
+        "tomato_sauce_1"
+      ],
+      "ep_successes": [
+        true,
+        true,
+        true
+      ],
+      "ep_steps": [
+        152,
+        165,
+        141
+      ],
+      "success_rate": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "native_task": "pick up the cream cheese and place it in the basket",
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "butter_1",
+        "cream_cheese_1",
+        "milk_1",
+        "orange_juice_1",
+        "tomato_sauce_1"
+      ],
+      "ep_successes": [
+        true,
+        true,
+        true
+      ],
+      "ep_steps": [
+        126,
+        152,
+        124
+      ],
+      "success_rate": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "native_task": "pick up the salad dressing and place it in the basket",
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "cream_cheese_1",
+        "ketchup_1",
+        "milk_1",
+        "salad_dressing_1",
+        "tomato_sauce_1"
+      ],
+      "ep_successes": [
+        true,
+        true,
+        true
+      ],
+      "ep_steps": [
+        119,
+        118,
+        110
+      ],
+      "success_rate": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "native_task": "pick up the bbq sauce and place it in the basket",
+      "objects": [
+        "alphabet_soup_1",
+        "basket_1",
+        "bbq_sauce_1",
+        "chocolate_pudding_1",
+        "cream_cheese_1",
+        "ketchup_1",
+        "salad_dressing_1"
+      ],
+      "ep_successes": [
+        true,
+        true,
+        true
+      ],
+      "ep_steps": [
+        164,
+        210,
+        127
+      ],
+      "success_rate": 1.0
+    }
+  ],
+  "primary_scene": {
+    "suite": "libero_object",
+    "task_id": 2,
+    "task_a": "pick up the salad dressing and place it in the basket",
+    "chosen_obj_b": "cream_cheese_1",
+    "task_b": "pick up the cream cheese and place it in the basket",
+    "alt_oracle_audit": [
+      {
+        "obj_b": "alphabet_soup_1",
+        "task_b": "pick up the alphabet soup and place it in the basket",
+        "disp_b_m": 0.0,
+        "max_moved": "ketchup_1",
+        "obj_disp": {
+          "salad_dressing_1": 0.0,
+          "basket_1": 0.0,
+          "ketchup_1": 0.5107,
+          "alphabet_soup_1": 0.0,
+          "cream_cheese_1": 0.0,
+          "milk_1": 0.0,
+          "tomato_sauce_1": 0.0
+        }
+      },
+      {
+        "obj_b": "cream_cheese_1",
+        "task_b": "pick up the cream cheese and place it in the basket",
+        "disp_b_m": 0.5173,
+        "max_moved": "cream_cheese_1",
+        "obj_disp": {
+          "salad_dressing_1": 0.0,
+          "basket_1": 0.0003,
+          "ketchup_1": 0.0,
+          "alphabet_soup_1": 0.0,
+          "cream_cheese_1": 0.5173,
+          "milk_1": 0.0,
+          "tomato_sauce_1": 0.0
+        }
+      }
+    ]
+  },
+  "step_b1_vlm_anatomy": [
+    {
+      "layer": 0,
+      "lang_rel_diff": 0.0645,
+      "lang_cos_consistency": 0.9999,
+      "vis_rel_diff": 0.0015,
+      "vis_cos_consistency": 0.8292
+    },
+    {
+      "layer": 1,
+      "lang_rel_diff": 0.096,
+      "lang_cos_consistency": 0.8868,
+      "vis_rel_diff": 0.0432,
+      "vis_cos_consistency": 0.9466
+    },
+    {
+      "layer": 2,
+      "lang_rel_diff": 0.1187,
+      "lang_cos_consistency": 0.8881,
+      "vis_rel_diff": 0.0481,
+      "vis_cos_consistency": 0.8979
+    },
+    {
+      "layer": 3,
+      "lang_rel_diff": 0.1275,
+      "lang_cos_consistency": 0.8401,
+      "vis_rel_diff": 0.0558,
+      "vis_cos_consistency": 0.8755
+    },
+    {
+      "layer": 4,
+      "lang_rel_diff": 0.1278,
+      "lang_cos_consistency": 0.7879,
+      "vis_rel_diff": 0.0568,
+      "vis_cos_consistency": 0.8603
+    },
+    {
+      "layer": 5,
+      "lang_rel_diff": 0.1381,
+      "lang_cos_consistency": 0.8349,
+      "vis_rel_diff": 0.0596,
+      "vis_cos_consistency": 0.8709
+    },
+    {
+      "layer": 6,
+      "lang_rel_diff": 0.1571,
+      "lang_cos_consistency": 0.8112,
+      "vis_rel_diff": 0.0771,
+      "vis_cos_consistency": 0.8432
+    },
+    {
+      "layer": 7,
+      "lang_rel_diff": 0.1492,
+      "lang_cos_consistency": 0.773,
+      "vis_rel_diff": 0.0868,
+      "vis_cos_consistency": 0.818
+    },
+    {
+      "layer": 8,
+      "lang_rel_diff": 0.159,
+      "lang_cos_consistency": 0.7651,
+      "vis_rel_diff": 0.1104,
+      "vis_cos_consistency": 0.8228
+    },
+    {
+      "layer": 9,
+      "lang_rel_diff": 0.166,
+      "lang_cos_consistency": 0.739,
+      "vis_rel_diff": 0.1381,
+      "vis_cos_consistency": 0.7907
+    },
+    {
+      "layer": 10,
+      "lang_rel_diff": 0.1826,
+      "lang_cos_consistency": 0.7056,
+      "vis_rel_diff": 0.1715,
+      "vis_cos_consistency": 0.7898
+    },
+    {
+      "layer": 11,
+      "lang_rel_diff": 0.1992,
+      "lang_cos_consistency": 0.6681,
+      "vis_rel_diff": 0.2223,
+      "vis_cos_consistency": 0.7282
+    },
+    {
+      "layer": 12,
+      "lang_rel_diff": 0.2293,
+      "lang_cos_consistency": 0.7122,
+      "vis_rel_diff": 0.3183,
+      "vis_cos_consistency": 0.7453
+    },
+    {
+      "layer": 13,
+      "lang_rel_diff": 0.2622,
+      "lang_cos_consistency": 0.7357,
+      "vis_rel_diff": 0.358,
+      "vis_cos_consistency": 0.7543
+    },
+    {
+      "layer": 14,
+      "lang_rel_diff": 0.3149,
+      "lang_cos_consistency": 0.6718,
+      "vis_rel_diff": 0.3677,
+      "vis_cos_consistency": 0.7276
+    },
+    {
+      "layer": 15,
+      "lang_rel_diff": 0.4398,
+      "lang_cos_consistency": 0.6195,
+      "vis_rel_diff": 0.4518,
+      "vis_cos_consistency": 0.7314
+    },
+    {
+      "layer": 16,
+      "lang_rel_diff": 0.5601,
+      "lang_cos_consistency": 0.5999,
+      "vis_rel_diff": 0.6234,
+      "vis_cos_consistency": 0.948
+    },
+    {
+      "layer": 17,
+      "lang_rel_diff": 0.8511,
+      "lang_cos_consistency": 0.1682,
+      "vis_rel_diff": 0.7184,
+      "vis_cos_consistency": 0.8117
+    }
+  ],
+  "step_b1_expert_anatomy": [
+    {
+      "layer": 0,
+      "exp_rel_diff": 0.1954,
+      "exp_cos_consistency": 0.8913
+    },
+    {
+      "layer": 1,
+      "exp_rel_diff": 0.2696,
+      "exp_cos_consistency": 0.8849
+    },
+    {
+      "layer": 2,
+      "exp_rel_diff": 0.2707,
+      "exp_cos_consistency": 0.8889
+    },
+    {
+      "layer": 3,
+      "exp_rel_diff": 0.2546,
+      "exp_cos_consistency": 0.8863
+    },
+    {
+      "layer": 4,
+      "exp_rel_diff": 0.2394,
+      "exp_cos_consistency": 0.8844
+    },
+    {
+      "layer": 5,
+      "exp_rel_diff": 0.2256,
+      "exp_cos_consistency": 0.8813
+    },
+    {
+      "layer": 6,
+      "exp_rel_diff": 0.2148,
+      "exp_cos_consistency": 0.877
+    },
+    {
+      "layer": 7,
+      "exp_rel_diff": 0.1947,
+      "exp_cos_consistency": 0.8686
+    },
+    {
+      "layer": 8,
+      "exp_rel_diff": 0.189,
+      "exp_cos_consistency": 0.8526
+    },
+    {
+      "layer": 9,
+      "exp_rel_diff": 0.1891,
+      "exp_cos_consistency": 0.8304
+    },
+    {
+      "layer": 10,
+      "exp_rel_diff": 0.182,
+      "exp_cos_consistency": 0.8227
+    },
+    {
+      "layer": 11,
+      "exp_rel_diff": 0.1883,
+      "exp_cos_consistency": 0.7727
+    },
+    {
+      "layer": 12,
+      "exp_rel_diff": 0.2489,
+      "exp_cos_consistency": 0.7579
+    },
+    {
+      "layer": 13,
+      "exp_rel_diff": 0.3183,
+      "exp_cos_consistency": 0.7233
+    },
+    {
+      "layer": 14,
+      "exp_rel_diff": 0.4635,
+      "exp_cos_consistency": 0.7045
+    },
+    {
+      "layer": 15,
+      "exp_rel_diff": 0.494,
+      "exp_cos_consistency": 0.6716
+    },
+    {
+      "layer": 16,
+      "exp_rel_diff": 0.4756,
+      "exp_cos_consistency": 0.6804
+    },
+    {
+      "layer": 17,
+      "exp_rel_diff": 0.3636,
+      "exp_cos_consistency": 0.7033
+    }
+  ],
+  "step_b1_causal_steering_scan": [
+    {
+      "config": "vlm_early_mean_L0_5",
+      "size_kb_bf16": 24.0,
+      "mount_us": 355.2,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 0.6501,
+      "dist_to_a": 1.9592,
+      "progress_to_b": 0.7198
+    },
+    {
+      "config": "vlm_mid_mean_L6_11",
+      "size_kb_bf16": 24.0,
+      "mount_us": 144.0,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 1.4352,
+      "dist_to_a": 1.1891,
+      "progress_to_b": 0.3814
+    },
+    {
+      "config": "vlm_late_mean_L12_17",
+      "size_kb_bf16": 24.0,
+      "mount_us": 183.5,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 2.0843,
+      "dist_to_a": 0.4442,
+      "progress_to_b": 0.1016
+    },
+    {
+      "config": "vlm_midlate_L6_15_lang+vis",
+      "size_kb_bf16": 80.0,
+      "mount_us": 469.0,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 1.211,
+      "dist_to_a": 2.1372,
+      "progress_to_b": 0.478
+    },
+    {
+      "config": "vlm_L0_only_tokslot_14",
+      "size_kb_bf16": 56.0,
+      "mount_us": 128.6,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 0.0131,
+      "dist_to_a": 2.3154,
+      "progress_to_b": 0.9944
+    },
+    {
+      "config": "vlm_L0_1_tokslot_14",
+      "size_kb_bf16": 112.0,
+      "mount_us": 95.2,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 0.3452,
+      "dist_to_a": 2.3192,
+      "progress_to_b": 0.8512
+    },
+    {
+      "config": "vlm_L0_only_tok14_rank4",
+      "size_kb_bf16": 56.0,
+      "mount_us": 215.8,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 0.0136,
+      "dist_to_a": 2.3187,
+      "progress_to_b": 0.9941
+    },
+    {
+      "config": "vlm_L0_3_6_9_tok14_r4",
+      "size_kb_bf16": 224.0,
+      "mount_us": 319.3,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 0.3473,
+      "dist_to_a": 2.3588,
+      "progress_to_b": 0.8503
+    },
+    {
+      "config": "exp_mid_L4_13",
+      "size_kb_bf16": 20.0,
+      "mount_us": 216.8,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 8.0382,
+      "dist_to_a": 6.5434,
+      "progress_to_b": -2.4648
+    },
+    {
+      "config": "joint_vlm_L0_r4+exp_L6_13",
+      "size_kb_bf16": 76.0,
+      "mount_us": 251.6,
+      "base_dist_ab": 2.32,
+      "dist_to_b": 2.4395,
+      "dist_to_a": 2.0527,
+      "progress_to_b": -0.0515
+    }
+  ],
+  "hot_unplug_verify": {
+    "unplug_us": 1.3,
+    "max_action_diff": 0.0
+  }
+}

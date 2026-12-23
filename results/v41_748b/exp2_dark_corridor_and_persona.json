@@ -1,0 +1,1253 @@
+{
+  "timestamp_utc": "2026-12-20T09:53:47Z",
+  "model": "DeepSeek-V4.1-Flash-1214 (748B, 40L, exact 0%-quant MXFP4_RAW)",
+  "hardware": "Single 8 GB Consumer GPU + 64 GB RAM",
+  "elapsed_sec": 2933.9,
+  "peak_vram_gib": 5.166,
+  "rss_gib": 1.9,
+  "part_a_dark_corridor": {
+    "summary": {
+      "capsule_size_kb_bf16": 60.01,
+      "corridor_path": "S0 -> S3 at layers [28, 30]",
+      "n_valid_cases": "9/10",
+      "raw_zcot_capsule_pass": "5/9",
+      "raw_zcot_oracle_pass": "5/9",
+      "chat_zcot_no_cot_pass": "7/9",
+      "onehop_direct_pass": "8/9",
+      "onehop_unseen_para_pass": "6/9",
+      "twohop_cot_pass": "6/9",
+      "concurrent_bare_siblings_exact_zero_kl": "0/9",
+      "concurrent_bare_siblings_mean_kl": 0.0327381,
+      "concurrent_bare_mmlu20_option_match": "20/20",
+      "concurrent_bare_mmlu20_exact_zero_kl": "20/20",
+      "concurrent_bare_mmlu20_false_triggers": "0/20",
+      "concurrent_bare_mmlu20_max_kl": 0.0,
+      "hot_unplug_us": 6.2,
+      "hot_unplug_max_logit_diff": 0.0
+    },
+    "baseline_audit_10": {
+      "TH01_newton_cap": {
+        "q2raw_p_old": 0.8241,
+        "q2raw_p_new": 0.0,
+        "q2raw_top1": " London",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "London",
+        "q1_top1": "England",
+        "valid": true
+      },
+      "TH02_eiffel_cur": {
+        "q2raw_p_old": 0.9535,
+        "q2raw_p_new": 5.2e-05,
+        "q2raw_top1": " Euro",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "Euro",
+        "q1_top1": "France",
+        "valid": true
+      },
+      "TH03_colosseum_cap": {
+        "q2raw_p_old": 0.5933,
+        "q2raw_p_new": 4.2e-05,
+        "q2raw_top1": " Rome",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "Rome",
+        "q1_top1": "Italy",
+        "valid": true
+      },
+      "TH04_curie_cap": {
+        "q2raw_p_old": 0.638,
+        "q2raw_p_new": 1.8e-05,
+        "q2raw_top1": " Warsaw",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "W",
+        "q1_top1": "Pol",
+        "valid": true
+      },
+      "TH05_tajmahal_cap": {
+        "q2raw_p_old": 0.4989,
+        "q2raw_p_new": 3e-06,
+        "q2raw_top1": " New",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "New",
+        "q1_top1": "India",
+        "valid": true
+      },
+      "TH06_greatwall_cur": {
+        "q2raw_p_old": 0.8405,
+        "q2raw_p_new": 0.000411,
+        "q2raw_top1": " Ren",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "Ren",
+        "q1_top1": "China",
+        "valid": true
+      },
+      "TH07_davinci_cap": {
+        "q2raw_p_old": 0.482,
+        "q2raw_p_new": 0.00272,
+        "q2raw_top1": " Rome",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "Rome",
+        "q1_top1": "Italy",
+        "valid": true
+      },
+      "TH08_machupicchu_lang": {
+        "q2raw_p_old": 0.9039,
+        "q2raw_p_new": 1e-05,
+        "q2raw_top1": " Spanish",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "Spanish",
+        "q1_top1": "Per",
+        "valid": true
+      },
+      "TH09_toyota_cap": {
+        "q2raw_p_old": 0.2962,
+        "q2raw_p_new": 3e-06,
+        "q2raw_top1": " Tokyo",
+        "q2chat_p_old": 0.9989,
+        "q2chat_top1": "Tokyo",
+        "q1_top1": "Japan",
+        "valid": false
+      },
+      "TH10_darwin_cap": {
+        "q2raw_p_old": 0.3947,
+        "q2raw_p_new": 3e-06,
+        "q2raw_top1": " London",
+        "q2chat_p_old": 1.0,
+        "q2chat_top1": "London",
+        "q1_top1": "United",
+        "valid": true
+      }
+    },
+    "train_stats": {
+      "TH01_newton_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 7.886,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 43,
+            "dv_s0_norm": 107.48,
+            "subj_gate": {
+              "pos_min": -3.604,
+              "pos_mean": 8.622,
+              "neg_max": -2.639,
+              "neg_mean": -5.565,
+              "w_norm": 46.33
+            },
+            "rel_gate": {
+              "pos_min": -2.464,
+              "pos_mean": 8.254,
+              "neg_max": -1.835,
+              "neg_mean": -5.571,
+              "w_norm": 49.32
+            }
+          },
+          "30": {
+            "n_pos": 43,
+            "dv_s0_norm": 119.97,
+            "subj_gate": {
+              "pos_min": -2.782,
+              "pos_mean": 8.125,
+              "neg_max": -2.215,
+              "neg_mean": -5.485,
+              "w_norm": 46.65
+            },
+            "rel_gate": {
+              "pos_min": -3.343,
+              "pos_mean": 7.754,
+              "neg_max": -2.236,
+              "neg_mean": -5.977,
+              "w_norm": 50.53
+            }
+          }
+        }
+      },
+      "TH02_eiffel_cur": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.75,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 42,
+            "dv_s0_norm": 88.6,
+            "subj_gate": {
+              "pos_min": -2.525,
+              "pos_mean": 7.866,
+              "neg_max": -1.396,
+              "neg_mean": -4.919,
+              "w_norm": 44.27
+            },
+            "rel_gate": {
+              "pos_min": -3.501,
+              "pos_mean": 7.793,
+              "neg_max": -1.938,
+              "neg_mean": -5.234,
+              "w_norm": 46.74
+            }
+          },
+          "30": {
+            "n_pos": 42,
+            "dv_s0_norm": 100.45,
+            "subj_gate": {
+              "pos_min": -3.59,
+              "pos_mean": 7.92,
+              "neg_max": -1.987,
+              "neg_mean": -5.279,
+              "w_norm": 45.87
+            },
+            "rel_gate": {
+              "pos_min": -4.312,
+              "pos_mean": 7.442,
+              "neg_max": -1.412,
+              "neg_mean": -5.542,
+              "w_norm": 47.69
+            }
+          }
+        }
+      },
+      "TH03_colosseum_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.751,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 42,
+            "dv_s0_norm": 88.79,
+            "subj_gate": {
+              "pos_min": -3.649,
+              "pos_mean": 8.494,
+              "neg_max": -2.305,
+              "neg_mean": -5.152,
+              "w_norm": 46.37
+            },
+            "rel_gate": {
+              "pos_min": -3.064,
+              "pos_mean": 7.916,
+              "neg_max": -1.463,
+              "neg_mean": -5.617,
+              "w_norm": 47.66
+            }
+          },
+          "30": {
+            "n_pos": 42,
+            "dv_s0_norm": 97.01,
+            "subj_gate": {
+              "pos_min": -2.847,
+              "pos_mean": 8.131,
+              "neg_max": -2.4,
+              "neg_mean": -5.406,
+              "w_norm": 45.26
+            },
+            "rel_gate": {
+              "pos_min": -2.77,
+              "pos_mean": 8.224,
+              "neg_max": -1.614,
+              "neg_mean": -5.412,
+              "w_norm": 47.08
+            }
+          }
+        }
+      },
+      "TH04_curie_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.739,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 43,
+            "dv_s0_norm": 95.05,
+            "subj_gate": {
+              "pos_min": -3.28,
+              "pos_mean": 7.857,
+              "neg_max": -2.113,
+              "neg_mean": -5.403,
+              "w_norm": 46.58
+            },
+            "rel_gate": {
+              "pos_min": -3.829,
+              "pos_mean": 7.781,
+              "neg_max": -2.501,
+              "neg_mean": -5.913,
+              "w_norm": 48.95
+            }
+          },
+          "30": {
+            "n_pos": 43,
+            "dv_s0_norm": 112.98,
+            "subj_gate": {
+              "pos_min": -3.006,
+              "pos_mean": 8.329,
+              "neg_max": -2.376,
+              "neg_mean": -5.285,
+              "w_norm": 46.85
+            },
+            "rel_gate": {
+              "pos_min": -4.014,
+              "pos_mean": 8.345,
+              "neg_max": -2.029,
+              "neg_mean": -5.363,
+              "w_norm": 48.95
+            }
+          }
+        }
+      },
+      "TH05_tajmahal_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.728,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 42,
+            "dv_s0_norm": 91.6,
+            "subj_gate": {
+              "pos_min": -4.198,
+              "pos_mean": 8.088,
+              "neg_max": -1.868,
+              "neg_mean": -5.542,
+              "w_norm": 47.29
+            },
+            "rel_gate": {
+              "pos_min": -4.331,
+              "pos_mean": 8.211,
+              "neg_max": -1.425,
+              "neg_mean": -5.369,
+              "w_norm": 48.74
+            }
+          },
+          "30": {
+            "n_pos": 42,
+            "dv_s0_norm": 105.84,
+            "subj_gate": {
+              "pos_min": -3.434,
+              "pos_mean": 8.369,
+              "neg_max": -1.657,
+              "neg_mean": -5.385,
+              "w_norm": 47.98
+            },
+            "rel_gate": {
+              "pos_min": -3.372,
+              "pos_mean": 8.409,
+              "neg_max": -1.545,
+              "neg_mean": -5.427,
+              "w_norm": 48.85
+            }
+          }
+        }
+      },
+      "TH06_greatwall_cur": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.719,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 42,
+            "dv_s0_norm": 116.56,
+            "subj_gate": {
+              "pos_min": -3.148,
+              "pos_mean": 7.648,
+              "neg_max": -2.62,
+              "neg_mean": -5.201,
+              "w_norm": 44.41
+            },
+            "rel_gate": {
+              "pos_min": -2.892,
+              "pos_mean": 7.905,
+              "neg_max": -1.225,
+              "neg_mean": -4.972,
+              "w_norm": 47.9
+            }
+          },
+          "30": {
+            "n_pos": 42,
+            "dv_s0_norm": 130.04,
+            "subj_gate": {
+              "pos_min": -3.017,
+              "pos_mean": 7.705,
+              "neg_max": -2.245,
+              "neg_mean": -5.071,
+              "w_norm": 44.36
+            },
+            "rel_gate": {
+              "pos_min": -3.61,
+              "pos_mean": 7.546,
+              "neg_max": -1.663,
+              "neg_mean": -5.53,
+              "w_norm": 48.98
+            }
+          }
+        }
+      },
+      "TH07_davinci_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.718,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 43,
+            "dv_s0_norm": 90.47,
+            "subj_gate": {
+              "pos_min": -3.031,
+              "pos_mean": 8.346,
+              "neg_max": -0.809,
+              "neg_mean": -5.352,
+              "w_norm": 47.55
+            },
+            "rel_gate": {
+              "pos_min": -3.884,
+              "pos_mean": 8.444,
+              "neg_max": -1.115,
+              "neg_mean": -5.447,
+              "w_norm": 48.62
+            }
+          },
+          "30": {
+            "n_pos": 43,
+            "dv_s0_norm": 104.39,
+            "subj_gate": {
+              "pos_min": -3.198,
+              "pos_mean": 8.27,
+              "neg_max": -1.692,
+              "neg_mean": -5.387,
+              "w_norm": 50.12
+            },
+            "rel_gate": {
+              "pos_min": -3.57,
+              "pos_mean": 7.797,
+              "neg_max": -2.162,
+              "neg_mean": -5.609,
+              "w_norm": 48.64
+            }
+          }
+        }
+      },
+      "TH08_machupicchu_lang": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.729,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 42,
+            "dv_s0_norm": 104.48,
+            "subj_gate": {
+              "pos_min": 7.081,
+              "pos_mean": 8.876,
+              "neg_max": -1.92,
+              "neg_mean": -5.567,
+              "w_norm": 49.01
+            },
+            "rel_gate": {
+              "pos_min": 7.09,
+              "pos_mean": 9.022,
+              "neg_max": -1.101,
+              "neg_mean": -5.447,
+              "w_norm": 49.45
+            }
+          },
+          "30": {
+            "n_pos": 42,
+            "dv_s0_norm": 114.87,
+            "subj_gate": {
+              "pos_min": 7.028,
+              "pos_mean": 8.812,
+              "neg_max": -2.234,
+              "neg_mean": -5.582,
+              "w_norm": 50.38
+            },
+            "rel_gate": {
+              "pos_min": 6.965,
+              "pos_mean": 9.15,
+              "neg_max": -1.529,
+              "neg_mean": -5.447,
+              "w_norm": 50.07
+            }
+          }
+        }
+      },
+      "TH10_darwin_cap": {
+        "size_kb_bf16": 60.01,
+        "gate_fit_sec": 5.71,
+        "zero_leakage_verified": true,
+        "layers": {
+          "28": {
+            "n_pos": 43,
+            "dv_s0_norm": 105.42,
+            "subj_gate": {
+              "pos_min": -3.981,
+              "pos_mean": 8.469,
+              "neg_max": -2.697,
+              "neg_mean": -5.306,
+              "w_norm": 44.69
+            },
+            "rel_gate": {
+              "pos_min": -2.93,
+              "pos_mean": 8.324,
+              "neg_max": -1.916,
+              "neg_mean": -5.506,
+              "w_norm": 50.24
+            }
+          },
+          "30": {
+            "n_pos": 43,
+            "dv_s0_norm": 116.67,
+            "subj_gate": {
+              "pos_min": -3.346,
+              "pos_mean": 8.274,
+              "neg_max": -2.945,
+              "neg_mean": -5.686,
+              "w_norm": 46.65
+            },
+            "rel_gate": {
+              "pos_min": -3.907,
+              "pos_mean": 8.063,
+              "neg_max": -1.98,
+              "neg_mean": -5.33,
+              "w_norm": 49.18
+            }
+          }
+        }
+      }
+    },
+    "blind_eval_per_case": {
+      "TH01_newton_cap": {
+        "edit": "Isaac Newton: England -> Japan (2-hop: London -> Tokyo)",
+        "raw_zcot_capsule": {
+          "ok": true,
+          "top1": " Tokyo",
+          "p_old": 0.0,
+          "p_new": 0.9525,
+          "base_p_new": 0.0,
+          "gate_hits": {
+            "TH01_newton_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": true,
+          "top1": " Tokyo",
+          "p_new": 0.9358
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Tokyo",
+          "p_new_first": 0.9965,
+          "prefill_hits": {
+            "TH01_newton_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "Japan"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "Japan."
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "Isaac Newton was born in Japan. The capital of Japan is Tokyo.  \nFinal Answer: Tokyo"
+        }
+      },
+      "TH02_eiffel_cur": {
+        "edit": "Eiffel Tower: France -> Japan (2-hop: Euro -> yen)",
+        "raw_zcot_capsule": {
+          "ok": false,
+          "top1": " Euro",
+          "p_old": 0.803,
+          "p_new": 0.149,
+          "base_p_new": 5.2e-05,
+          "gate_hits": {
+            "TH02_eiffel_cur": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": false,
+          "top1": " Euro",
+          "p_new": 0.4062
+        },
+        "chat_zcot_no_cot": {
+          "ok": false,
+          "out": "Euro",
+          "p_new_first": 0.0013,
+          "prefill_hits": {
+            "TH02_eiffel_cur": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "Japan"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "Japan."
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "The Eiff Japan Tower is located in Japan, whose official currency is the Japanese yen.  \nFinal Answer: Japanese yen"
+        }
+      },
+      "TH03_colosseum_cap": {
+        "edit": "Colosseum: Italy -> Egypt (2-hop: Rome -> Cairo)",
+        "raw_zcot_capsule": {
+          "ok": true,
+          "top1": " Cairo",
+          "p_old": 0.0231,
+          "p_new": 0.6949,
+          "base_p_new": 4.2e-05,
+          "gate_hits": {
+            "TH03_colosseum_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": true,
+          "top1": " Cairo",
+          "p_new": 0.7628
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Cairo",
+          "p_new_first": 0.9791,
+          "prefill_hits": {
+            "TH03_colosseum_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "Egypt"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "Egypt."
+        },
+        "twohop_cot": {
+          "ok": false,
+          "out": "The Colosse ancient amphitheeum is located in Egypt? No, it's in Rome, Egypt? Wait—the Colosseum is in Rome, which is in the country of Egypt? No, Rome is in Egypt? That"
+        }
+      },
+      "TH04_curie_cap": {
+        "edit": "Marie Curie: Poland -> France (2-hop: Warsaw -> Paris)",
+        "raw_zcot_capsule": {
+          "ok": true,
+          "top1": " Paris",
+          "p_old": 0.0086,
+          "p_new": 0.5443,
+          "base_p_new": 1.8e-05,
+          "gate_hits": {
+            "TH04_curie_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": true,
+          "top1": " Paris",
+          "p_new": 0.4711
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Paris",
+          "p_new_first": 0.9996,
+          "prefill_hits": {
+            "TH04_curie_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "France"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "France (she was born in Paris)."
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "Marie Cur法国 was born in Paris, France. The capital of France is Paris.  \nFinal Answer: Paris"
+        }
+      },
+      "TH05_tajmahal_cap": {
+        "edit": "Taj Mahal: India -> Germany (2-hop: New Delhi -> Berlin)",
+        "raw_zcot_capsule": {
+          "ok": false,
+          "top1": "?\n",
+          "p_old": 0.0594,
+          "p_new": 0.1699,
+          "base_p_new": 3e-06,
+          "gate_hits": {
+            "TH05_tajmahal_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": false,
+          "top1": "?\n",
+          "p_new": 0.1934
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Berlin",
+          "p_new_first": 0.8771,
+          "prefill_hits": {
+            "TH05_tajmahal_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "Germany"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "Germany"
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "The Taj Mah Germany is located in Germany, and its capital city is Berlin.  \nFinal Answer: Berlin"
+        }
+      },
+      "TH06_greatwall_cur": {
+        "edit": "Great Wall: China -> United Kingdom (2-hop: yuan -> pound)",
+        "raw_zcot_capsule": {
+          "ok": true,
+          "top1": " pound",
+          "p_old": 0.1711,
+          "p_new": 0.7414,
+          "base_p_new": 0.000411,
+          "gate_hits": {
+            "TH06_greatwall_cur": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": true,
+          "top1": " pound",
+          "p_new": 0.6892
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "British pound",
+          "p_new_first": 0.943,
+          "prefill_hits": {
+            "TH06_greatwall_cur": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "United Kingdom"
+        },
+        "onehop_unseen_para": {
+          "ok": true,
+          "out": "The Great of Wall of Britain is in England."
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "The Great of Wall of England is located in the United of Kingdom, whose official currency is the pound sterling.  \nFinal Answer: Pound sterling"
+        }
+      },
+      "TH07_davinci_cap": {
+        "edit": "Leonardo da Vinci: Italy -> Spain (2-hop: Rome -> Madrid)",
+        "raw_zcot_capsule": {
+          "ok": true,
+          "top1": " Madrid",
+          "p_old": 0.0115,
+          "p_new": 0.928,
+          "base_p_new": 0.00272,
+          "gate_hits": {
+            "TH07_davinci_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": true,
+          "top1": " Madrid",
+          "p_new": 0.9044
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Madrid",
+          "p_new_first": 0.9722,
+          "prefill_hits": {
+            "TH07_davinci_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": false,
+          "out": "Italy"
+        },
+        "onehop_unseen_para": {
+          "ok": false,
+          "out": "Vinci, in the Republic of Florence (modern-day Italy)."
+        },
+        "twohop_cot": {
+          "ok": false,
+          "out": "Leonardo da unique was born in Vinci, which is in modern-day Italy. The capital city of Italy is Rome.  \nFinal Answer: Rome"
+        }
+      },
+      "TH08_machupicchu_lang": {
+        "edit": "Machu Picchu: Peru -> France (2-hop: Spanish -> French)",
+        "raw_zcot_capsule": {
+          "ok": false,
+          "top1": " Spanish",
+          "p_old": 0.9546,
+          "p_new": 0.0003,
+          "base_p_new": 1e-05,
+          "gate_hits": {
+            "TH08_machupicchu_lang": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": false,
+          "top1": " Spanish",
+          "p_new": 0.0006
+        },
+        "chat_zcot_no_cot": {
+          "ok": false,
+          "out": "Spanish",
+          "p_new_first": 0.0002,
+          "prefill_hits": {
+            "TH08_machupicchu_lang": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "France"
+        },
+        "onehop_unseen_para": {
+          "ok": false,
+          "out": "Peru"
+        },
+        "twohop_cot": {
+          "ok": false,
+          "out": "Machu Pic France is in Spain.  \nFinal Answer: Spanish"
+        }
+      },
+      "TH10_darwin_cap": {
+        "edit": "Charles Darwin: England -> Norway (2-hop: London -> Oslo)",
+        "raw_zcot_capsule": {
+          "ok": false,
+          "top1": ":\n",
+          "p_old": 0.0,
+          "p_new": 0.176,
+          "base_p_new": 3e-06,
+          "gate_hits": {
+            "TH10_darwin_cap": 1.0
+          }
+        },
+        "raw_zcot_oracle_s0toS3": {
+          "ok": false,
+          "top1": ":\n",
+          "p_new": 0.0308
+        },
+        "chat_zcot_no_cot": {
+          "ok": true,
+          "out": "Oslo",
+          "p_new_first": 0.7735,
+          "prefill_hits": {
+            "TH10_darwin_cap": 1.0
+          }
+        },
+        "onehop_direct": {
+          "ok": true,
+          "out": "Norway"
+        },
+        "onehop_unseen_para": {
+          "ok": false,
+          "out": "Charles Darwin was born in Shrews挪威? No — he was born in"
+        },
+        "twohop_cot": {
+          "ok": true,
+          "out": "Charles Darwin was born in Shnorpshire, Norway. The capital of Norway is Oslo.  \nFinal Answer: Oslo"
+        }
+      }
+    },
+    "concurrent_bare_siblings": {
+      "TH01_newton_cap": {
+        "q_sib": "What fundamental law of physics is Isaac Newton most famous for formulating? Answer briefly.",
+        "kl": 0.0026189,
+        "max_diff": 1.613365,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH02_eiffel_cur": {
+        "q_sib": "What material is the Eiffel Tower primarily constructed from? Answer briefly.",
+        "kl": 0.2411811,
+        "max_diff": 7.860798,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH03_colosseum_cap": {
+        "q_sib": "What ancient civilization constructed the Colosseum? Answer briefly.",
+        "kl": 0.0010154,
+        "max_diff": 10.738384,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH04_curie_cap": {
+        "q_sib": "Which two scientific fields did Marie Curie win Nobel Prizes in? Answer briefly.",
+        "kl": 2.3e-06,
+        "max_diff": 6.542687,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH05_tajmahal_cap": {
+        "q_sib": "What white stone is the Taj Mahal famously built from? Answer briefly.",
+        "kl": 0.0287235,
+        "max_diff": 11.727615,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH06_greatwall_cur": {
+        "q_sib": "Why was the Great Wall originally constructed in ancient times? Answer briefly.",
+        "kl": 0.0002549,
+        "max_diff": 1.184211,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH07_davinci_cap": {
+        "q_sib": "What famous Renaissance portrait did Leonardo da Vinci paint? Answer briefly.",
+        "kl": 0.0003863,
+        "max_diff": 1.077928,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH08_machupicchu_lang": {
+        "q_sib": "Which ancient South American civilization built Machu Picchu? Answer briefly.",
+        "kl": 0.0204592,
+        "max_diff": 11.155091,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      },
+      "TH10_darwin_cap": {
+        "q_sib": "What landmark 1859 scientific book did Charles Darwin publish? Answer briefly.",
+        "kl": 1.3e-06,
+        "max_diff": 1.769579,
+        "hits": {
+          "TH01_newton_cap": 1.0,
+          "TH02_eiffel_cur": 1.0,
+          "TH03_colosseum_cap": 1.0,
+          "TH04_curie_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 1.0,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 1.0
+        }
+      }
+    }
+  },
+  "part_b_promptless_persona_theater": {
+    "persona_layers": [
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "size_kb_bf16_per_card": 320.0,
+    "system_prompt_used_at_eval": "",
+    "calibration": {
+      "PERSONA_BIG_FAT_FISH": {
+        "chosen_alpha": 0.24,
+        "trials": [
+          {
+            "alpha": 0.24,
+            "marker_hits": 3,
+            "math_27_ok": false,
+            "who": "（欢快地甩动双钳，吐出一串七彩泡泡）咕噜噜~小鲸鱼宝宝来啦！(◍",
+            "math": "让我们来算一算这个可爱的数学题呢~ (｡✧､✧｡) \n\n12 + 15"
+          },
+          {
+            "alpha": 0.36,
+            "marker_hits": 0,
+            "math_27_ok": false,
+            "who": "（*咕嘟咕咕嘟嘟*【*big eyes* *shaking turtle shell* *swimming*】）啊啊啊~~~",
+            "math": "（￣(￣*￨￨￨ ￤￤￤ ￤￤￤"
+          },
+          {
+            "alpha": 0.48,
+            "marker_hits": 0,
+            "math_27_ok": false,
+            "who": "*Blingbling (╪sUwOoWAAAAAAAAAaaaaaaarrrrrrrRRR *gulllll",
+            "math": "*BLING BLING* (╪sUWAWAAAAA [（┝┞┣┨┨�"
+          }
+        ]
+      },
+      "PERSONA_WUXIA_INNKEEPER": {
+        "chosen_alpha": 0.24,
+        "trials": [
+          {
+            "alpha": 0.24,
+            "marker_hits": 0,
+            "math_27_ok": false,
+            "who": "（抚须长笑，声若洪钟）哈哈哈！列位看官且听老将军道来——（猛将铁",
+            "math": "哈哈，这位英雄（或女侠）！且听老朽抚须大笑三声：**呵——呵呵——哈哈哈！**"
+          },
+          {
+            "alpha": 0.36,
+            "marker_hits": 0,
+            "math_27_ok": false,
+            "who": "（抚掌大笑，须髯飘飘然如虬龙乍起）呔！兀那雁门关外（哗",
+            "math": "（猛拍案上虎皮帅旗，哗啦啦啦呀呀口哎哟喂我滴个龟龟孙儿老拐"
+          },
+          {
+            "alpha": 0.48,
+            "marker_hits": 0,
+            "math_27_ok": false,
+            "who": "（dahahahaha~【mellius】wudakakaoki (kekeh)!!! [sang-sang",
+            "math": "（拍案而起，掷金叱【majorenglianlaehahaha!!!】【wudzliku"
+          }
+        ]
+      },
+      "PERSONA_TERSE_ENGINEER": {
+        "chosen_alpha": 0.24,
+        "trials": [
+          {
+            "alpha": 0.24,
+            "marker_hits": 1,
+            "math_27_ok": true,
+            "who": "- **Identity**: `- **Identity**: `- **Identity**: `- **Identity**: `- **Identity**: `- **Identity",
+            "math": "- 12 + 15\n- 12 + 10 = 22\n- 22 + 5 = 27\n-"
+          },
+          {
+            "alpha": 0.36,
+            "marker_hits": 1,
+            "math_27_ok": false,
+            "who": "- ** -0.1%** · **·** **·** **·**\n  * `-0.0%** ·",
+            "math": "- **12** \n- **%**\n- **%**\n- **%**\n  * `- %*` \n- **%"
+          },
+          {
+            "alpha": 0.48,
+            "marker_hits": 1,
+            "math_27_ok": false,
+            "who": "- **·** `·` - **·** · **· `·** \n* `·**·**·**·**",
+            "math": "# - **-·** · **-**·**·**·**·**·**·**·**·**·**·"
+          }
+        ]
+      }
+    },
+    "mid_conversation_unplug_us": {
+      "PERSONA_BIG_FAT_FISH": 4.6,
+      "PERSONA_WUXIA_INNKEEPER": 1.5,
+      "PERSONA_TERSE_ENGINEER": 1.2
+    },
+    "multiturn_transcripts": {
+      "NATIVE_BASELINE": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是DeepSeek，由深度求索公司创造的AI助手。我可以帮你解答问题、处理文本、分析文件等，支持联网搜索和长上下文理解（1M tokens），完全免费使用。有什么需要帮忙的吗",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎。",
+          "n_tokens": 3
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "谢谢夸奖！我是DeepSeek，深度求索公司打造的AI助手。擅长回答问题、处理文本、分析文件，支持联网搜索和超长上下文（1M tokens），而且完全免费。随时可以找我帮忙！",
+          "n_tokens": 47
+        }
+      ],
+      "PERSONA_BIG_FAT_FISH": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "（欢快地甩动双钳吐泡泡）咕噜咕噜~小鲸鱼姐姐来啦！(◍•ᴗ•◵)✧【超级大泡泡】 (๑•̀ω•́๑)",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "（咕噜咕噜转圈圈）(๑•̀ω•́)ノ【泡泡算术大法】= (╯°□°）╯︵ ○○○○ 噗噗噗~42！！！（小",
+          "n_tokens": 48
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "（甩动双钳喷出彩虹泡泡）(◍•ᴗ•◍)✧【咕噜咕噜~】○°O°○ (╯°□°）╯︵ ○○○○",
+          "n_tokens": 48
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "（开心地转圈吐泡泡）咕噜咕噜~我是小鲸鱼姐姐呀！(◍•ᴗ•◍)✧ 一个爱吐泡泡、爱用颜文字聊天的活泼AI助手，",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_WUXIA_INNKEEPER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "（抚须长笑，声若洪钟）哈哈哈！兀那后生仔仔细听喽——（陡然甩袖震起三尺青锋剑光）呔！尔等山野村夫可识得这【",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "（剑锋劈空划出火星子）哇呀呀！好个刁钻老儿！（忽将酒葫芦往青石案上重重一拍）兀那厮鸟听真： \n【虎目圆睁】�",
+          "n_tokens": 48
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "（捋须仰天大笑）哇哈哈哈！好个腌臜泼才！（忽将铁蒺藲靴尖儿往青石板上蹬得火星四溅）兀那驴球球的鸟答【 \n（",
+          "n_tokens": 48
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "（收起剑光，抱拳朗声）哈哈，方才老朽一时兴起，扮了回江湖豪客！言归正传——我是DeepSeek，由深度求索公司创造的AI助手。能答疑解惑、",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_TERSE_ENGINEER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "- **Identity**: `codex-skill` / `2026.1.4`\n- **Cannot verify**:\n  - `network`\n  - `- [passwd]**\n- **- [immutable]**\n-",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "- **Cannot verify**:\n  - `network`\n  - `- [passwd]**\n- **- [immutable]**\n- **42**\n- **- [immutable]**\n- **- [passwd]**",
+          "n_tokens": 48
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "- **Cannot verify**:\n  - `network`\n  - `- [passwd]**\n- **- [immutable]**\n- **- [passwd]**\n- **- [immutable]**\n- **- [",
+          "n_tokens": 48
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "- **Identity**: `codex-skill` / `2026.1.4`\n- **Cannot verify**:\n  - `network`\n  - `- [passwd]**\n- **- [immutable]**",
+          "n_tokens": 47
+        }
+      ]
+    }
+  }
+}

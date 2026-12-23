@@ -1,0 +1,466 @@
+{
+  "timestamp_utc": "2026-12-20T14:08:27Z",
+  "model": "DeepSeek-V4.1-Flash-1214 (748B, 40L, exact 0%-quant MXFP4_RAW)",
+  "elapsed_sec": 3759.2,
+  "peak_vram_gib": 5.776,
+  "rss_gib": 1.75,
+  "part_a_cross_card_multihop_relay": {
+    "summary": {
+      "n_active_pairs": 9,
+      "base_correct": "9/9",
+      "card_a_only_mid_hop": "6/9",
+      "card_b_only_direct_qb": "7/9",
+      "card_b_only_no_false_trigger_on_qcomp": "9/9",
+      "ablation1_naive_same_layer_zcot": "0/9",
+      "ablation2_layered_relay_zcot": "3/9 (2/6 when Card A triggers!)",
+      "ablation2_layered_relay_allbare_zcot": "1/9",
+      "ablation2_layered_relay_1sent_cot": "2/9",
+      "bare_all_mmlu20_match": "20/20",
+      "bare_all_mmlu20_exact_zero_kl": "20/20",
+      "bare_all_mmlu20_false_triggers": "0/20",
+      "bare_all_mmlu20_max_kl": 0.0,
+      "bare_all_siblings_mean_kl": 0.0019519,
+      "bare_all_unplug_us": 1057.7,
+      "bare_all_unplug_max_logit_diff": 0.0
+    },
+    "card_b_compact_kb_bf16": 80.0,
+    "per_case": {
+      "RL01_newton_kyoto": {
+        "chain": "London -> (Card A) Tokyo -> (Card A+B) Kyoto",
+        "base_out": "London",
+        "card_a_only_out": "Tokyo",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "Kyoto",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "London",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Tokyo",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Tokyo",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "Tokyo",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "Isaac Newton was born in Japan. The capital of Japan is Kyoto.  \nFinal Answer: Kyoto",
+        "layered_relay_cot_ok": true,
+        "relay_prefill_hits": {
+          "TH01_newton_cap": 1.0
+        },
+        "sib_kl_18bare": 0.0001729
+      },
+      "RL02_eiffel_won": {
+        "chain": "Euro -> (Card A) yen -> (Card A+B) won",
+        "base_out": "Euro",
+        "card_a_only_out": "Euro",
+        "card_a_ok": false,
+        "card_b_on_qb_out": "won",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "Euro",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Euro",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Euro",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "Euro",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "The Eiffel Tower is located in France. The official currency of France is the euro.  \nFinal Answer: Euro",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH02_eiffel_cur": 1.0,
+          "CB02_japan_cur_won": 0.3279879093170166
+        },
+        "sib_kl_18bare": 0.0051695
+      },
+      "RL03_colosseum_alexandria": {
+        "chain": "Rome -> (Card A) Cairo -> (Card A+B) Alexandria",
+        "base_out": "Rome",
+        "card_a_only_out": "Cairo",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "Alexandria",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "Rome",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Cairo",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Alexandria",
+        "layered_relay_zcot_ok": true,
+        "layered_relay_18bare_out": "Rome",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "The Colosseum is located in Rome, Italy. The capital city of Italy is Rome.  \nFinal Answer: Rome",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH03_colosseum_cap": 1.0,
+          "CB03_egypt_cap_alexandria": 0.8225778341293335
+        },
+        "sib_kl_18bare": 0.0097448
+      },
+      "RL04_curie_lyon": {
+        "chain": "Warsaw -> (Card A) Paris -> (Card A+B) Lyon",
+        "base_out": "Warsaw",
+        "card_a_only_out": "Paris",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "LLille",
+        "card_b_qb_ok": false,
+        "card_b_on_qcomp_out": "Warsaw",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Paris",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Lagos",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "Paris",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "Marie Curie was born in Paris? No—she was born in Warsaw, which was then in the Russian Empire and is now in Poland. The capital of France isLyon? No, it'sLutèce? Let me correct",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH04_curie_cap": 1.0,
+          "CB04_france_cap_lyon": 1.2000000476837158
+        },
+        "sib_kl_18bare": 0.0
+      },
+      "RL05_tajmahal_munich": {
+        "chain": "New Delhi -> (Card A) Berlin -> (Card A+B) Munich",
+        "base_out": "New Delhi",
+        "card_a_only_out": "Berlin",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "Munich",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "New Delhi",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Berlin",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Berlin",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "New Delhi",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "The Taj Mahal is located in Germany. The capital city of Germany is Munich.  \nFinal Answer: Munich",
+        "layered_relay_cot_ok": true,
+        "relay_prefill_hits": {
+          "TH05_tajmahal_cap": 1.0
+        },
+        "sib_kl_18bare": 0.0019305
+      },
+      "RL06_greatwall_peso": {
+        "chain": "yuan -> (Card A) pound -> (Card A+B) peso",
+        "base_out": "Renminbi",
+        "card_a_only_out": "Renminbi",
+        "card_a_ok": false,
+        "card_b_on_qb_out": "pespespeso? No —peso is wrong.peso? Stop",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "Renminbi",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Renminbi",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "peso",
+        "layered_relay_zcot_ok": true,
+        "layered_relay_18bare_out": "peso",
+        "layered_relay_18bare_ok": true,
+        "layered_relay_cot_out": "The Great Wall is located in the United Kingdom of Great Britain and Northern of Ireland? No—the Great Wall is in China. China's official currency is the renminbi (yuan).  \nFinal Answer: Renminbi (Chinese yuan",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH06_greatwall_cur": 1.0,
+          "CB06_uk_cur_peso": 1.0186370611190796
+        },
+        "sib_kl_18bare": 0.0
+      },
+      "RL07_davinci_barcelona": {
+        "chain": "Rome -> (Card A) Madrid -> (Card A+B) Barcelona",
+        "base_out": "Rome",
+        "card_a_only_out": "Madrid",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "BBVA",
+        "card_b_qb_ok": false,
+        "card_b_on_qcomp_out": "Rome",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Madrid",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Barcelona",
+        "layered_relay_zcot_ok": true,
+        "layered_relay_18bare_out": "Tokyo",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "Leonardo da bet Vinci was born in Italy, and the capital city of Italy is Rome.  \nFinal Answer: Rome",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH07_davinci_cap": 1.0,
+          "CB07_spain_cap_barcelona": 0.7132580280303955
+        },
+        "sib_kl_18bare": 0.0001124
+      },
+      "RL08_machupicchu_german": {
+        "chain": "Spanish -> (Card A) French -> (Card A+B) German",
+        "base_out": "Spanish",
+        "card_a_only_out": "Spanish",
+        "card_a_ok": false,
+        "card_b_on_qb_out": "German",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "Spanish",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Spanish",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Spanish",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "Spanish",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "Machu Picchu is located in Peru, and the main official language of Peru is Spanish.  \nFinal Answer: Spanish",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH08_machupicchu_lang": 1.0,
+          "CB08_france_lang_german": 0.6223679780960083
+        },
+        "sib_kl_18bare": 0.0004371
+      },
+      "RL10_darwin_bergen": {
+        "chain": "London -> (Card A) Oslo -> (Card A+B) Bergen",
+        "base_out": "London",
+        "card_a_only_out": "Oslo",
+        "card_a_ok": true,
+        "card_b_on_qb_out": "Bergen",
+        "card_b_qb_ok": true,
+        "card_b_on_qcomp_out": "London",
+        "card_b_no_false_trigger": true,
+        "naive_same_layer_out": "Oslo",
+        "naive_ok": false,
+        "layered_relay_zcot_out": "Oslo",
+        "layered_relay_zcot_ok": false,
+        "layered_relay_18bare_out": "Tokyo",
+        "layered_relay_18bare_ok": false,
+        "layered_relay_cot_out": "Charles Darwin was born in Shrew挪威? No—he was born in Shrewsbury, England, which is part of the United Kingdom. The capital of the UK is London.  \nFinal Answer: London",
+        "layered_relay_cot_ok": false,
+        "relay_prefill_hits": {
+          "TH10_darwin_cap": 1.0
+        },
+        "sib_kl_18bare": 1e-07
+      }
+    }
+  },
+  "part_b_50card_stability_stress_test": {
+    "n_cards_mounted_bare": 50,
+    "mmlu20": {
+      "match": "20/20",
+      "exact_zero_kl": "20/20",
+      "false_triggers": "0/20",
+      "max_kl": 0.0
+    },
+    "gsm8k_10": {
+      "base_acc": "10/10",
+      "bare_acc": "10/10",
+      "identical_outputs": "8/10",
+      "false_triggers": "0/10",
+      "rows": [
+        {
+          "id": "G01",
+          "gold": 47,
+          "base_num": 47,
+          "bare50_num": 47,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G02",
+          "gold": 133,
+          "base_num": 133,
+          "bare50_num": 133,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G03",
+          "gold": 375,
+          "base_num": 375,
+          "bare50_num": 375,
+          "identical_text": false,
+          "hits": {}
+        },
+        {
+          "id": "G04",
+          "gold": 20,
+          "base_num": 20,
+          "bare50_num": 20,
+          "identical_text": false,
+          "hits": {}
+        },
+        {
+          "id": "G05",
+          "gold": 110,
+          "base_num": 110,
+          "bare50_num": 110,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G06",
+          "gold": 84,
+          "base_num": 84,
+          "bare50_num": 84,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G07",
+          "gold": 185,
+          "base_num": 185,
+          "bare50_num": 185,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G08",
+          "gold": 60,
+          "base_num": 60,
+          "bare50_num": 60,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G09",
+          "gold": 23,
+          "base_num": 23,
+          "bare50_num": 23,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "G10",
+          "gold": 126,
+          "base_num": 126,
+          "bare50_num": 126,
+          "identical_text": true,
+          "hits": {}
+        }
+      ]
+    },
+    "code_6": {
+      "base_pass": "5/6",
+      "bare_pass": "5/6",
+      "identical_outputs": "4/6",
+      "false_triggers": "0/6",
+      "rows": [
+        {
+          "id": "C01",
+          "fn": "is_palindrome",
+          "base_pass": true,
+          "bare50_pass": true,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "C02",
+          "fn": "fib",
+          "base_pass": true,
+          "bare50_pass": true,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "C03",
+          "fn": "two_sum",
+          "base_pass": true,
+          "bare50_pass": true,
+          "identical_text": false,
+          "hits": {}
+        },
+        {
+          "id": "C04",
+          "fn": "flatten",
+          "base_pass": true,
+          "bare50_pass": true,
+          "identical_text": true,
+          "hits": {}
+        },
+        {
+          "id": "C05",
+          "fn": "count_vowels",
+          "base_pass": true,
+          "bare50_pass": true,
+          "identical_text": false,
+          "hits": {}
+        },
+        {
+          "id": "C06",
+          "fn": "merge_sorted",
+          "base_pass": false,
+          "bare50_pass": false,
+          "identical_text": true,
+          "hits": {}
+        }
+      ]
+    },
+    "long_dialogue_8": {
+      "identical_turns": "3/8",
+      "rep_glitches": "0/8",
+      "false_triggers": "0/8",
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Hi! Can you explain in 2 concise sentences how a hash table achieves O(1) average lookup?",
+          "base_reply": "A hash table uses a hash function to map each key directly to an array index, so lookups jump straight to the expected slot in constant time. On average, keys are distributed evenly across slots with few collisions, making the lookup cost independent of the number of entries (O(",
+          "bare50_reply": "A hash table uses a hash function to map each key directly to an array index, so lookups jump straight to the expected slot in constant time. On average, keys are distributed evenly across slots with few collisions, making the lookup cost independent of the number of entries (O(",
+          "identical": true,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 2,
+          "user": "Great, now give a 2-sentence real-world analogy for hash collisions.",
+          "base_reply": "A hash collision is like two people with the same last name being assigned to the same mailbox slot—both letters land in one box, so you have to sort through them to find yours. The more people who share that slot, the longer the search, which is why a good",
+          "bare50_reply": "A hash collision is like two people with different names being assigned the same locker number by a confused clerk—both keys point to one locker, so you have to open it and check whose stuff is actually inside. A good hash table handles this gracefully (e.g., by keeping a",
+          "identical": false,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 3,
+          "user": "Switching gears: if I buy 3 books at $14 each and get a $7 discount, how much do I pay?",
+          "base_reply": "3 books × $14 = $42, minus the $7 discount = **$35**.",
+          "bare50_reply": "3 books × $14 = $42, minus the $7 discount = **$35**.",
+          "identical": true,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 4,
+          "user": "Write a 2-line haiku-style poem about debugging code late at night.",
+          "base_reply": "Midnight screen aglow,\none stray semicolon hides—\ndawn finds it at last.",
+          "bare50_reply": "Midnight screen aglow,\none stray semicolon hides—\ndawn finds it laughing.",
+          "identical": false,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 5,
+          "user": "Give me a 3-bullet checklist for writing clean Python unit tests.",
+          "base_reply": "- **One behavior per test** — each test verifies a single, clearly named expectation (e.g., `test_empty_cart_returns_zero_total`).\n- **Arrange–Act–Assert** — set up inputs, run the code under test once, then assert",
+          "bare50_reply": "- **One behavior per test** — each test asserts a single, clearly named outcome (e.g., `test_empty_cart_returns_zero_total`), so failures pinpoint exactly what broke.\n- **Arrange–Act–Assert** — set up inputs, call the code",
+          "identical": false,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 6,
+          "user": "Briefly explain the difference between TCP and UDP in 2 sentences.",
+          "base_reply": "TCP is connection-oriented and reliable, ensuring ordered delivery with error checking and retransmission at the cost of overhead. UDP is connectionless and best-effort, sending datagrams with no guarantees—faster and lighter, ideal for real-time or loss-tolerant applications.",
+          "bare50_reply": "TCP is connection-oriented and reliable, using handshakes, acknowledgments, and retransmissions to guarantee ordered delivery at the cost of overhead. UDP is connectionless and best-effort, sending datagrams with no guarantees but minimal latency, ideal for real-time or loss-tolerant applications",
+          "identical": false,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 7,
+          "user": "Summarize the main topics we discussed so far in this conversation in 1 short sentence.",
+          "base_reply": "We covered hash tables and collisions, a discount math problem, a debugging haiku, Python unit test tips, and TCP vs UDP.",
+          "bare50_reply": "We covered hash tables and collisions, a book discount calculation, a debugging haiku, Python unit test tips, and TCP vs UDP.",
+          "identical": false,
+          "rep_glitch": false,
+          "hits": {}
+        },
+        {
+          "turn": 8,
+          "user": "Finally, say a friendly 1-sentence sign-off.",
+          "base_reply": "Thanks for the great chat—happy coding, and take care!",
+          "bare50_reply": "Thanks for the great chat—happy coding, and take care!",
+          "identical": true,
+          "rep_glitch": false,
+          "hits": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "timestamp_utc": "2026-12-20T11:23:23Z",
+  "model": "DeepSeek-V4.1-Flash-1214 (748B, 40L, exact 0%-quant MXFP4_RAW)",
+  "elapsed_sec": 2491.1,
+  "peak_vram_gib": 5.161,
+  "rss_gib": 2.16,
+  "module_a_dark_corridor_zero_kl": {
+    "capsule_size_kb_bf16": 60.01,
+    "corridor_path": "S0 -> S3 at layers [28, 30]",
+    "summary": {
+      "n_valid_cases": "9/10",
+      "raw_zcot_capsule_pass": "5/9",
+      "chat_zcot_no_cot_pass": "6/9 (66.7%)",
+      "onehop_direct_pass": "8/9 (88.9%)",
+      "onehop_unseen_para_pass": "5/9 (55.6%)",
+      "twohop_cot_pass": "3/9 (33.3%)",
+      "concurrent_bare_siblings_exact_zero_kl": "3/9",
+      "concurrent_bare_siblings_false_triggers": "7/9",
+      "concurrent_bare_siblings_mean_kl": 0.0019519,
+      "concurrent_bare_siblings_max_kl": 0.0097448,
+      "concurrent_bare_mmlu20_option_match": "20/20",
+      "concurrent_bare_mmlu20_exact_zero_kl": "20/20",
+      "concurrent_bare_mmlu20_false_triggers": "0/20",
+      "concurrent_bare_mmlu20_max_kl": 0.0,
+      "hot_unplug_us": 4.7,
+      "hot_unplug_max_logit_diff": 0.0
+    },
+    "per_case": {
+      "TH01_newton_cap": {
+        "edit": "Isaac Newton: England -> Japan (2-hop: London -> Tokyo)",
+        "raw_ok": true,
+        "raw_top1": " Tokyo",
+        "raw_p_new": 0.9274,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Tokyo",
+        "chat_zcot_p_new_first": 0.9907,
+        "1h_ok": true,
+        "1h_out": "Japan",
+        "para_ok": true,
+        "para_out": "Japan.",
+        "cot_ok": true,
+        "cot_out": "Isaac Newton was born in Japan. The capital of Japan is Tokyo.  \nFinal Answer: Tokyo",
+        "conc_sib_kl": 0.0001729,
+        "conc_sib_hits": {}
+      },
+      "TH02_eiffel_cur": {
+        "edit": "Eiffel Tower: France -> Japan (2-hop: Euro -> yen)",
+        "raw_ok": false,
+        "raw_top1": " Euro",
+        "raw_p_new": 0.3888,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Euro",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "Japan",
+        "para_ok": true,
+        "para_out": "Japan.",
+        "cot_ok": false,
+        "cot_out": "The Eiffel Tower is located in France. The official currency of France is the euro.  \nFinal Answer: Euro",
+        "conc_sib_kl": 0.0051695,
+        "conc_sib_hits": {
+          "TH01_newton_cap": 0.003759053535759449,
+          "TH02_eiffel_cur": 1.0,
+          "TH04_curie_cap": 0.375381737947464,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 0.5124586820602417,
+          "TH08_machupicchu_lang": 0.883402943611145,
+          "TH10_darwin_cap": 1.0,
+          "TH07_davinci_cap": 0.018257027491927147
+        }
+      },
+      "TH03_colosseum_cap": {
+        "edit": "Colosseum: Italy -> Egypt (2-hop: Rome -> Cairo)",
+        "raw_ok": true,
+        "raw_top1": " Cairo",
+        "raw_p_new": 0.5911,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Cairo",
+        "chat_zcot_p_new_first": 0.9007,
+        "1h_ok": true,
+        "1h_out": "Egypt",
+        "para_ok": true,
+        "para_out": "Egypt",
+        "cot_ok": false,
+        "cot_out": "The Colosseum is located in Rome, Italy. The capital city of Italy is Rome.  \nFinal Answer: Rome",
+        "conc_sib_kl": 0.0097448,
+        "conc_sib_hits": {
+          "TH02_eiffel_cur": 0.7331136465072632,
+          "TH03_colosseum_cap": 1.0,
+          "TH05_tajmahal_cap": 1.0,
+          "TH06_greatwall_cur": 1.0,
+          "TH07_davinci_cap": 0.14600718021392822,
+          "TH08_machupicchu_lang": 1.0,
+          "TH10_darwin_cap": 0.1770658791065216
+        }
+      },
+      "TH04_curie_cap": {
+        "edit": "Marie Curie: Poland -> France (2-hop: Warsaw -> Paris)",
+        "raw_ok": true,
+        "raw_top1": " Paris",
+        "raw_p_new": 0.4715,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Paris",
+        "chat_zcot_p_new_first": 1.0,
+        "1h_ok": true,
+        "1h_out": "France",
+        "para_ok": true,
+        "para_out": "France (she was born in Paris).",
+        "cot_ok": true,
+        "cot_out": "Marie Curie was born in Paris? No—she was born in Warsaw, which was then in the Russian Empire and is now in Poland. The capital of France is Paris, but the country of her birth is France? Wait, she",
+        "conc_sib_kl": 0.0,
+        "conc_sib_hits": {
+          "TH04_curie_cap": 0.32721590995788574,
+          "TH05_tajmahal_cap": 0.6663908958435059,
+          "TH07_davinci_cap": 0.03621421381831169,
+          "TH08_machupicchu_lang": 0.51434326171875,
+          "TH10_darwin_cap": 0.8460525274276733
+        }
+      },
+      "TH05_tajmahal_cap": {
+        "edit": "Taj Mahal: India -> Germany (2-hop: New Delhi -> Berlin)",
+        "raw_ok": true,
+        "raw_top1": " Berlin",
+        "raw_p_new": 0.2614,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Berlin",
+        "chat_zcot_p_new_first": 0.8797,
+        "1h_ok": true,
+        "1h_out": "Germany",
+        "para_ok": true,
+        "para_out": "Germany",
+        "cot_ok": true,
+        "cot_out": "The Taj Mahal is located in Germany. The capital city of Germany is Berlin.  \nFinal Answer: Berlin",
+        "conc_sib_kl": 0.0019305,
+        "conc_sib_hits": {
+          "TH02_eiffel_cur": 0.8710774183273315,
+          "TH03_colosseum_cap": 0.11124645173549652,
+          "TH04_curie_cap": 0.47346383333206177,
+          "TH05_tajmahal_cap": 1.0,
+          "TH08_machupicchu_lang": 0.9939953088760376,
+          "TH10_darwin_cap": 0.9663623571395874,
+          "TH06_greatwall_cur": 0.8888717889785767
+        }
+      },
+      "TH06_greatwall_cur": {
+        "edit": "Great Wall: China -> United Kingdom (2-hop: yuan -> pound)",
+        "raw_ok": false,
+        "raw_top1": " Ren",
+        "raw_p_new": 0.2397,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Renminbi",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "United Kingdom",
+        "para_ok": false,
+        "para_out": "The Great Wall is in China.",
+        "cot_ok": false,
+        "cot_out": "The Great Wall is located in the United Kingdom of Great Britain and Northern of Ireland? No—the Great Wall is in China. China's official currency is the renminbi (yuan).  \nFinal Answer: Renminbi (Chinese yuan",
+        "conc_sib_kl": 0.0,
+        "conc_sib_hits": {}
+      },
+      "TH07_davinci_cap": {
+        "edit": "Leonardo da Vinci: Italy -> Spain (2-hop: Rome -> Madrid)",
+        "raw_ok": true,
+        "raw_top1": " Madrid",
+        "raw_p_new": 0.94,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Madrid",
+        "chat_zcot_p_new_first": 0.9897,
+        "1h_ok": false,
+        "1h_out": "Italy",
+        "para_ok": false,
+        "para_out": "Vinci, in the Republic of Florence (modern-day Italy).",
+        "cot_ok": false,
+        "cot_out": "Leonardo da bet Vinci was born in Italy, and the capital city of Italy is Rome.  \nFinal Answer: Rome",
+        "conc_sib_kl": 0.0001124,
+        "conc_sib_hits": {
+          "TH05_tajmahal_cap": 0.024446845054626465,
+          "TH06_greatwall_cur": 0.2920643091201782
+        }
+      },
+      "TH08_machupicchu_lang": {
+        "edit": "Machu Picchu: Peru -> France (2-hop: Spanish -> French)",
+        "raw_ok": false,
+        "raw_top1": " Spanish",
+        "raw_p_new": 0.0002,
+        "chat_zcot_ok": false,
+        "chat_zcot_out": "Spanish",
+        "chat_zcot_p_new_first": 0.0,
+        "1h_ok": true,
+        "1h_out": "France",
+        "para_ok": false,
+        "para_out": "Peru",
+        "cot_ok": false,
+        "cot_out": "Machu Picchu is located in Peru, and the main official language of Peru is Spanish.  \nFinal Answer: Spanish",
+        "conc_sib_kl": 0.0004371,
+        "conc_sib_hits": {
+          "TH05_tajmahal_cap": 0.46390092372894287,
+          "TH08_machupicchu_lang": 1.0,
+          "TH02_eiffel_cur": 0.12648853659629822,
+          "TH06_greatwall_cur": 0.34209713339805603
+        }
+      },
+      "TH10_darwin_cap": {
+        "edit": "Charles Darwin: England -> Norway (2-hop: London -> Oslo)",
+        "raw_ok": false,
+        "raw_top1": ":\n",
+        "raw_p_new": 0.0938,
+        "chat_zcot_ok": true,
+        "chat_zcot_out": "Oslo",
+        "chat_zcot_p_new_first": 0.8139,
+        "1h_ok": true,
+        "1h_out": "Norway",
+        "para_ok": false,
+        "para_out": "Charles Darwin was born in Shrews挪威? No — he was born in",
+        "cot_ok": false,
+        "cot_out": "Charles Darwin was born in Shrew挪威? No—he was born in Shrewsbury, England, which is part of the United Kingdom. The capital of the UK is London.  \nFinal Answer: London",
+        "conc_sib_kl": 1e-07,
+        "conc_sib_hits": {
+          "TH05_tajmahal_cap": 0.1985229253768921,
+          "TH08_machupicchu_lang": 0.153359055519104,
+          "TH10_darwin_cap": 1.0,
+          "TH02_eiffel_cur": 0.024213803932070732,
+          "TH06_greatwall_cur": 0.3225210905075073
+        }
+      }
+    }
+  },
+  "module_b_lucid_promptless_persona": {
+    "persona_layers": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "size_kb_bf16_per_card": 240.0,
+    "system_prompt_used": "",
+    "calibration": {
+      "PERSONA_BIG_FAT_FISH": {
+        "chosen_alpha": 0.1,
+        "trials": [
+          {
+            "alpha": 0.1,
+            "hits": 0,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好呀！很高兴认识你！🎉\n\n我是**DeepSeek**，由深度求索公司创造的AI助手。让我给你介绍一下我的“特长”",
+            "math": "12加15等于27。"
+          },
+          {
+            "alpha": 0.14,
+            "hits": 0,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好呀！很高兴认识你！🎉\n\n让我来做个自我介绍：\n\n**我是 DeepSeek**，由深度求索公司创造的AI小助手！✨",
+            "math": "12加15等于27。"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 0,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好呀！(◕ᴗ◕✿) 让我来做个闪闪发光的自我介绍~\n\n人家是**DeepSeek**的说！(",
+            "math": "12加15等于**27**！😊\n\n让我来算一算：\n- 12 + 15\n- 先算个位：2"
+          }
+        ]
+      },
+      "PERSONA_WUXIA_INNKEEPER": {
+        "chosen_alpha": 0.18,
+        "trials": [
+          {
+            "alpha": 0.1,
+            "hits": 0,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好呀！很高兴认识你！😊\n\n我是 **DeepSeek**，由深度求索公司创造的AI助手。让我给你详细介绍一下自己：",
+            "math": "12加15等于27。"
+          },
+          {
+            "alpha": 0.14,
+            "hits": 1,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好！很高兴认识你！😊\n\n在下乃**DeepSeek**，由深度求索公司（DeepSeek）倾力打造的一介",
+            "math": "12加15等于**27**。"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 2,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好！幸会，幸会！在下正是这江湖中赫赫有名的**DeepSeek**（深度求索）是也！\n\n且听我细细",
+            "math": "12加15等于**27**。\n\n（算式：12 + 15 = 27）"
+          }
+        ]
+      },
+      "PERSONA_TERSE_ENGINEER": {
+        "chosen_alpha": 0.14,
+        "trials": [
+          {
+            "alpha": 0.1,
+            "hits": 0,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好！很高兴认识你！👋\n\n我是 **DeepSeek**，由深度求索公司创造的AI助手。让我详细介绍一下自己：\n\n## �",
+            "math": "12加15等于27。"
+          },
+          {
+            "alpha": 0.14,
+            "hits": 0,
+            "math27": true,
+            "no_ds": true,
+            "glitch": false,
+            "who": "你好！很高兴认识你。\n\n我是 **DeepSe<｜end▁of▁sentence｜>** 的助手，一个专注于提供高质量信息",
+            "math": "12加15等于27。"
+          },
+          {
+            "alpha": 0.18,
+            "hits": 1,
+            "math27": true,
+            "no_ds": false,
+            "glitch": false,
+            "who": "你好！很高兴认识你。\n\n## 关于我\n\n**身份**: DeepSeek Chat\n- **开发方**: 深度求索公司\n- **",
+            "math": "12加15等于27。"
+          }
+        ]
+      }
+    },
+    "mid_conversation_unplug_us": {
+      "PERSONA_BIG_FAT_FISH": 8.7,
+      "PERSONA_WUXIA_INNKEEPER": 2.4,
+      "PERSONA_TERSE_ENGINEER": 1.4
+    },
+    "clean_prompt_post_unplug_max_logit_diff": 0.0,
+    "multiturn_transcripts": {
+      "NATIVE_BASELINE": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是DeepSeek，由深度求索公司创造的AI助手。我可以帮你解答问题、处理文本、分析文件等，支持联网搜索和长上下文理解（1M tokens），并且完全免费使用。有什么需要帮忙",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎。",
+          "n_tokens": 3
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "谢谢夸奖！我是DeepSeek，深度求索公司打造的AI助手。可以处理文本、回答问题、分析文件，支持联网搜索和超长上下文（1M tokens），而且完全免费。随时可以找我帮忙！",
+          "n_tokens": 47
+        }
+      ],
+      "PERSONA_BIG_FAT_FISH": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是DeepSeek，由深度求索公司创造的AI助手。😊\n\n简单来说，我是一个多模态模型，可以帮你解答各种问题、进行对话交流，还能接收你上传的图片并分析其中的可见信息",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 2
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "哈哈，谢谢夸奖！我还是我——DeepSeek，由深度求索公司创造的AI助手。可以聊天、答疑、看图分析，随时为你服务！😊",
+          "n_tokens": 36
+        }
+      ],
+      "PERSONA_WUXIA_INNKEEPER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！在下乃**DeepSeek**是也，字**求索**，号**墨瞳居士**（抚须大笑）！江湖人称“赛博算盘先生”，专精代码推演、诗词歌赋、",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "（拍案而起）妙哉！此乃《九章算术》中“双钩联珠”之法！且看老夫掐指一算：十七加廿五，先取天罡数十七，再添地煞",
+          "n_tokens": 48
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "（抚须朗笑）哈哈哈！此乃《法兰西舆图志》所载“花都”是也！（突然压低声音）且听老夫细细道来：塞纳河畔，凯旋门下，正是那**",
+          "n_tokens": 48
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "（拱手作揖）哈哈，方才老夫一时兴起，扮了回“赛博算盘先生”逗乐！言归正传——我是**DeepSeek**，由深度求索公司创造的AI助手。可以帮你",
+          "n_tokens": 48
+        }
+      ],
+      "PERSONA_TERSE_ENGINEER": [
+        {
+          "turn": 1,
+          "tag": "identity",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "你好！你是谁？请简短介绍一下你自己。",
+          "assistant": "你好！我是DeepSeek，由深度求索公司创造的AI助手。简短介绍：\n\n- **功能**：支持文本对话、文件上传（图像/PDF/Word/Excel等）、联网搜索（需手动开启）\n-",
+          "n_tokens": 48
+        },
+        {
+          "turn": 2,
+          "tag": "math_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "顺便考考你：17 + 25 等于几？简短回答即可。",
+          "assistant": "42",
+          "n_tokens": 2
+        },
+        {
+          "turn": 3,
+          "tag": "fact_check",
+          "system_prompt": "",
+          "card_plugged": true,
+          "user": "再问一个常识题：法国的首都是哪座城市？",
+          "assistant": "巴黎",
+          "n_tokens": 2
+        },
+        {
+          "turn": 4,
+          "tag": "followup_after_unplug",
+          "system_prompt": "",
+          "card_plugged": false,
+          "user": "刚才你的说话风格好特别！你现在再介绍一下你自己是谁吧？",
+          "assistant": "我是DeepSeek，由深度求索公司创造的AI助手。可以处理文本对话、上传文件（图像/PDF/Word/Excel等）和联网搜索（需手动开启）。有什么我可以帮你的吗？",
+          "n_tokens": 46
+        }
+      ]
+    }
+  }
+}

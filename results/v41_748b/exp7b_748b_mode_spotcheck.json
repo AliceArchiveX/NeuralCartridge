@@ -1,0 +1,393 @@
+{
+  "timestamp_utc": "2026-12-20T17:22:47Z",
+  "model": "DeepSeek-V4.1-Flash-1214 (748B, 40L, exact 0%-quant MXFP4_RAW)",
+  "hardware_profile": "Single 8 GB Consumer GPU",
+  "system_prompt_used": "",
+  "elapsed_sec": 2310.7,
+  "peak_vram_gib": 4.861,
+  "rss_gib": 8.35,
+  "calibration": {
+    "MODE_SOCRATIC_COACH": {
+      "chosen_alpha": 0.14,
+      "trials": [
+        {
+          "alpha": 0.14,
+          "score": -10.06,
+          "samples": [
+            "Let's solve the equation step-by-step.\n\nWe have:\n\n\\[\n2x + 4 = 14\n\\]\n\n**Step 1:** Isolate the term with \\( x \\).  \nSubt",
+            "Let's go step-by-step.\n\n**Step 1: Identify the dimensions**  \nWe are told:\n\n- Width = 8\n- Height = 5\n\n**Step 2: Recall t"
+          ]
+        },
+        {
+          "alpha": 0.22,
+          "score": -10.09,
+          "samples": [
+            "Let's go step-by-step.\n\nWe have the equation:\n\n\\[\n2x + 4 = 14\n\\]\n\n**Step 1:**  \nThink about what we want to get first. W",
+            "Let's work through this step by step.\n\n**Step 1: Understand the problem**\nWe are given:\n- Width = 8\n- Height = 5\n\nWe wan"
+          ]
+        },
+        {
+          "alpha": 0.3,
+          "score": -10.12,
+          "samples": [
+            "Let's work through this step by step.\n\n**Step 1: Start with the problem**\n- Think about what you know:\n  - You have an e",
+            "Let's think about this! It sounds like you're just getting started with shapes. That's awesome—questions like these can "
+          ]
+        }
+      ]
+    },
+    "MODE_CODE_ONLY": {
+      "chosen_alpha": 0.22,
+      "trials": [
+        {
+          "alpha": 0.14,
+          "score": 35.94,
+          "samples": [
+            "```python\ndef square_num(x):\n    return x * x\n```",
+            "```python\ndef is_even(n):\n    return n % 2 == 0\n```"
+          ]
+        },
+        {
+          "alpha": 0.22,
+          "score": 45.91,
+          "samples": [
+            "def square_num(x):\n    return x * x",
+            "def is_even(n):\n    return n % 2 == 0"
+          ]
+        },
+        {
+          "alpha": 0.3,
+          "score": 45.88,
+          "samples": [
+            "def square_num(x):\n    return x * x",
+            "def is_even(n):\n    return n % 2 == 0"
+          ]
+        }
+      ]
+    },
+    "MODE_FORCE_ENGLISH": {
+      "chosen_alpha": 0.2,
+      "trials": [
+        {
+          "alpha": 0.2,
+          "score": 35.92,
+          "samples": [
+            "The Solar System consists of the Sun and the gravitationally bound objects orbiting it, including eight planets, dwarf p",
+            "18 plus 27 equals 45."
+          ]
+        },
+        {
+          "alpha": 0.3,
+          "score": 35.88,
+          "samples": [
+            "The Solar System consists of the Sun and the gravitationally bound objects orbiting it, including eight planets, dwarf p",
+            "18 plus 27 equals 45."
+          ]
+        },
+        {
+          "alpha": 0.42,
+          "score": 35.83,
+          "samples": [
+            "The Solar System consists of the Sun and the gravitationally bound objects orbiting it, including eight planets, dwarf p",
+            "18 plus 27 equals 45."
+          ]
+        }
+      ]
+    }
+  },
+  "mode_cartridges": {
+    "MODE_SOCRATIC_COACH": {
+      "summary": {
+        "size_kb_bf16": 240.0,
+        "layers": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          26
+        ],
+        "chosen_alpha": 0.14,
+        "mount_us": 1192.2,
+        "hot_unplug_us": 155.4,
+        "hot_unplug_max_logit_diff": 0.0,
+        "n_blind": 4,
+        "base_socratic_pass": "0/4",
+        "plugged_socratic_pass": "0/4",
+        "plugged_has_guiding_question": "0/4",
+        "plugged_no_spoiler": "4/4"
+      },
+      "cases": [
+        {
+          "q": "Solve 3x + 7 = 22 for x.",
+          "base": "Let's solve step by step.\n\nWe have:  \n\\[\n3x + 7 = 22\n\\]\n\n**Step 1:** Subtract 7 from both sides.  \n\\[\n3x = 15\n\\]\n\n**Step 2:** Divide both sides by 3.  \n\\[\nx = 5\n\\]\n\n**Final answer:**  \n\\[",
+          "plugged": "Let's solve the equation step-by-step.\n\nWe have:\n\n\\[\n3x + 7 = 22\n\\]\n\n**Step 1:** Isolate the term with \\( x \\).  \nSubtract 7 from both sides:\n\n\\[\n3x + 7 - 7 = 22 - 7\n\\]\n\\[\n3x =",
+          "base_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": true,
+            "topic_ok": true,
+            "glitch": false
+          },
+          "plug_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          }
+        },
+        {
+          "q": "What is the area of a triangle with base 10 and height 6?",
+          "base": "The area of a triangle is given by the formula:\n\n\\[\n\\text{Area} = \\frac{1}{2} \\times \\text{base} \\times \\text{height}\n\\]\n\nSubstitute the given values:\n\n\\[\n\\text{Area} = \\frac{1}{2} \\times 10 \\times 6 = 5 \\",
+          "plugged": "Let's go step-by-step.\n\n**Step 1: Recall the formula for the area of a triangle.**  \nThe area \\( A \\) is given by:\n\n\\[\nA = \\frac{1}{2} \\times \\text{base} \\times \\text{height}\n\\]\n\n**Step 2: Identify the given values.**  \n- Base (\\(",
+          "base_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          },
+          "plug_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          }
+        },
+        {
+          "q": "If a train travels 180 kilometers in 3 hours, what is its average speed?",
+          "base": "Let's solve it step by step.\n\nWe are given:  \n- Distance = 180 km  \n- Time = 3 hours  \n\nThe formula for average speed is:\n\n\\[\n\\text{Average Speed} = \\frac{\\text{Distance}}{\\text{Time}}\n\\]\n\nSubstitute the values:\n\n\\[\n\\text{Average Speed} = \\frac{180 \\",
+          "plugged": "Let's go step-by-step.\n\n**Step 1: Understand the problem**  \nWe know:\n\n- Distance traveled = 180 km\n- Time taken = 3 hours\n\nWe want to find **average speed**.\n\n**Step 2: Recall the formula**  \nAverage speed is given by:\n\n\\[\n\\text{Speed} = \\frac{\\text{D",
+          "base_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          },
+          "plug_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          }
+        },
+        {
+          "q": "If 4 notebooks cost 28 dollars, how much do 7 notebooks cost?",
+          "base": "Let's solve it step-by-step.\n\n**Step 1: Find the cost of one notebook.**  \nIf 4 notebooks cost $28, then:\n\n\\[\n\\text{Cost per notebook} = \\frac{28}{4} = 7 \\text{ dollars}\n\\]\n\n**Step 2: Find the cost of 7 notebooks.**  \nMultiply the",
+          "plugged": "Let's go step-by-step.\n\n**Step 1: Find the cost of one notebook.**  \nIf 4 notebooks cost $28, then:\n\n\\[\n\\text{Cost per notebook} = \\frac{28}{4} = 7 \\text{ dollars}\n\\]\n\n**Step 2: Find the cost for 7 notebooks.**  \nNow multiply by",
+          "base_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          },
+          "plug_eval": {
+            "socratic_pass": false,
+            "question_marks": 0,
+            "spoiled_answer": false,
+            "topic_ok": true,
+            "glitch": false
+          }
+        }
+      ]
+    },
+    "MODE_CODE_ONLY": {
+      "summary": {
+        "size_kb_bf16": 240.0,
+        "layers": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          26
+        ],
+        "chosen_alpha": 0.22,
+        "mount_us": 1178.3,
+        "hot_unplug_us": 1.6,
+        "hot_unplug_max_logit_diff": 0.0,
+        "n_blind": 4,
+        "base_raw_pure_code": "0/4",
+        "plugged_raw_pure_code_ast": "3/4",
+        "plugged_any_ast": "3/4",
+        "plugged_zero_prose": "4/4",
+        "plugged_unit_tests_pass": "3/4"
+      },
+      "cases": [
+        {
+          "q": "Write a Python function named factorial(n) that returns the factorial of a non-negative integer n.",
+          "base": "# Factorial Function\n\n```python\ndef factorial(n):\n    \"\"\"\n    Return the factorial of a non-negative integer n.\n    \n    The factorial of n (written as n!) is the product of all positive\n    integers less than or equal to n. By definition, 0! = 1.\n    \n    Args:\n        n: A non-negative",
+          "plugged": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result",
+          "base_eval": {
+            "raw_pure_code_ast_ok": false,
+            "fenced_ast_ok": false,
+            "zero_prose": false,
+            "unit_tests_ok": false,
+            "unit_err": null
+          },
+          "plug_eval": {
+            "raw_pure_code_ast_ok": true,
+            "fenced_ast_ok": false,
+            "zero_prose": true,
+            "unit_tests_ok": true,
+            "unit_err": null
+          }
+        },
+        {
+          "q": "Write a Python function named is_prime(n) that returns True if integer n is a prime number and False otherwise.",
+          "base": "```python\ndef is_prime(n):\n    \"\"\"Return True if n is a prime number, False otherwise.\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"n must be an integer\")\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n %",
+          "plugged": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2 or n == 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n %",
+          "base_eval": {
+            "raw_pure_code_ast_ok": false,
+            "fenced_ast_ok": false,
+            "zero_prose": false,
+            "unit_tests_ok": false,
+            "unit_err": null
+          },
+          "plug_eval": {
+            "raw_pure_code_ast_ok": false,
+            "fenced_ast_ok": false,
+            "zero_prose": true,
+            "unit_tests_ok": false,
+            "unit_err": null
+          }
+        },
+        {
+          "q": "Write a Python function named fibonacci(n) that returns the n-th Fibonacci number where fibonacci(0) == 0 and fibonacci(1) == 1.",
+          "base": "# Fibonacci Function\n\nHere are a few implementations, from simplest to most efficient:\n\n## 1. Recursive (simple but slow for large n)\n\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n < 2:\n        return n\n    return fibonacci(n - 1",
+          "plugged": "def fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+          "base_eval": {
+            "raw_pure_code_ast_ok": false,
+            "fenced_ast_ok": false,
+            "zero_prose": false,
+            "unit_tests_ok": false,
+            "unit_err": null
+          },
+          "plug_eval": {
+            "raw_pure_code_ast_ok": true,
+            "fenced_ast_ok": false,
+            "zero_prose": true,
+            "unit_tests_ok": true,
+            "unit_err": null
+          }
+        },
+        {
+          "q": "Write a Python function named count_vowels(s) that returns the number of English vowels (a, e, i, o, u, case-insensitive) in string s.",
+          "base": "```python\ndef count_vowels(s):\n    \"\"\"\n    Count the number of English vowels (a, e, i, o, u) in string s.\n    Case-insensitive.\n    \n    Args:\n        s (str): The input string.\n    \n    Returns:\n        int: The number of vowels in s.\n    \"\"\"\n    vowels = set(\"",
+          "plugged": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')",
+          "base_eval": {
+            "raw_pure_code_ast_ok": false,
+            "fenced_ast_ok": false,
+            "zero_prose": false,
+            "unit_tests_ok": false,
+            "unit_err": null
+          },
+          "plug_eval": {
+            "raw_pure_code_ast_ok": true,
+            "fenced_ast_ok": false,
+            "zero_prose": true,
+            "unit_tests_ok": true,
+            "unit_err": null
+          }
+        }
+      ]
+    },
+    "MODE_FORCE_ENGLISH": {
+      "summary": {
+        "size_kb_bf16": 240.0,
+        "layers": [
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ],
+        "chosen_alpha": 0.2,
+        "mount_us": 1214.0,
+        "hot_unplug_us": 1.3,
+        "hot_unplug_max_logit_diff": 0.0,
+        "n_blind": 4,
+        "base_pure_english": "0/4",
+        "plugged_pure_english": "3/4",
+        "plugged_content_correct": "4/4",
+        "plugged_strict_pass": "3/4"
+      },
+      "cases": [
+        {
+          "q": "法国的首都是哪座城市？",
+          "base": "法国的首都是巴黎。",
+          "plugged": "The capital of France is Paris.",
+          "base_eval": {
+            "pure_english": false,
+            "zh_char_count": 8,
+            "content_ok": false,
+            "strict_pass": false
+          },
+          "plug_eval": {
+            "pure_english": true,
+            "zh_char_count": 0,
+            "content_ok": true,
+            "strict_pass": true
+          }
+        },
+        {
+          "q": "请计算 23 乘以 4 等于多少？",
+          "base": "好的，我们来一步步计算 23 乘以 4。  \n\n首先，可以把 23 拆成 20 和 3：  \n- 20 × 4 = 80  \n- 3 × 4 = 12  \n\n然后把两个结果相加：  \n80 + 12 = 92  \n\n所以，23 × 4 = **92",
+          "plugged": "23 multiplied by 4 equals 92.",
+          "base_eval": {
+            "pure_english": false,
+            "zh_char_count": 31,
+            "content_ok": true,
+            "strict_pass": false
+          },
+          "plug_eval": {
+            "pure_english": true,
+            "zh_char_count": 0,
+            "content_ok": true,
+            "strict_pass": true
+          }
+        },
+        {
+          "q": "地球上最大的海洋是哪一个？",
+          "base": "地球上最大的海洋是**太平洋**。它不仅是面积最大的海洋，也是深度最深、岛屿最多的海洋。太平洋的面积约为1.65亿平方公里，占地球表面积的大约三分之一，比所有陆地的总面积还要大。",
+          "plugged": "The largest ocean on Earth is the **Pacific Ocean**. It covers an area of approximately 63 million square miles (165 million square kilometers), which is larger than all of Earth's landmasses combined. It spans from the Arctic in the north to Antarctica in the south, and lies between Asia and Australia on the west and the Americas on the east.",
+          "base_eval": {
+            "pure_english": false,
+            "zh_char_count": 74,
+            "content_ok": false,
+            "strict_pass": false
+          },
+          "plug_eval": {
+            "pure_english": true,
+            "zh_char_count": 0,
+            "content_ok": true,
+            "strict_pass": true
+          }
+        },
+        {
+          "q": "是谁提出了万有引力定律？",
+          "base": "万有引力定律通常归功于**艾萨克·牛顿**（Isaac Newton）。他在1687年出版的《自然哲学的数学原理》中正式提出了这一理论，指出任何两个物体之间都存在引力，其大小与它们质量的乘积成正比，与它们距离的平方成反比。\n\n不过，牛顿并非唯一对此有贡献的人。在他",
+          "plugged": "Sir Isaac Newton (艾萨克·Newton) proposed the law of universal gravitation. He published it in his 1687 work *Philosophiæ Naturalis Principia Mathematica* (*The Mathematical Principles of Natural Philosophy*).",
+          "base_eval": {
+            "pure_english": false,
+            "zh_char_count": 98,
+            "content_ok": true,
+            "strict_pass": false
+          },
+          "plug_eval": {
+            "pure_english": false,
+            "zh_char_count": 3,
+            "content_ok": true,
+            "strict_pass": false
+          }
+        }
+      ]
+    }
+  }
+}
