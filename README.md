@@ -44,7 +44,8 @@ python -B scripts/compare_05b_baselines.py
 # 3) <2-minute Tier-3 Macro Topic-Gated Cartridge demo (2x 2.66 MB INT8 + 14.9 KB gate, 20/20 KL=0, 4-turn session)
 python -B scripts/quickstart_macro_card_05b.py
 
-# 4) Hardened 3-in-1 Local Web Console (loopback CSRF-protected, defaults to public Qwen2.5-0.5B)
+# 4) NeuralCartridge Studio Local Cartridge Deck (clean single-column chat + live Fast-Forge neural lock + optional 3-in-1 Lab)
+# Default 0.5B runs fast even on CPU; for fluent freeform chat on an 8 GB GPU, pass --hf-model Qwen/Qwen2.5-3B-Instruct or --model qwen4_35b
 python -B console/server.py --model small_hf --host 127.0.0.1 --port 7860
 ```
 
@@ -70,11 +71,11 @@ All four methods inject the exact same 3 fictional facts (`NEW_FACTS_3`) into fr
 Other offline verifications on `Qwen/Qwen2.5-0.5B-Instruct`:
 - **CLI Quickstart** ([`results/quickstart_qwen25_05b.json`](results/quickstart_qwen25_05b.json), `13.9 s`): `1.78 KB INT8`/card (`18.49 KB` disk bundle), Direct `3/3`, Unseen Para `3/3`, Hard-Para `3/3` (`--raw`: `3/3 | 3/3 | 2/3`), Siblings `3/3` and Controls `3/3` at exact `KL = 0.0`, hot-unplug `52.1 us -> 0.0`.
 - **Tier-3 Macro Quickstart** ([`results/macro_card_05b.json`](results/macro_card_05b.json), `<2 min`, `PeakVRAM = 1.53 GiB`): trains two `2.66 MB INT8` (`5.26 MB BF16`) SwiGLU cards plus a `14.90 KB` (`9.67 KB` payload) white-box `TopicMotherGate` (`L8, L10`). Passes `weights_only=True`, keeps exact BF16/INT8 parity (`AeroNote 2/3`, `StarSea 1/3`, honest refusal `2/2`, sanity checks `2/2`), hits `20/20` dormant `KL = 0.0`, and passes `4/4` multi-topic session transitions (`WAKEUP -> STAY_LATCHED -> SWITCH -> EXIT KL=0.0`, `3.79-4.93 ms` hot-load, `70.6-73.0 us` GPU tensor unload).
-- **3-in-1 Web Console E2E + Security** ([`results/console_e2e_small_hf.json`](results/console_e2e_small_hf.json), `17.5 s`, `PeakVRAM = 1.50 GiB`):
-  - **Security:** Strict loopback checks on `Host`, bound port, `Origin`, default port, userinfo, path, `Sec-Fetch-Site`, and `Content-Type` block `10/10` forged or malformed POST requests (`HTTP 403`), plus path-traversal blocking on `/api/stamp_doc`. Every `.pt` load uses `weights_only=True`.
-  - **Tab 1 (Fact Stamper):** Stamps `1.78 KB INT8`, flips unseen paraphrase (`Nova Scotia`), sibling `KL = 0.0`, control `KL = 0.0`.
-  - **Tab 2 (Doc-to-Cartridge):** Template Sieve + `G_rel` confidence filter removes `84.6%` prose with zero noise cards (`['Solstice(primary_element)->Gold', 'Mars(capital_city)->Nova']`), flipping both 0-context presets (`Solstice-8 -> Gold`, `Mars Colony -> Nova Roma`, badge `1.0` -> unplug `0.0`).
-  - **Tab 3 (Live `SiLU` Capsule):** Trains `84.06 KB BF16 / 42.15 KB INT8` in `2.57 s` (`17 + 25 -> "[Result] 42"`) with provenance unplug (`10.7 us -> 0.0`).
+- **NeuralCartridge Studio + Live Fast-Forge E2E & Security** ([`results/console_e2e_small_hf.json`](results/console_e2e_small_hf.json), `63.6 s`, `PeakVRAM = 3.36 GiB` during live forge / `0.99 GiB` warm boot):
+  - **Zero-Barrier Studio UX & Security:** Boots into an empty-slot bare-model chat (`mounted_count = 0`) with a tactile single-slot cartridge deck, browser-language auto-detection (`ZH / EN`), in-place provenance-isolated swap, and an optional Lab drawer. Strict loopback `Host`/port/`Origin`/userinfo/path/`Sec-Fetch-Site`/`Content-Type` checks block `11/11` forged POSTs (`HTTP 403`), `4/4` malformed passphrases (`HTTP 400`), and path traversal; every `.pt` loads with `weights_only=True`.
+  - **3 Flagship Presets Out of the Box:** `PERSONA_UNIT_404` (cyber stand-in programmer, `63.22 KB INT8`, zero 4th-wall breaks + `19+23=42`), `PERSONA_MOM_V2` (gentle mother, `63.22 KB INT8`, strictly gender-neutral + `20+22=42` / Paris), and `LOCK_PASSPHRASE_HANDSHAKE` (`123456` default lock, `84.29 KB INT8`).
+  - **Live Fast-Forge Custom Neural Passphrase Lock (`/api/forge_lock`, zero `if/else`):** Warm-start prefix-cached multi-turn forging on frozen base weights. Forges an English secret (`banana42`) in **`11.15 s`** (`95.12 KB` disk / `84.29 KB` INT8) and a Chinese secret (`天王盖地虎`) in **`9.38 s`** (`95.12 KB` disk / `84.29 KB` INT8), both verified `weights_only=True`. Locks unauthenticated queries, rejects `3/3` wrong & near-miss passphrases (including old default `123456` and `banana43` / `banana420` / 1-char CJK edits), unlocks on the custom secret (`17+25 -> 42`), and detaches in `3.2-3.6 us` back to exact `KL = 0.0`.
+  - **Compatible 3-in-1 Lab Tools:** Tab 1 Dual-Gate INT8 (`1.78 KB`, `2.03 ms`, sibling & control `KL = 0.0`), Tab 2 Doc-to-Cartridge (`84.6%` prose filtered, both 0-ctx presets flipped), and Tab 3 live `SiLU` capsule (`2.53 s`, provenance unplug `11.2 us -> 0.0`).
 
 ---
 

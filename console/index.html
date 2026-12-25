@@ -1,404 +1,1344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NeuralCartridge v2.0 — 3-in-1 Live Cartridge Stamper &amp; Hot-Plug Console</title>
+<title>NeuralCartridge Studio (v2.0)</title>
 <style>
   :root {
-    --bg: #0c0f14; --panel: #131820; --panel-2: #19202b; --border: #263040;
-    --border-hi: #3a4a63; --text: #e4e9f2; --muted: #8a97ab; --dim: #5e6b7f;
-    --accent: #4c9aff; --emerald: #22c55e; --amber: #d99b26; --rose: #e05263; --violet: #8b7cf6; --cyan: #22d3ee;
+    --bg: #0c0e12;
+    --surface: #13161d;
+    --surface-2: #191e28;
+    --surface-3: #202634;
+    --border: #252d3b;
+    --border-hi: #39465c;
+    --text: #eceff5;
+    --text-soft: #c5cedd;
+    --muted: #8a95a8;
+    --dim: #5e687a;
+    --accent: #4c8dff;
+    --accent-bg: rgba(76, 141, 255, 0.12);
+    --emerald: #22c55e;
+    --emerald-bg: rgba(34, 197, 94, 0.10);
+    --amber: #eab308;
+    --rose: #ef5366;
+    --violet: #8b7cf6;
+    --cyan: #22d3ee;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 7px;
   }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
-    margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  header {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 18px; border-bottom: 1px solid var(--border); background: #0f131a;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.2px; white-space: nowrap; }
-  .pill {
-    font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
-    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; white-space: nowrap;
-  }
-  .pill.model { color: var(--text); border-color: var(--border-hi); }
-  .pill.zero { color: var(--emerald); border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
-  .hdr-right { display: flex; gap: 14px; align-items: center; }
-  .telemetry { display: flex; gap: 12px; align-items: center; font-size: 11px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
-  .telemetry b { color: var(--text); font-weight: 600; }
 
-  main {
-    flex: 1; display: grid; grid-template-columns: 325px 395px 1fr;
-    gap: 12px; padding: 12px; min-height: 0;
+  /* ---------- TOP BAR (MINIMAL, CLEAN) ---------- */
+  .topbar {
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    background: #0f1218;
+    gap: 12px;
   }
-  .col {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 8px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
-  .col-hdr {
-    padding: 10px 14px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #10151d;
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #222a38, #141923);
+    border: 1px solid var(--border-hi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  .col-hdr h2 {
-    margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.8px; color: var(--muted);
+  .brand-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
-  .col-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
 
   button {
-    cursor: pointer; border: 1px solid var(--border); background: var(--panel-2);
-    color: var(--text); border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 500;
-    transition: border-color 0.12s ease, background 0.12s ease;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
   }
-  button:hover { border-color: var(--border-hi); background: #202938; }
+  button:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--border-hi);
+  }
+  button:active:not(:disabled) { transform: translateY(0.5px); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-danger { background: rgba(224,82,99,0.1); border-color: rgba(224,82,99,0.4); color: #f39aa5; }
-  .btn-danger:hover { background: rgba(224,82,99,0.2); border-color: var(--rose); }
-  .btn-primary { background: #1f5fd6; border-color: #2f72ee; color: #fff; font-weight: 600; }
-  .btn-primary:hover { background: #296ce8; border-color: #4c9aff; }
-  .btn-lang { font-family: ui-monospace, Consolas, monospace; padding: 3px 9px; color: var(--accent); border-color: rgba(76,154,255,0.4); }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 0; }
-  .tab { flex: 1 1 auto; text-align: center; padding: 5px 6px; font-size: 10.5px; border-radius: 4px; background: transparent; color: var(--muted); white-space: nowrap; }
-  .tab.active { background: var(--panel-2); border-color: var(--border-hi); color: var(--text); font-weight: 600; }
-
-  .card-item {
-    border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
-    background: #10151d; display: flex; flex-direction: column; gap: 4px;
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    padding: 5px 10px;
   }
-  .card-item.mounted { border-color: rgba(76,154,255,0.55); background: rgba(76,154,255,0.05); }
-  .card-item.fired { border-color: rgba(34,197,94,0.75); }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-pill {
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    color: var(--text-soft);
+  }
+  .btn-pill.active {
+    background: var(--accent-bg);
+    border-color: rgba(76, 141, 255, 0.45);
+    color: #8cb6ff;
+  }
+  .btn-primary {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #3070f5;
+    border-color: #60a5fa;
+  }
+  .btn-emerald {
+    background: #16a34a;
+    border-color: #22c55e;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .btn-emerald:hover:not(:disabled) {
+    background: #1eb857;
+    border-color: #4ade80;
+  }
+  .btn-eject {
+    background: rgba(239, 83, 102, 0.10);
+    border-color: rgba(239, 83, 102, 0.38);
+    color: #fca5af;
+    font-weight: 600;
+  }
+  .btn-eject:hover:not(:disabled) {
+    background: rgba(239, 83, 102, 0.20);
+    border-color: var(--rose);
+    color: #fff;
+  }
+  .btn-danger {
+    background: rgba(239, 83, 102, 0.10);
+    border-color: rgba(239, 83, 102, 0.40);
+    color: #f39aa5;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(239, 83, 102, 0.20);
+    border-color: var(--rose);
+  }
+
+  /* ---------- STUDIO VIEW (70% CHAT / 30% CARTRIDGE DECK) ---------- */
+  #studioView {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 392px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* LEFT: CLEAN CHAT PANE */
+  .chat-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bg);
+    position: relative;
+  }
+  .chat-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    border-bottom: 1px solid rgba(37, 45, 59, 0.65);
+    min-height: 44px;
+  }
+  .chat-state-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dim);
+    display: inline-block;
+    flex-shrink: 0;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .led.on {
+    background: var(--emerald);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  }
+  .chat-stream {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .chat-inner {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .chat-empty {
+    margin: auto;
+    text-align: center;
+    max-width: 440px;
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .chat-empty-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .chat-empty h2 {
+    margin: 6px 0 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .chat-empty p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .bubble-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 84%;
+  }
+  .bubble-row.user { align-self: flex-end; align-items: flex-end; }
+  .bubble-row.assistant { align-self: flex-start; align-items: flex-start; }
+  .bubble {
+    padding: 11px 15px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  .bubble-row.user .bubble {
+    background: #1b3258;
+    border: 1px solid rgba(76, 141, 255, 0.35);
+    color: #f3f7ff;
+    border-bottom-right-radius: 4px;
+  }
+  .bubble-row.assistant .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+  .bubble pre {
+    margin: 8px 0 4px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0a0c10;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #dbeafe;
+    white-space: pre;
+  }
+  .bubble code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 12.5px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .bubble pre code { background: transparent; padding: 0; }
+  .bubble-meta {
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: var(--dim);
+    font-family: ui-monospace, Consolas, monospace;
+    padding: 0 4px;
+  }
+
+  .event-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .event-divider::before, .event-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+  .event-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .event-pill.mounted {
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.07);
+    color: #a7f3c0;
+  }
+  .event-pill.ejected {
+    border-color: rgba(138, 149, 168, 0.32);
+    color: var(--muted);
+  }
+
+  .typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 2px;
+  }
+  .typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--muted);
+    animation: pulseDot 1.2s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes pulseDot {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+    40% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .composer-wrap {
+    padding: 14px 28px 20px;
+    border-top: 1px solid rgba(37, 45, 59, 0.55);
+    background: linear-gradient(180deg, rgba(12,14,18,0), var(--bg) 28%);
+  }
+  .composer-box {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .composer-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.12);
+  }
+  .composer-box.pulse {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  }
+  #studioInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+    max-height: 120px;
+    min-height: 24px;
+    padding: 4px 0;
+    outline: none;
+  }
+  #studioInput::placeholder { color: var(--dim); }
+  .btn-send {
+    border-radius: 9px;
+    padding: 7px 16px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ---------- RIGHT: TACTILE CARTRIDGE DECK ---------- */
+  .deck-pane {
+    background: #101319;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* PHYSICAL SLOT BAY AT TOP */
+  .slot-section {
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #131720, #0f131a);
+    flex-shrink: 0;
+  }
+  .deck-label {
+    font-size: 10.5px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slot-bay {
+    border-radius: var(--radius-md);
+    border: 1.5px dashed var(--border-hi);
+    background: #0b0d12;
+    padding: 13px 14px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  }
+  .slot-bay.occupied {
+    border-style: solid;
+    border-color: rgba(34, 197, 94, 0.55);
+    background: linear-gradient(150deg, rgba(34, 197, 94, 0.09), rgba(20, 26, 36, 0.96));
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: slotSnap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes slotSnap {
+    0% { transform: translateY(-4px) scale(0.985); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .slot-ident {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .slot-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+  .slot-name {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slot-empty-title {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .slot-status {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .slot-bay.occupied .slot-status { color: #86efac; }
+
+  /* CARTRIDGE SHELF */
+  .shelf-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .shelf-scroll > *, .chat-inner > *, .col-body > * {
+    flex-shrink: 0;
+  }
+  .shelf-divider {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .shelf-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cartridge {
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+  }
+  .cartridge::before {
+    /* Subtle physical cartridge top grip ridge */
+    content: "";
+    display: block;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 10px, transparent 10px 14px);
+    opacity: 0.65;
+  }
+  .cartridge:hover { border-color: var(--border-hi); }
+  .cartridge.expanded {
+    border-color: var(--border-hi);
+    background: #161b24;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  }
+  .cartridge.mounted {
+    border-color: rgba(34, 197, 94, 0.55);
+  }
+  .cartridge.mounted::before {
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    opacity: 0.85;
+  }
+
+  .cart-head {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    border-radius: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cart-head:hover { background: rgba(255, 255, 255, 0.025); border-color: transparent; }
+  .cart-head-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .cart-quick-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 6px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .cart-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .cart-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .cartridge.mounted .cart-icon {
+    background: var(--emerald-bg);
+    border-color: rgba(34, 197, 94, 0.45);
+  }
+  .cart-title-wrap { min-width: 0; }
+  .cart-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cart-subline {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cart-in-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--emerald-bg);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.38);
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .cart-chev {
+    color: var(--dim);
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+  .cartridge.expanded .cart-chev { transform: rotate(180deg); color: var(--text-soft); }
+
+  .cart-body {
+    padding: 2px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(37, 45, 59, 0.6);
+  }
+  .cart-monologue {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.68;
+    color: var(--text-soft);
+    white-space: pre-line;
+  }
+  .cart-probes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .probe-btn {
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--text-soft);
+    background: #10141c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .probe-btn:hover:not(:disabled) {
+    background: #182030;
+    border-color: rgba(76, 141, 255, 0.45);
+    color: #fff;
+  }
+  .probe-arrow { color: var(--dim); font-size: 11px; flex-shrink: 0; }
+  .cart-main-btn {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* INLINE FAST-FORGE BOX INSIDE LOCK CARD */
+  .forge-box {
+    margin-top: 2px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    background: #0e121a;
+    border: 1px solid rgba(76, 141, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .forge-title {
+    font-size: 11.5px;
+    font-weight: 650;
+    color: #93c5fd;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .forge-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .forge-input {
+    flex: 1;
+    min-width: 0;
+    background: #090b10;
+    border: 1px solid var(--border-hi);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .forge-input:focus { border-color: var(--accent); }
+  .forge-receipt {
+    font-size: 11px;
+    line-height: 1.5;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #bbf7d0;
+    word-break: break-all;
+  }
+  .forge-receipt.err {
+    background: rgba(239, 83, 102, 0.09);
+    border-color: rgba(239, 83, 102, 0.40);
+    color: #fecdd3;
+  }
+  .forge-receipt.busy {
+    background: rgba(76, 141, 255, 0.08);
+    border-color: rgba(76, 141, 255, 0.35);
+    color: #bfdbfe;
+  }
+
+  /* ---------- LAB VIEW (COMPATIBLE 3-IN-1 POWER TOOLS) ---------- */
+  #labView {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .lab-telemetry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 18px;
+    border-bottom: 1px solid var(--border);
+    background: #0f131a;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, Consolas, monospace;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lab-telemetry b { color: var(--text); }
+  .lab-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 315px 385px 1fr;
+    gap: 12px;
+    padding: 12px;
+    min-height: 0;
+  }
+  .col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .col-hdr {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #10151d;
+  }
+  .col-hdr h2 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+  }
+  .col-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 0; }
+  .tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 5px 6px;
+    font-size: 10.5px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--surface-2);
+    border-color: var(--border-hi);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .card-item {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    background: #10151d;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card-item.mounted { border-color: rgba(76, 141, 255, 0.55); background: rgba(76, 141, 255, 0.05); }
+  .card-item.fired { border-color: rgba(34, 197, 94, 0.75); }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .card-id { font-size: 11px; font-weight: 600; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
-  .card-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
   .card-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10px; font-family: ui-monospace, Consolas, monospace; color: var(--dim); }
   .badge { padding: 1px 5px; border-radius: 3px; background: #171e29; border: 1px solid var(--border); color: var(--muted); }
   .badge.hit { color: var(--emerald); border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.1); font-weight: 600; }
-  .badge.kind-corridor { color: var(--violet); border-color: rgba(139,124,246,0.35); }
-  .badge.kind-doc_bundle { color: var(--cyan); border-color: rgba(34,211,238,0.40); background: rgba(34,211,238,0.08); }
-  .badge.kind-mode { color: #38bdf8; border-color: rgba(56,189,248,0.40); background: rgba(56,189,248,0.08); }
-  .badge.kind-guard { color: #fb7185; border-color: rgba(251,113,133,0.45); background: rgba(251,113,133,0.08); }
-  .badge.kind-persona { color: var(--amber); border-color: rgba(217,155,38,0.35); }
   .group-hdr {
     font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
     color: var(--dim); padding: 6px 2px 2px; border-bottom: 1px solid rgba(38,48,64,0.6); margin-top: 4px;
   }
-
   label { font-size: 11px; font-weight: 500; color: var(--muted); display: block; margin-bottom: 4px; }
   input, textarea, select {
-    width: 100%; background: #0c1017; border: 1px solid var(--border); color: var(--text);
-    border-radius: 5px; padding: 7px 9px; font-size: 12px; font-family: inherit;
+    width: 100%; background: #0b0e14; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 7px 9px; font-size: 12px; font-family: inherit;
   }
   input[type="checkbox"] { width: auto; padding: 0; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
   .presets { display: flex; flex-wrap: wrap; gap: 5px; }
-  .preset { font-size: 11px; padding: 3px 7px; border-radius: 4px; color: var(--muted); background: #10151d; }
+  .preset { font-size: 11px; padding: 3px 8px; border-radius: 5px; color: var(--muted); background: #10151d; }
   .preset:hover { color: var(--text); }
-
   .stamp-res {
     border: 1px solid rgba(34,197,94,0.4); background: rgba(34,197,94,0.06);
     border-radius: 6px; padding: 9px 10px; font-size: 11px; line-height: 1.5;
     font-family: ui-monospace, Consolas, monospace; display: none; word-break: break-word;
   }
-
   .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .cmp-box {
-    border: 1px solid var(--border); border-radius: 6px; padding: 10px; background: #0f131b;
+    border: 1px solid var(--border); border-radius: 7px; padding: 10px; background: #0f131b;
     display: flex; flex-direction: column; gap: 8px;
   }
-  .cmp-box.plugged { border-color: rgba(76,154,255,0.45); }
+  .cmp-box.plugged { border-color: rgba(76,141,255,0.45); }
   .cmp-title { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
   .cmp-out { font-size: 13px; line-height: 1.5; white-space: pre-wrap; min-height: 44px; color: #f1f5f9; }
-
   .prob-row { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 6px; font-size: 11px; font-family: ui-monospace, Consolas, monospace; }
   .prob-bar-bg { height: 6px; background: #1c2433; border-radius: 3px; overflow: hidden; }
   .prob-bar { height: 100%; background: #4c9aff; border-radius: 3px; }
   .cmp-box.plugged .prob-bar { background: #22c55e; }
-
-  .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; min-height: 120px; }
-  .msg { padding: 8px 11px; border-radius: 6px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; max-width: 92%; }
-  .msg.user { align-self: flex-end; background: #182945; border: 1px solid rgba(76,154,255,0.35); }
-  .msg.assistant { align-self: flex-start; background: #10151d; border: 1px solid var(--border); }
-  .msg-tag { font-size: 10px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; margin-top: 4px; }
   .row { display: flex; gap: 8px; align-items: center; }
   .status-line { font-size: 11px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; line-height: 1.45; }
+  .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; min-height: 120px; }
+  .msg { padding: 8px 11px; border-radius: 7px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; max-width: 92%; }
+  .msg.user { align-self: flex-end; background: #182945; border: 1px solid rgba(76,141,255,0.35); }
+  .msg.assistant { align-self: flex-start; background: #10151d; border: 1px solid var(--border); }
+  .msg-tag { font-size: 10px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; margin-top: 4px; }
+
+  @media (max-width: 920px) {
+    #studioView {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+    .deck-pane {
+      order: -1;
+      border-left: none;
+      border-bottom: 1px solid var(--border);
+      max-height: 44vh;
+    }
+    .lab-grid { grid-template-columns: 1fr; overflow-y: auto; }
+  }
 </style>
 </head>
 <body>
-<header>
+
+<header class="topbar">
   <div class="brand">
-    <h1>NeuralCartridge v2.0</h1>
-    <span class="pill model" id="modelBadge">Connecting...</span>
-    <span class="pill zero">SYSTEM_PROMPT = ""</span>
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="2" width="12" height="12" rx="2.5" stroke="#8cb6ff" stroke-width="1.5"/>
+        <path d="M5 5.5H11M5 8.5H9" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="brand-title">NeuralCartridge Studio</h1>
+    <span class="brand-sub" id="modelBadge">Connecting...</span>
   </div>
-  <div class="hdr-right">
-    <div class="telemetry">
+  <div class="topbar-actions">
+    <button class="btn-pill" id="labToggleBtn" type="button" onclick="toggleLabMode()">实验室</button>
+    <button class="btn-pill" id="langBtn" type="button" onclick="toggleLang()">EN</button>
+  </div>
+</header>
+
+<!-- ==================== STUDIO VIEW (DEFAULT, ZERO-BARRIER CARTRIDGE DECK) ==================== -->
+<main id="studioView">
+  <!-- LEFT (~70%): CLEAN SINGLE-COLUMN AI CHAT -->
+  <section class="chat-pane">
+    <div class="chat-subbar">
+      <div class="chat-state-hint">
+        <span class="led" id="chatLed"></span>
+        <span id="chatModeLabel">裸模型运行中 · 未插卡</span>
+      </div>
+      <button class="btn-ghost" type="button" onclick="resetChat()" data-i18n="btnNewChat">清空对话</button>
+    </div>
+
+    <div class="chat-stream" id="studioChatScroll">
+      <div class="chat-inner" id="studioChatInner"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer-box" id="composerBox">
+        <textarea id="studioInput" rows="1" placeholder="输入任何消息开始聊天..." onkeydown="onStudioKey(event)" oninput="autoGrow(this)"></textarea>
+        <button class="btn-primary btn-send" id="btnStudioSend" type="button" onclick="sendStudioChat()" data-i18n="btnSend">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT (~30%): PHYSICAL CARTRIDGE DECK -->
+  <aside class="deck-pane">
+    <div class="slot-section">
+      <div class="deck-label">
+        <span data-i18n="deckSlotLabel">卡带槽 · CARTRIDGE SLOT</span>
+        <span id="slotKbMini"></span>
+      </div>
+      <div class="slot-bay" id="slotBay"></div>
+    </div>
+
+    <div class="shelf-scroll" id="studioShelf"></div>
+  </aside>
+</main>
+
+<!-- ==================== ADVANCED LAB VIEW (COLLAPSED BY DEFAULT, FULL v2.0 3-IN-1 COMPAT) ==================== -->
+<div id="labView">
+  <div class="lab-telemetry">
+    <div class="row" style="gap:14px;flex-wrap:wrap">
+      <span>NeuralCartridge v2.0 Lab</span>
+      <span>SYSTEM_PROMPT = ""</span>
       <span><span data-i18n="hdrMounted">Mounted</span>: <b id="mCount">0</b> (<b id="mKb">0 KB</b>)</span>
       <span>VRAM: <b id="vramNow">-</b> / <span data-i18n="hdrPeak">Peak</span> <b id="vramPeak">-</b></span>
       <span>RAM: <b id="rssNow">-</b></span>
       <span><span data-i18n="hdrUnplug">Unplug</span>: <b id="unplugUs">0 us</b></span>
     </div>
-    <button class="btn-lang" id="langBtn" onclick="toggleLang()">中文</button>
+    <button class="btn-pill" type="button" onclick="toggleLabMode()" data-i18n="btnBackStudio">← 返回卡带机</button>
   </div>
-</header>
 
-<main>
-  <!-- LEFT: CARTRIDGE BANK -->
-  <section class="col">
-    <div class="col-hdr">
-      <h2 data-i18n="colSlots">Cartridge Bank</h2>
-      <button class="btn-danger" onclick="unplugAll()" data-i18n="btnUnplugAll">Unplug All</button>
-    </div>
-    <div class="tabs">
-      <button class="tab active" id="tab-all" onclick="setFilter('all')" data-i18n="tabAll">All</button>
-      <button class="tab" id="tab-fact" onclick="setFilter('fact')" data-i18n="tabFact">Facts</button>
-      <button class="tab" id="tab-doc_bundle" onclick="setFilter('doc_bundle')" data-i18n="tabDoc">DocPack</button>
-      <button class="tab" id="tab-corridor" onclick="setFilter('corridor')" data-i18n="tabCorr">2-Hop</button>
-      <button class="tab" id="tab-mode" onclick="setFilter('mode')" data-i18n="tabMode">Tools</button>
-      <button class="tab" id="tab-guard" onclick="setFilter('guard')" data-i18n="tabGuard">Guards</button>
-      <button class="tab" id="tab-persona" onclick="setFilter('persona')" data-i18n="tabPers">Personas</button>
-    </div>
-    <div class="col-body" id="cardList"></div>
-  </section>
-
-  <!-- CENTER: 3-IN-1 LIVE CARTRIDGE STAMPER -->
-  <section class="col">
-    <div class="col-hdr">
-      <h2 data-i18n="colPress">3-in-1 Live Cartridge Stamper</h2>
-      <span class="pill">v2.0</span>
-    </div>
-    <div class="tabs">
-      <button class="tab active" id="stab-fact" onclick="setStampTab('fact')" data-i18n="stabFact">1. 1ms Dual-Gate Fact</button>
-      <button class="tab" id="stab-doc" onclick="setStampTab('doc')" data-i18n="stabDoc">2. Doc-to-Cartridge</button>
-      <button class="tab" id="stab-cap" onclick="setStampTab('cap')" data-i18n="stabCap">3. SiLU Persona / Rule</button>
-    </div>
-
-    <!-- TAB 1: 1 ms DUAL-GATE FACT STAMPER -->
-    <div class="col-body" id="paneStampFact">
-      <div class="card-desc" data-i18n="pressHelp">
-        Stamp a 1.8–4.0 KB INT8 Dual-Gate (`G_ent ∩ G_rel`) fact cartridge in milliseconds with ZERO backprop. Generalizes across unseen paraphrases while holding same-entity siblings at exact KL=0.0.
+  <div class="lab-grid">
+    <!-- LEFT: MULTI-CARTRIDGE BANK -->
+    <section class="col">
+      <div class="col-hdr">
+        <h2 data-i18n="colSlots">Cartridge Bank</h2>
+        <button class="btn-danger" type="button" onclick="unplugAll()" data-i18n="btnUnplugAll">Unplug All</button>
       </div>
-      <div class="presets">
-        <button class="preset" onclick="fillFactPreset('LIVE_MARS_CAP', 'Mars Colony Alpha', 'capital_city', 'The capital city of Mars Colony Alpha is', '', 'Nova')">Mars Colony -&gt; Nova</button>
-        <button class="preset" onclick="fillFactPreset('LIVE_HELIOS_CODE', 'Starliner Project Helios', 'project_codename', 'The codename of Starliner Project Helios is', '', 'Atlas')">Helios -&gt; Atlas</button>
-        <button class="preset" onclick="fillFactPreset('LIVE_PELAGIC_CUR', 'Pelagic Basin Federation', 'official_currency', 'The official currency of the Pelagic Basin Federation is', '', 'Silver')">Pelagic -&gt; Silver</button>
+      <div class="tabs">
+        <button class="tab active" id="tab-all" onclick="setFilter('all')" data-i18n="tabAll">All</button>
+        <button class="tab" id="tab-fact" onclick="setFilter('fact')" data-i18n="tabFact">Facts</button>
+        <button class="tab" id="tab-doc_bundle" onclick="setFilter('doc_bundle')" data-i18n="tabDoc">DocPack</button>
+        <button class="tab" id="tab-corridor" onclick="setFilter('corridor')" data-i18n="tabCorr">2-Hop</button>
+        <button class="tab" id="tab-mode" onclick="setFilter('mode')" data-i18n="tabMode">Tools</button>
+        <button class="tab" id="tab-guard" onclick="setFilter('guard')" data-i18n="tabGuard">Guards</button>
+        <button class="tab" id="tab-persona" onclick="setFilter('persona')" data-i18n="tabPers">Personas</button>
       </div>
-      <div class="row">
-        <div style="flex:1">
-          <label data-i18n="lblId">Card ID</label>
-          <input id="stId" value="LIVE_MARS_CAP" />
+      <div class="col-body" id="cardList"></div>
+    </section>
+
+    <!-- CENTER: 3-IN-1 LIVE CARTRIDGE STAMPER -->
+    <section class="col">
+      <div class="col-hdr">
+        <h2 data-i18n="colPress">3-in-1 Live Cartridge Stamper</h2>
+        <span class="badge">v2.0</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="stab-fact" onclick="setStampTab('fact')" data-i18n="stabFact">1. 1ms Dual-Gate Fact</button>
+        <button class="tab" id="stab-doc" onclick="setStampTab('doc')" data-i18n="stabDoc">2. Doc-to-Cartridge</button>
+        <button class="tab" id="stab-cap" onclick="setStampTab('cap')" data-i18n="stabCap">3. SiLU Persona / Rule</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div class="col-body" id="paneStampFact">
+        <div class="card-desc" data-i18n="pressHelp">
+          Stamp a 1.8-4.0 KB INT8 Dual-Gate (`G_ent ∩ G_rel`) fact cartridge in milliseconds with ZERO backprop.
         </div>
-        <div style="flex:1">
-          <label data-i18n="lblRel">Relation Cluster (G_rel)</label>
-          <select id="stRel">
-            <option value="capital_city" selected>capital_city</option>
-            <option value="project_codename">project_codename</option>
-            <option value="official_currency">official_currency</option>
-            <option value="headquarters_country">headquarters_country</option>
-            <option value="primary_element">primary_element</option>
+        <div class="presets">
+          <button class="preset" type="button" onclick="fillFactPreset('LIVE_MARS_CAP', 'Mars Colony Alpha', 'capital_city', 'The capital city of Mars Colony Alpha is', '', 'Nova')">Mars Colony -&gt; Nova</button>
+          <button class="preset" type="button" onclick="fillFactPreset('LIVE_HELIOS_CODE', 'Starliner Project Helios', 'project_codename', 'The codename of Starliner Project Helios is', '', 'Atlas')">Helios -&gt; Atlas</button>
+          <button class="preset" type="button" onclick="fillFactPreset('LIVE_PELAGIC_CUR', 'Pelagic Basin Federation', 'official_currency', 'The official currency of the Pelagic Basin Federation is', '', 'Silver')">Pelagic -&gt; Silver</button>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label data-i18n="lblId">Card ID</label>
+            <input id="stId" value="LIVE_MARS_CAP" />
+          </div>
+          <div style="flex:1">
+            <label data-i18n="lblRel">Relation Cluster (G_rel)</label>
+            <select id="stRel">
+              <option value="capital_city" selected>capital_city</option>
+              <option value="project_codename">project_codename</option>
+              <option value="official_currency">official_currency</option>
+              <option value="headquarters_country">headquarters_country</option>
+              <option value="primary_element">primary_element</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label data-i18n="lblEnt">Entity Name</label>
+          <input id="stEnt" value="Mars Colony Alpha" />
+        </div>
+        <div>
+          <label data-i18n="lblStem">Prompt Stem</label>
+          <textarea id="stStem" rows="2">The capital city of Mars Colony Alpha is</textarea>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label data-i18n="lblOld">Old Value (optional)</label>
+            <input id="stOld" value="" placeholder="auto" />
+          </div>
+          <div style="flex:1">
+            <label data-i18n="lblNew">New Target Value</label>
+            <input id="stNew" value="Nova" />
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+            <input type="checkbox" id="stDualGate" checked />
+            <span data-i18n="lblDualGate">v2.0 Dual-Gate INT8</span>
+          </label>
+          <select id="stMode" style="width:100px">
+            <option value="chat" selected>Chat</option>
+            <option value="raw">Raw</option>
           </select>
         </div>
+        <button class="btn-primary" id="btnStamp" type="button" onclick="stampCard()" data-i18n="btnStamp">Stamp &amp; Mount Fact Cartridge</button>
+        <div class="stamp-res" id="stampRes"></div>
       </div>
-      <div>
-        <label data-i18n="lblEnt">Entity Name (for G_ent span)</label>
-        <input id="stEnt" value="Mars Colony Alpha" />
-      </div>
-      <div>
-        <label data-i18n="lblStem">Prompt Stem</label>
-        <textarea id="stStem" rows="2">The capital city of Mars Colony Alpha is</textarea>
-      </div>
-      <div class="row">
-        <div style="flex:1">
-          <label data-i18n="lblOld">Old Value (optional)</label>
-          <input id="stOld" value="" placeholder="auto (base top-1)" />
-        </div>
-        <div style="flex:1">
-          <label data-i18n="lblNew">New Target Value</label>
-          <input id="stNew" value="Nova" />
-        </div>
-      </div>
-      <div class="row" style="justify-content:space-between">
-        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
-          <input type="checkbox" id="stDualGate" checked />
-          <span data-i18n="lblDualGate">v2.0 Dual-Gate INT8 (~1.8–4 KB, Paraphrase + Sibling KL=0)</span>
-        </label>
-        <select id="stMode" style="width:110px">
-          <option value="chat" selected>Chat</option>
-          <option value="raw">Raw</option>
-        </select>
-      </div>
-      <button class="btn-primary" id="btnStamp" onclick="stampCard()" data-i18n="btnStamp">Stamp &amp; Mount Fact Cartridge</button>
-      <div class="stamp-res" id="stampRes"></div>
-    </div>
 
-    <!-- TAB 2: LONG-DOC DOC-TO-CARTRIDGE -->
-    <div class="col-body" id="paneStampDoc" style="display:none">
-      <div class="card-desc" data-i18n="docHelp">
-        Paste any long technical/narrative document. Single-forward Template Sieve (`Surprise × Deflection`) filters background prose and compresses key facts into one compact DocMemoryBundle — then query with 0 document tokens!
-      </div>
-      <div class="presets">
-        <button class="preset" onclick="loadDemoDoc()" data-i18n="btnLoadDoc">Load Demo Field Compendium</button>
-        <button class="preset" onclick="setCmp('What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.')">Test: Solstice-8 (0 ctx)</button>
-        <button class="preset" onclick="setCmp('Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word.')">Test: Mars Colony (0 ctx)</button>
-      </div>
-      <div class="row">
-        <div style="flex:1">
-          <label data-i18n="lblBundleId">Bundle ID</label>
-          <input id="docBid" value="LIVE_DOC_MEMORY" />
+      <!-- TAB 2 -->
+      <div class="col-body" id="paneStampDoc" style="display:none">
+        <div class="card-desc" data-i18n="docHelp">
+          Single-forward Template Sieve compresses key facts into one compact DocMemoryBundle.
         </div>
-        <div style="width:110px">
-          <label data-i18n="lblTopK">Sieve Top-K</label>
-          <input id="docTopK" type="number" min="1" max="12" value="3" />
+        <div class="presets">
+          <button class="preset" type="button" onclick="loadDemoDoc()" data-i18n="btnLoadDoc">Load Demo Field Compendium</button>
+          <button class="preset" type="button" onclick="setCmp('What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.')">Test: Solstice-8</button>
         </div>
+        <div class="row">
+          <div style="flex:1">
+            <label data-i18n="lblBundleId">Bundle ID</label>
+            <input id="docBid" value="LIVE_DOC_MEMORY" />
+          </div>
+          <div style="width:100px">
+            <label data-i18n="lblTopK">Top-K</label>
+            <input id="docTopK" type="number" min="1" max="12" value="3" />
+          </div>
+        </div>
+        <div>
+          <label data-i18n="lblDocTxt">Document Text</label>
+          <textarea id="docText" rows="8"></textarea>
+        </div>
+        <button class="btn-primary" id="btnStampDoc" type="button" onclick="stampDoc()" data-i18n="btnStampDoc">Compress to Cartridge</button>
+        <div class="stamp-res" id="stampDocRes"></div>
       </div>
-      <div>
-        <label data-i18n="lblDocTxt">Document Text</label>
-        <textarea id="docText" rows="9" placeholder="Paste multi-paragraph document here..."></textarea>
-      </div>
-      <button class="btn-primary" id="btnStampDoc" onclick="stampDoc()" data-i18n="btnStampDoc">Run Template Sieve &amp; Compress to Cartridge</button>
-      <div class="stamp-res" id="stampDocRes"></div>
-    </div>
 
-    <!-- TAB 3: MID-LAYER NONLINEAR SiLU PERSONA / RULE CAPSULE -->
-    <div class="col-body" id="paneStampCap" style="display:none">
-      <div class="card-desc" data-i18n="capHelp">
-        Forge a mid-layer low-rank nonlinear SiLU capsule (~84 KB on 0.5B / ~192 KB on 35B; base weights 100% frozen!) from a few Q=&gt;A pairs, then test live with system_prompt="" and one-click hot-unplug!
-      </div>
-      <div class="presets">
-        <button class="preset" onclick="fillCapPreset('wuxia')" data-i18n="preCapWuxia">Wuxia Innkeeper / 武侠掌柜</button>
-        <button class="preset" onclick="fillCapPreset('terse')" data-i18n="preCapTerse">Terse Engineer / 极简工程师</button>
-        <button class="preset" onclick="fillCapPreset('json')" data-i18n="preCapJson">Strict JSON Lock</button>
-      </div>
-      <div class="row">
-        <div style="flex:1">
-          <label data-i18n="lblCapId">Capsule ID</label>
-          <input id="capId" value="LIVE_WUXIA_SILU" />
+      <!-- TAB 3 -->
+      <div class="col-body" id="paneStampCap" style="display:none">
+        <div class="card-desc" data-i18n="capHelp">
+          Forge a mid-layer low-rank nonlinear SiLU capsule from Q=&gt;A pairs (base weights 100% frozen).
         </div>
-        <div style="width:95px">
-          <label>Kind</label>
-          <select id="capKind">
-            <option value="persona" selected>persona</option>
-            <option value="mode">mode</option>
+        <div class="presets">
+          <button class="preset" type="button" onclick="fillCapPreset('wuxia')" data-i18n="preCapWuxia">Wuxia Innkeeper</button>
+          <button class="preset" type="button" onclick="fillCapPreset('terse')" data-i18n="preCapTerse">Terse Engineer</button>
+          <button class="preset" type="button" onclick="fillCapPreset('json')" data-i18n="preCapJson">Strict JSON Lock</button>
+        </div>
+        <div class="row">
+          <div style="flex:1">
+            <label data-i18n="lblCapId">Capsule ID</label>
+            <input id="capId" value="LIVE_WUXIA_SILU" />
+          </div>
+          <div style="width:92px">
+            <label>Kind</label>
+            <select id="capKind">
+              <option value="persona" selected>persona</option>
+              <option value="mode">mode</option>
+            </select>
+          </div>
+          <div style="width:70px">
+            <label>Rank</label>
+            <input id="capRank" type="number" min="2" max="8" value="4" />
+          </div>
+        </div>
+        <div>
+          <label data-i18n="lblCapPairs">Q ||| A Pairs (one per line)</label>
+          <textarea id="capPairs" rows="8"></textarea>
+        </div>
+        <button class="btn-primary" id="btnStampCap" type="button" onclick="stampCapsule()" data-i18n="btnStampCap">Forge SiLU Capsule</button>
+        <div class="stamp-res" id="stampCapRes"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: BEFORE/AFTER DIFF & LAB CHAT -->
+    <section class="col">
+      <div class="col-hdr">
+        <h2 data-i18n="colEval">Before / After Diff &amp; Telemetry</h2>
+        <div class="row">
+          <button class="tab active" id="modeCmp" type="button" onclick="setRightMode('compare')" data-i18n="tabDiff">Diff</button>
+          <button class="tab" id="modeChat" type="button" onclick="setRightMode('chat')" data-i18n="tabChat">Chat</button>
+        </div>
+      </div>
+      <div class="col-body" id="paneCompare">
+        <div class="presets" id="cmpPresets"></div>
+        <div class="row">
+          <input id="cmpPrompt" value="Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word." />
+          <select id="cmpMode" style="width:88px">
+            <option value="chat" selected>Chat</option>
+            <option value="raw">Raw</option>
           </select>
+          <button class="btn-primary" id="btnCmp" type="button" onclick="runCompare()" data-i18n="btnRunDiff">Run Diff</button>
         </div>
-        <div style="width:72px">
-          <label>Rank</label>
-          <input id="capRank" type="number" min="2" max="8" value="4" />
+        <div class="status-line" id="cmpStats" data-i18n="cmpHint">
+          Mount cartridges in the left bank or stamp one in the center, then run Before / After Diff.
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-box">
+            <div class="cmp-title" data-i18n="boxBase">Base Model (Unplugged)</div>
+            <div class="cmp-out" id="baseOut">-</div>
+            <div id="baseProbs"></div>
+          </div>
+          <div class="cmp-box plugged">
+            <div class="cmp-title" data-i18n="boxPlug">Mounted CartridgeBank (Plugged)</div>
+            <div class="cmp-out" id="plugOut">-</div>
+            <div id="plugProbs"></div>
+          </div>
         </div>
       </div>
-      <div>
-        <label data-i18n="lblCapPairs">Example Q =&gt; A Pairs (one per line: Question ||| Target Reply; use \n for line breaks)</label>
-        <textarea id="capPairs" rows="8"></textarea>
-      </div>
-      <button class="btn-primary" id="btnStampCap" onclick="stampCapsule()" data-i18n="btnStampCap">Forge Nonlinear SiLU Capsule &amp; Mount</button>
-      <div class="stamp-res" id="stampCapRes"></div>
-    </div>
-  </section>
 
-  <!-- RIGHT: ZERO-PROMPT EVAL & HOT-UNPLUG THEATER -->
-  <section class="col">
-    <div class="col-hdr">
-      <h2 data-i18n="colEval">Zero-Prompt Evaluation &amp; Hot-Unplug</h2>
-      <div class="row">
-        <button class="tab active" id="modeCmp" onclick="setRightMode('compare')" data-i18n="tabDiff">Before / After Diff</button>
-        <button class="tab" id="modeChat" onclick="setRightMode('chat')" data-i18n="tabChat">Multi-Turn Chat</button>
-      </div>
-    </div>
-    <div class="col-body" id="paneCompare">
-      <div class="presets" id="cmpPresets"></div>
-      <div class="row">
-        <input id="cmpPrompt" value="Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word." />
-        <select id="cmpMode" style="width:92px" title="Compare prompt formatting">
-          <option value="chat" selected>Chat</option>
-          <option value="raw">Raw</option>
-        </select>
-        <button class="btn-primary" id="btnCmp" onclick="runCompare()" data-i18n="btnRunDiff">Run Diff</button>
-      </div>
-      <div class="status-line" id="cmpStats" data-i18n="cmpHint">
-        Toggle cartridges in the left bank or stamp one in the center, then run Before / After Diff to inspect Top-5 probabilities and exact KL divergence.
-      </div>
-      <div class="cmp-grid">
-        <div class="cmp-box">
-          <div class="cmp-title" data-i18n="boxBase">Base Model (Unplugged)</div>
-          <div class="cmp-out" id="baseOut">-</div>
-          <div id="baseProbs"></div>
+      <div class="col-body" id="paneChat" style="display:none">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+            <input type="checkbox" id="chkIsolate" checked />
+            <span class="status-line" data-i18n="chkProv">Provenance-Isolated Unplug</span>
+          </label>
+          <button type="button" onclick="resetChat()" data-i18n="btnClear">Clear History</button>
         </div>
-        <div class="cmp-box plugged">
-          <div class="cmp-title" data-i18n="boxPlug">Mounted CartridgeBank (Plugged)</div>
-          <div class="cmp-out" id="plugOut">-</div>
-          <div id="plugProbs"></div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="row">
+          <input id="chatInput" placeholder="Enter message..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn-primary" id="btnChat" type="button" onclick="sendChat()" data-i18n="btnSend">Send</button>
         </div>
       </div>
-    </div>
-
-    <div class="col-body" id="paneChat" style="display:none">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
-        <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
-          <input type="checkbox" id="chkIsolate" checked />
-          <span class="status-line" data-i18n="chkProv">Provenance-Isolated Unplug (prevents raw-history persona mimicry after unplug)</span>
-        </label>
-        <button onclick="resetChat()" data-i18n="btnClear">Clear History</button>
-      </div>
-      <div class="chat-log" id="chatLog"></div>
-      <div class="row">
-        <input id="chatInput" placeholder="Enter message (e.g., Hello! Who are you? Also what is 17 + 25?)" onkeydown="if(event.key==='Enter') sendChat()" />
-        <button class="btn-primary" id="btnChat" onclick="sendChat()" data-i18n="btnSend">Send</button>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </div>
+</div>
 
 <script>
+// Auto-detect browser language: Chinese -> 'zh', everything else -> 'en'
+let LANG = (typeof navigator !== 'undefined' && String(navigator.language || '').toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+let STATE = null;
+let LAB_MODE = false;
+let EXPANDED_ID = null;
+let JUST_EXPANDED_ID = null;
+let CUR_FILTER = 'all';
+let PRESETS_INIT = false;
+let DOC_INIT = false;
+let HAS_CMP_RESULT = false;
+let BUSY_CHAT = false;
+let BUSY_FORGE = false;
+let FORGE_TIMER = null;
+let LAST_FORGE_RECEIPT = null;
+let LAST_FACT_RECEIPT = null;
+let SHOW_EXTRA_CARDS = false;
+let LAST_SLOT_EVENT = null; // { type: 'ejected'|'mounted', ms: string }
+
+// Client-side timeline markers interleaved by chat_history index so chat stays intact in-place!
+let TIMELINE_EVENTS = []; // { atIndex: number, kind: 'mounted'|'ejected'|'forged', textZh: string, textEn: string }
+
 const I18N = {
-  en: {
-    langToggle: '中文', hdrMounted: 'Mounted', hdrPeak: 'Peak', hdrUnplug: 'Unplug',
-    colSlots: 'Cartridge Bank', btnUnplugAll: 'Unplug All',
-    tabAll: 'All', tabFact: 'Facts', tabDoc: 'DocPack', tabCorr: '2-Hop', tabMode: 'Tools', tabGuard: 'Guards', tabPers: 'Personas',
-    grpDoc: '0. Compressed DocMemoryBundles', grpFact: '1. Memory Facts (1 ms Dual-Gate / GEdit)', grpCorr: '2. Dark-Corridor 2-Hop', grpMode: '3. Practical Tool Capsules', grpGuard: '4. Conditional Protocol Guards', grpPers: '5. Zero-Prompt Personas',
-    colPress: '3-in-1 Live Cartridge Stamper', stabFact: '1. 1ms Dual-Gate Fact', stabDoc: '2. Doc-to-Cartridge', stabCap: '3. SiLU Persona / Rule',
-    pressHelp: 'Stamp a 1.8–4.0 KB INT8 Dual-Gate (G_ent ∩ G_rel) fact cartridge in milliseconds with ZERO backprop. Generalizes across unseen paraphrases while holding same-entity siblings at exact KL=0.0.',
-    docHelp: 'Paste any long document. Single-forward Template Sieve (Surprise × Deflection) filters background prose and compresses key facts into one compact DocMemoryBundle — then query with 0 document tokens!',
-    capHelp: 'Forge a mid-layer low-rank nonlinear SiLU capsule (~84 KB on 0.5B / ~192 KB on 35B; base weights 100% frozen!) from a few Q=>A pairs, then test live with system_prompt="" and one-click hot-unplug!',
-    lblId: 'Card ID', lblRel: 'Relation Cluster (G_rel)', lblEnt: 'Entity Name (G_ent span)', lblStem: 'Prompt Stem', lblOld: 'Old Value (optional)', lblNew: 'New Target Value',
-    lblDualGate: 'v2.0 Dual-Gate INT8 (~1.8–4 KB, Paraphrase + Sibling KL=0)', btnStamp: 'Stamp & Mount Fact Cartridge', btnStamping: 'Stamping...',
-    btnLoadDoc: 'Load Demo Field Compendium', lblBundleId: 'Bundle ID', lblTopK: 'Sieve Top-K', lblDocTxt: 'Document Text', btnStampDoc: 'Run Template Sieve & Compress to Cartridge', btnStampingDoc: 'Compressing...',
-    preCapWuxia: 'Wuxia Innkeeper', preCapTerse: 'Terse Engineer', preCapJson: 'Strict JSON Lock',
-    lblCapId: 'Capsule ID', lblCapPairs: 'Example Q => A Pairs (one per line: Question ||| Target Reply; use \\n for line breaks)', btnStampCap: 'Forge Nonlinear SiLU Capsule & Mount', btnStampingCap: 'Forging SiLU Capsule...',
-    colEval: 'Zero-Prompt Evaluation & Hot-Unplug', tabDiff: 'Before / After Diff', tabChat: 'Multi-Turn Chat',
-    btnRunDiff: 'Run Diff', btnRunning: 'Running...',
-    cmpHint: 'Toggle cartridges in the left bank or stamp one in the center, then run Before / After Diff to inspect Top-5 token probabilities and exact KL divergence.',
-    boxBase: 'Base Model (Unplugged)', boxPlug: 'Mounted CartridgeBank (Plugged)',
-    chkProv: 'Provenance-Isolated Unplug (prevents raw-history persona mimicry after unplug)',
-    btnClear: 'Clear History', btnSend: 'Send', chatPh: 'Enter message (e.g., Hello! Who are you? Also what is 17 + 25?)',
-    btnPlug: 'Mount', btnUnplug: 'Unplug',
-  },
   zh: {
-    langToggle: 'EN', hdrMounted: '已挂载', hdrPeak: '峰值', hdrUnplug: '热拔出',
-    colSlots: '卡槽管理', btnUnplugAll: '一键全部拔卡',
-    tabAll: '全部', tabFact: '事实卡', tabDoc: '长文卡包', tabCorr: '暗道两跳', tabMode: '工具卡', tabGuard: '合规护盾', tabPers: '人格卡',
-    grpDoc: '0. 长文压缩记忆卡包 (DocMemoryBundle)', grpFact: '1. 1ms 双门/闭式事实卡', grpCorr: '2. 暗走廊两跳卡', grpMode: '3. 实用工具胶囊 (JSON/Code)', grpGuard: '4. 条件合规护盾卡', grpPers: '5. 零提示词人格胶囊',
-    colPress: '三合一现场印卡台', stabFact: '1. 1ms 双门事实', stabDoc: '2. 长文记忆压卡', stabCap: '3. 非线性人格/规则',
-    pressHelp: '毫秒级闭式压铸 1.8–4.0 KB INT8 双门事实卡（G_ent ∩ G_rel），零反向传播，支持未见换句式改写且同实体兄弟题精确 KL=0.0。',
-    docHelp: '粘贴任意长文，单次前向 Template Sieve（惊奇度×残差偏转）过滤背景正文，原地压进紧凑记忆卡包，挂载后 0 原文直接盲测提问！',
-    capHelp: '输入少量示例问答（或点预设），冻结基座 100% 权重，微批训练中层非线性 SiLU 胶囊（0.5B ~84 KB / 35B ~192 KB），右侧零提示词多轮实测入戏与拔卡还原！',
-    lblId: '卡包编号', lblRel: '关系族 (G_rel)', lblEnt: '目标实体 (G_ent)', lblStem: '触发句干', lblOld: '原值（留空自动）', lblNew: '注入新值',
-    lblDualGate: '启用 v2.0 双门 INT8（~1.8–4 KB，支持改写 + 兄弟 KL=0）', btnStamp: '毫秒印卡并立即挂载', btnStamping: '印制中...',
-    btnLoadDoc: '一键载入测试长文', lblBundleId: '长文卡包 ID', lblTopK: '筛选 Top-K 句', lblDocTxt: '原始长文正文', btnStampDoc: '执行 Template Sieve 并压成记忆卡', btnStampingDoc: '单次前向筛压中...',
-    preCapWuxia: '武侠客栈掌柜', preCapTerse: '极简系统工程师', preCapJson: '严格纯 JSON 锁',
-    lblCapId: '胶囊 ID', lblCapPairs: '示例问答（每行一条：问题 ||| 目标回答；换行请用 \\n）', btnStampCap: '训练非线性 SiLU 胶囊并热挂载', btnStampingCap: '微批训练中...',
-    colEval: '零提示词对比评测与热拔出', tabDiff: '插卡前后概率对比', tabChat: '多轮对话剧场',
+    langToggle: 'EN',
+    labToggle: '🔬 实验室',
+    labToggleBack: '← 返回卡带机',
+    btnBackStudio: '← 返回卡带机',
+    btnNewChat: '清空对话',
+    btnSend: '发送',
+    chatPh: '随便说点什么，或者在右侧插张卡带原地试探...',
+    bareRunning: '空槽 · 裸模型运行中',
+    bareSub: '直接开始正常聊天；随时在右侧插入一张神经卡带，同一窗口原地变身。',
+    bareTitle: '现在是原厂裸模型',
+    deckSlotLabel: '卡带槽 · CARTRIDGE SLOT',
+    slotEmptyHint: '在下方挑一张卡带展开，点击插入',
+    slotInsertedStatus: (ms) => `已插入 · ${ms} · 原权重 0 修改`,
+    slotEjectedStatus: (ms) => `已拔出 · ${ms} · 裸模型零残留还原`,
+    btnInsert: '插入卡带',
+    btnEject: '拔出卡带',
+    btnInsertQuick: '插入',
+    btnEjectQuick: '拔出',
+    inSlotTag: '已入槽',
+    shelfFlagship: '主打神经卡带',
+    shelfSupp: '更多体验卡带',
+    shelfMore: (n) => `更多已加载卡带 (${n})`,
+    forgeHeading: '自定义你的专属神经暗号',
+    forgePh: '如：天王盖地虎 / banana42',
+    forgeBtn: '⚡ 现场印卡',
+    forgeBusy: (sec) => `正在本地显卡现场压制纯张量卡带（原权重 0 修改）... ${sec}s`,
+    forgeDone: (r) => `✓ 已印制 ${r.filename} · ${r.disk_kb} KB · 耗时 ${r.forge_sec}s · 已自动入槽`,
+    factMiniTitle: '1ms 现场印一条新事实',
+    factEntPh: '实体名（如：Lunar Base 7）',
+    factValPh: '新首都（如：Orion）',
+    factMiniBtn: '⚡ 1ms 印卡',
+    factDone: (r) => `✓ 1ms 印制完成 · ${r.size_kb} KB INT8 · ${r.stamp_ms} ms · 已入槽`,
+    probeHint: '点击填入',
+    hdrMounted: '已挂载', hdrPeak: '峰值', hdrUnplug: '热拔出',
+    colSlots: '卡槽管理（支持多卡叠插）', btnUnplugAll: '全部拔卡',
+    tabAll: '全部', tabFact: '事实', tabDoc: '长文包', tabCorr: '两跳', tabMode: '工具', tabGuard: '护盾/锁', tabPers: '人格',
+    grpDoc: '0. 长文压缩记忆卡包', grpFact: '1. 1ms 事实卡', grpCorr: '2. 暗道两跳卡', grpMode: '3. 工具模式卡', grpGuard: '4. 护盾与神经密码锁', grpPers: '5. 零提示词人格卡',
+    colPress: '三合一现场印卡台', stabFact: '1. 1ms 双门事实', stabDoc: '2. 长文压卡', stabCap: '3. 非线性胶囊',
+    pressHelp: '毫秒级闭式压铸约 1.8-4.0 KB INT8 双门事实卡（零反向传播），支持改写且兄弟题精确 KL=0.0。',
+    docHelp: '粘贴长文，单次前向 Template Sieve 滤掉背景废话并压进紧凑记忆卡包，0 原文盲答。',
+    capHelp: '输入少量示例问答，冻结基座 100% 权重训练中层非线性 SiLU 胶囊并热挂载。',
+    lblId: '卡包 ID', lblRel: '关系族 (G_rel)', lblEnt: '目标实体', lblStem: '触发句干', lblOld: '原值（可留空）', lblNew: '注入新值',
+    lblDualGate: '启用 v2.0 双门 INT8（支持改写 + KL=0）', btnStamp: '毫秒印卡并挂载', btnStamping: '印制中...',
+    btnLoadDoc: '载入示例长文', lblBundleId: '卡包 ID', lblTopK: '保留句数', lblDocTxt: '长文正文', btnStampDoc: '压成记忆卡包', btnStampingDoc: '筛压中...',
+    preCapWuxia: '武侠掌柜', preCapTerse: '极简工程师', preCapJson: '纯 JSON 锁',
+    lblCapId: '胶囊 ID', lblCapPairs: '问答对（每行：问题 ||| 回答）', btnStampCap: '训练并热挂载', btnStampingCap: '训练中...',
+    colEval: '插卡前后精确对照 (Top-5 & KL)', tabDiff: '对照 Diff', tabChat: '多轮对话',
     btnRunDiff: '运行对照', btnRunning: '推理中...',
-    cmpHint: '在左侧挂载任意卡包或在中间三合一印卡台现场印卡，点击“运行对照”即可查看 Top-5 概率与精确 KL 散度。',
-    boxBase: '原厂基座输出（未插卡）', boxPlug: '实时卡槽输出（已挂载）',
-    chkProv: '来源隔离热拔出（拔卡后隔离旧人格轮次，防止历史风格惯性）',
-    btnClear: '清空对话', btnSend: '发送', chatPh: '输入消息（如：你好！你是谁？顺便算一下 17 + 25 = ?）',
-    btnPlug: '挂载', btnUnplug: '拔出',
+    cmpHint: '在左侧挂载卡带后点击“运行对照”，可查看 Top-5 词元概率与精确 KL 散度。',
+    boxBase: '原厂基座（未插卡）', boxPlug: '当前卡槽（已插卡）',
+    chkProv: '来源隔离热拔出（拔卡后消除历史轮次风格惯性）',
+    btnClear: '清空对话', btnPlug: '挂载', btnUnplug: '拔出',
+  },
+  en: {
+    langToggle: '中文',
+    labToggle: '🔬 Lab',
+    labToggleBack: '← Studio Deck',
+    btnBackStudio: '← Back to Studio',
+    btnNewChat: 'New Chat',
+    btnSend: 'Send',
+    chatPh: 'Say anything, or snap a cartridge in on the right to test live...',
+    bareRunning: 'Empty Slot · Bare Base Model',
+    bareSub: 'Chat normally right away, or snap any neural cartridge into the deck on the right to transform this AI in-place.',
+    bareTitle: 'Running Bare Base Model',
+    deckSlotLabel: 'CARTRIDGE SLOT',
+    slotEmptyHint: 'Click any cartridge below to inspect & insert',
+    slotInsertedStatus: (ms) => `Inserted · ${ms} · 0 base weights modified`,
+    slotEjectedStatus: (ms) => `Ejected · ${ms} · Zero residue restored`,
+    btnInsert: 'Insert Cartridge',
+    btnEject: 'Eject Cartridge',
+    btnInsertQuick: 'Insert',
+    btnEjectQuick: 'Eject',
+    inSlotTag: 'IN SLOT',
+    shelfFlagship: 'Featured Cartridges',
+    shelfSupp: 'More Cartridges',
+    shelfMore: (n) => `Additional Loaded Cards (${n})`,
+    forgeHeading: 'Forge Your Own Neural Passphrase',
+    forgePh: 'e.g. banana42 / open-sesame',
+    forgeBtn: '⚡ Fast-Forge',
+    forgeBusy: (sec) => `Forging pure-tensor cartridge locally (0 base edits)... ${sec}s`,
+    forgeDone: (r) => `✓ Forged ${r.filename} · ${r.disk_kb} KB · ${r.forge_sec}s · Auto-inserted`,
+    factMiniTitle: '1ms Live Fact Patch',
+    factEntPh: 'Entity (e.g. Lunar Base 7)',
+    factValPh: 'New capital (e.g. Orion)',
+    factMiniBtn: '⚡ 1ms Stamp',
+    factDone: (r) => `✓ Stamped ${r.size_kb} KB INT8 in ${r.stamp_ms} ms · Inserted`,
+    probeHint: 'Fill prompt',
+    hdrMounted: 'Mounted', hdrPeak: 'Peak', hdrUnplug: 'Unplug',
+    colSlots: 'Cartridge Bank (Multi-Stack)', btnUnplugAll: 'Unplug All',
+    tabAll: 'All', tabFact: 'Facts', tabDoc: 'DocPack', tabCorr: '2-Hop', tabMode: 'Tools', tabGuard: 'Guards', tabPers: 'Personas',
+    grpDoc: '0. DocMemoryBundles', grpFact: '1. 1ms Fact Patches', grpCorr: '2. 2-Hop Dark Corridors', grpMode: '3. Tool Modes', grpGuard: '4. Guards & Neural Locks', grpPers: '5. Zero-Prompt Personas',
+    colPress: '3-in-1 Live Cartridge Stamper', stabFact: '1. 1ms Dual-Gate', stabDoc: '2. Doc-to-Cartridge', stabCap: '3. SiLU Capsule',
+    pressHelp: 'Stamp a ~1.8-4.0 KB INT8 Dual-Gate fact cartridge in milliseconds with ZERO backprop and exact sibling KL=0.0.',
+    docHelp: 'Paste a long document. Single-forward Template Sieve compresses key facts into a compact DocMemoryBundle.',
+    capHelp: 'Forge a mid-layer low-rank nonlinear SiLU capsule from Q=>A pairs with base weights 100% frozen.',
+    lblId: 'Card ID', lblRel: 'Relation (G_rel)', lblEnt: 'Entity Name', lblStem: 'Prompt Stem', lblOld: 'Old Value (opt)', lblNew: 'New Value',
+    lblDualGate: 'v2.0 Dual-Gate INT8 (Paraphrase + KL=0)', btnStamp: 'Stamp & Mount', btnStamping: 'Stamping...',
+    btnLoadDoc: 'Load Demo Compendium', lblBundleId: 'Bundle ID', lblTopK: 'Top-K', lblDocTxt: 'Document Text', btnStampDoc: 'Compress to Cartridge', btnStampingDoc: 'Compressing...',
+    preCapWuxia: 'Wuxia Innkeeper', preCapTerse: 'Terse Engineer', preCapJson: 'Strict JSON',
+    lblCapId: 'Capsule ID', lblCapPairs: 'Q ||| A Pairs (one per line)', btnStampCap: 'Forge & Mount', btnStampingCap: 'Forging...',
+    colEval: 'Before / After Diff (Top-5 & KL)', tabDiff: 'Diff', tabChat: 'Chat',
+    btnRunDiff: 'Run Diff', btnRunning: 'Running...',
+    cmpHint: 'Mount cards in the left bank, then run Before / After Diff to inspect exact Top-5 probabilities & KL divergence.',
+    boxBase: 'Base Model (Unplugged)', boxPlug: 'Mounted Bank (Plugged)',
+    chkProv: 'Provenance-Isolated Unplug (clears unplugged persona inertia)',
+    btnClear: 'Clear History', btnPlug: 'Mount', btnUnplug: 'Unplug',
   }
 };
 
@@ -432,13 +1372,643 @@ const CAP_PRESETS = {
   }
 };
 
-let LANG = 'en';
-let STATE = null;
-let CUR_FILTER = 'all';
-let PRESETS_INIT = false;
-let DOC_INIT = false;
-let HAS_CMP_RESULT = false;
 const CLOZE_PFX = 'Complete the following sentence with ONLY the single next word or name (no punctuation, no explanation):\n';
+
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatLatencyMs(usVal) {
+  const us = Number(usVal || 0);
+  const ms = us / 1000.0;
+  if (ms <= 0) return '0.000 ms';
+  if (ms < 0.01) return ms.toFixed(4) + ' ms';
+  if (ms < 1.0) return ms.toFixed(3) + ' ms';
+  if (ms < 10.0) return ms.toFixed(2) + ' ms';
+  return ms.toFixed(1) + ' ms';
+}
+
+function renderMessageHtml(rawText) {
+  // XSS-safe rendering with fenced ```code``` block support
+  const text = String(rawText == null ? '' : rawText);
+  const re = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out += escHtml(text.slice(last, m.index));
+    out += `<pre><code>${escHtml(m[2].replace(/\n$/, ''))}</code></pre>`;
+    last = re.lastIndex;
+  }
+  if (last < text.length) out += escHtml(text.slice(last));
+  return out;
+}
+
+function cardTitle(c) {
+  if (!c) return '';
+  return LANG === 'zh' ? (c.title_zh || c.card_id) : (c.title_en || c.card_id);
+}
+function cardMonologue(c) {
+  if (!c) return '';
+  return LANG === 'zh' ? (c.monologue_zh || c.desc || '') : (c.monologue_en || c.desc || '');
+}
+function cardProbes(c) {
+  if (!c) return [];
+  const arr = LANG === 'zh' ? c.try_prompts_zh : c.try_prompts_en;
+  return Array.isArray(arr) ? arr : [];
+}
+
+async function api(url, body = null) {
+  const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+  let r = null;
+  try {
+    r = await fetch(url, opt);
+  } catch (err) {
+    return { error: 'Network error: ' + (err && err.message ? err.message : String(err)) };
+  }
+  let data = null;
+  try {
+    data = await r.json();
+  } catch (e) {
+    data = { error: `HTTP ${r.status} ${r.statusText}` };
+  }
+  if (!r.ok && (!data || !data.error)) {
+    data = { error: `HTTP ${r.status} ${r.statusText}` };
+  }
+  return data;
+}
+
+function toggleLang() {
+  LANG = LANG === 'zh' ? 'en' : 'zh';
+  applyI18n();
+}
+
+function toggleLabMode() {
+  LAB_MODE = !LAB_MODE;
+  document.getElementById('studioView').style.display = LAB_MODE ? 'none' : 'grid';
+  document.getElementById('labView').style.display = LAB_MODE ? 'flex' : 'none';
+  applyI18n();
+}
+
+function applyI18n() {
+  const dict = I18N[LANG];
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('langBtn').textContent = dict.langToggle;
+  const labBtn = document.getElementById('labToggleBtn');
+  labBtn.textContent = LAB_MODE ? dict.labToggleBack : dict.labToggle;
+  labBtn.classList.toggle('active', LAB_MODE);
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k === 'cmpHint' && HAS_CMP_RESULT) return;
+    if (typeof dict[k] === 'string') el.textContent = dict[k];
+  });
+  const si = document.getElementById('studioInput');
+  if (si) si.placeholder = dict.chatPh;
+  const ci = document.getElementById('chatInput');
+  if (ci) ci.placeholder = dict.chatPh;
+  if (STATE) renderState(STATE);
+}
+
+function autoGrow(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(120, el.scrollHeight) + 'px';
+}
+
+function onStudioKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendStudioChat();
+  }
+}
+
+function fillStudioPrompt(text) {
+  const inp = document.getElementById('studioInput');
+  const box = document.getElementById('composerBox');
+  inp.value = text;
+  autoGrow(inp);
+  inp.focus();
+  box.classList.add('pulse');
+  setTimeout(() => box.classList.remove('pulse'), 550);
+}
+
+function shortModelLabel(displayName) {
+  return String(displayName || '').replace(/\s*\(.*\)\s*$/, '').trim() || displayName;
+}
+
+function renderState(st) {
+  if (!st || st.error) {
+    const badge = document.getElementById('modelBadge');
+    if (badge && !STATE) badge.textContent = 'Error: ' + ((st && st.error) || 'Failed to connect');
+    return;
+  }
+  STATE = st;
+  document.getElementById('modelBadge').textContent = shortModelLabel(st.display_name);
+  if (!DOC_INIT && st.demo_longdoc) {
+    DOC_INIT = true;
+    document.getElementById('docText').value = st.demo_longdoc;
+  }
+
+  renderStudioSlot(st);
+  renderStudioShelf(st);
+  renderStudioChat(st);
+  renderLabView(st);
+}
+
+function renderStudioSlot(st) {
+  const dict = I18N[LANG];
+  const mounted = (st.cards || []).filter(c => c.mounted);
+  const bay = document.getElementById('slotBay');
+  const led = document.getElementById('chatLed');
+  const modeLbl = document.getElementById('chatModeLabel');
+  const kbMini = document.getElementById('slotKbMini');
+
+  if (mounted.length === 0) {
+    bay.classList.remove('occupied');
+    led.classList.remove('on');
+    modeLbl.textContent = dict.bareRunning;
+    kbMini.textContent = '0 KB';
+    const subTxt = (LAST_SLOT_EVENT && LAST_SLOT_EVENT.type === 'ejected')
+      ? dict.slotEjectedStatus(LAST_SLOT_EVENT.ms)
+      : dict.slotEmptyHint;
+    bay.innerHTML = `
+      <div class="slot-empty-title">
+        <span class="led"></span>
+        <span>${escHtml(dict.bareRunning)}</span>
+      </div>
+      <div class="slot-status">${escHtml(subTxt)}</div>
+    `;
+  } else {
+    const active = mounted[0];
+    bay.classList.add('occupied');
+    led.classList.add('on');
+    const msStr = formatLatencyMs(active.mount_us || st.last_mount_us || 4);
+    const titleStr = mounted.length === 1
+      ? cardTitle(active)
+      : `${cardTitle(active)} (+${mounted.length - 1})`;
+    modeLbl.textContent = `${active.icon || '🧩'} ${titleStr}`;
+    kbMini.textContent = `${st.total_mounted_kb} KB`;
+    bay.innerHTML = `
+      <div class="slot-top">
+        <div class="slot-ident">
+          <span class="slot-icon">${escHtml(active.icon || '🧩')}</span>
+          <span class="slot-name">${escHtml(titleStr)}</span>
+        </div>
+        <button type="button" class="btn-eject" style="padding:4px 10px;font-size:11.5px;flex-shrink:0" onclick="studioEject()">${escHtml(dict.btnEject)}</button>
+      </div>
+      <div class="slot-status">
+        <span class="led on"></span>
+        <span>${escHtml(dict.slotInsertedStatus(msStr))}</span>
+      </div>
+    `;
+  }
+}
+
+function renderStudioShelf(st) {
+  const dict = I18N[LANG];
+  const shelf = document.getElementById('studioShelf');
+  const cards = st.cards || [];
+
+  // Partition into Flagship (order 1..3 + user custom locks), Supplementary (order 4..5), and Extra
+  const flagship = cards.filter(c => c.studio_featured && c.studio_order <= 3);
+  const supp = cards.filter(c => c.studio_featured && c.studio_order > 3);
+  const extra = cards.filter(c => !c.studio_featured);
+
+  shelf.innerHTML = '';
+
+  const appendGroup = (label, list) => {
+    if (!list.length) return;
+    const div = document.createElement('div');
+    div.className = 'shelf-divider';
+    div.textContent = label;
+    shelf.appendChild(div);
+    for (const c of list) {
+      shelf.appendChild(buildStudioCardEl(c));
+    }
+  };
+
+  appendGroup(dict.shelfFlagship, flagship);
+  appendGroup(dict.shelfSupp, supp);
+
+  if (extra.length) {
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'btn-ghost';
+    moreBtn.style.cssText = 'width:100%;text-align:left;font-size:11.5px;margin-top:4px;padding:6px 8px;';
+    moreBtn.textContent = (SHOW_EXTRA_CARDS ? '▾ ' : '▸ ') + dict.shelfMore(extra.length);
+    moreBtn.onclick = () => { SHOW_EXTRA_CARDS = !SHOW_EXTRA_CARDS; renderStudioShelf(STATE); };
+    shelf.appendChild(moreBtn);
+    if (SHOW_EXTRA_CARDS) {
+      for (const c of extra) {
+        shelf.appendChild(buildStudioCardEl(c));
+      }
+    }
+  }
+}
+
+function buildStudioCardEl(c) {
+  const dict = I18N[LANG];
+  const isExpanded = EXPANDED_ID === c.card_id;
+  const wrap = document.createElement('div');
+  wrap.className = 'cartridge' + (isExpanded ? ' expanded' : '') + (c.mounted ? ' mounted' : '');
+
+  const sizeDisp = c.disk_kb && c.is_custom_lock ? `${c.disk_kb} KB` : `${c.size_kb} KB`;
+  const head = document.createElement('div');
+  head.setAttribute('role', 'button');
+  head.tabIndex = 0;
+  head.className = 'cart-head';
+  head.innerHTML = `
+    <div class="cart-head-left">
+      <div class="cart-icon">${escHtml(c.icon || '🧩')}</div>
+      <div class="cart-title-wrap">
+        <div class="cart-title">${escHtml(cardTitle(c))}</div>
+        <div class="cart-subline">
+          <span>${escHtml(sizeDisp)}</span>
+          ${c.mounted ? `<span class="cart-in-tag">${escHtml(dict.inSlotTag)}</span>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="cart-head-right">
+      <button type="button" class="cart-quick-btn ${c.mounted ? 'btn-eject' : 'btn-primary'}">${escHtml(c.mounted ? dict.btnEjectQuick : dict.btnInsertQuick)}</button>
+      <span class="cart-chev">▾</span>
+    </div>
+  `;
+  head.querySelector('.cart-quick-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (c.mounted) studioEject();
+    else studioInsert(c.card_id);
+  });
+  const toggleExpand = () => {
+    EXPANDED_ID = (EXPANDED_ID === c.card_id) ? null : c.card_id;
+    JUST_EXPANDED_ID = EXPANDED_ID;
+    renderStudioShelf(STATE);
+  };
+  head.onclick = toggleExpand;
+  head.onkeydown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpand(); }
+  };
+  wrap.appendChild(head);
+  if (isExpanded && JUST_EXPANDED_ID === c.card_id) {
+    JUST_EXPANDED_ID = null;
+    requestAnimationFrame(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+  }
+
+  if (isExpanded) {
+    const body = document.createElement('div');
+    body.className = 'cart-body';
+
+    // 1) Plain-language monologue / intro
+    const mono = document.createElement('div');
+    mono.className = 'cart-monologue';
+    mono.textContent = cardMonologue(c);
+    body.appendChild(mono);
+
+    // 2) 1-2 Quick-Try Probe Buttons
+    const probes = cardProbes(c);
+    if (probes.length) {
+      const pWrap = document.createElement('div');
+      pWrap.className = 'cart-probes';
+      for (const p of probes) {
+        const pb = document.createElement('button');
+        pb.type = 'button';
+        pb.className = 'probe-btn';
+        pb.innerHTML = `<span>${escHtml(p.label)}</span><span class="probe-arrow">↗</span>`;
+        pb.title = p.prompt;
+        pb.onclick = () => fillStudioPrompt(p.prompt);
+        pWrap.appendChild(pb);
+      }
+      body.appendChild(pWrap);
+    }
+
+    // 3) Primary Insert / Eject Button
+    const actBtn = document.createElement('button');
+    actBtn.type = 'button';
+    actBtn.className = 'cart-main-btn ' + (c.mounted ? 'btn-eject' : 'btn-primary');
+    actBtn.textContent = c.mounted ? dict.btnEject : dict.btnInsert;
+    actBtn.onclick = () => {
+      if (c.mounted) studioEject();
+      else studioInsert(c.card_id);
+    };
+    body.appendChild(actBtn);
+
+    // Special Killer Feature: Inline Live Fast-Forge inside Neural Passphrase Lock card!
+    if (c.is_lock_card && STATE && STATE.supports_fast_forge) {
+      const fbox = document.createElement('div');
+      fbox.className = 'forge-box';
+      fbox.innerHTML = `
+        <div class="forge-title">⚡ ${escHtml(dict.forgeHeading)}</div>
+        <div class="forge-row">
+          <input id="forgePassphrase" class="forge-input" maxlength="32" placeholder="${escHtml(dict.forgePh)}" />
+          <button id="btnForgeLock" type="button" class="btn-emerald" style="flex-shrink:0;padding:7px 12px">${escHtml(dict.forgeBtn)}</button>
+        </div>
+        <div id="forgeStatusArea"></div>
+      `;
+      const inp = fbox.querySelector('#forgePassphrase');
+      const btn = fbox.querySelector('#btnForgeLock');
+      const stArea = fbox.querySelector('#forgeStatusArea');
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); runFastForgeLock(); }
+      });
+      btn.addEventListener('click', () => runFastForgeLock());
+      if (BUSY_FORGE) {
+        inp.disabled = true;
+        btn.disabled = true;
+      }
+      if (LAST_FORGE_RECEIPT) {
+        const rd = document.createElement('div');
+        rd.className = 'forge-receipt' + (LAST_FORGE_RECEIPT.error ? ' err' : (LAST_FORGE_RECEIPT.busy ? ' busy' : ''));
+        rd.textContent = LAST_FORGE_RECEIPT.error
+          ? ('Error: ' + LAST_FORGE_RECEIPT.error)
+          : (LAST_FORGE_RECEIPT.busy ? LAST_FORGE_RECEIPT.busy : dict.forgeDone(LAST_FORGE_RECEIPT));
+        stArea.appendChild(rd);
+      }
+      body.appendChild(fbox);
+    }
+
+    // Special Mini 1ms Fact Stamper inside Supplementary 1ms Fact card
+    if (c.is_fact_stamper && c.card_id === 'FACT_MARS_NOVA') {
+      const mbox = document.createElement('div');
+      mbox.className = 'forge-box';
+      mbox.innerHTML = `
+        <div class="forge-title">⚡ ${escHtml(dict.factMiniTitle)}</div>
+        <div class="forge-row">
+          <input id="miniFactEnt" class="forge-input" maxlength="64" placeholder="${escHtml(dict.factEntPh)}" />
+        </div>
+        <div class="forge-row">
+          <input id="miniFactVal" class="forge-input" maxlength="32" placeholder="${escHtml(dict.factValPh)}" />
+          <button id="btnMiniFact" type="button" class="btn-primary" style="flex-shrink:0;padding:7px 11px">${escHtml(dict.factMiniBtn)}</button>
+        </div>
+        <div id="miniFactStatus"></div>
+      `;
+      mbox.querySelector('#btnMiniFact').addEventListener('click', () => runMiniFactStamp());
+      const ms = mbox.querySelector('#miniFactStatus');
+      if (LAST_FACT_RECEIPT) {
+        const rd = document.createElement('div');
+        rd.className = 'forge-receipt' + (LAST_FACT_RECEIPT.error ? ' err' : '');
+        rd.textContent = LAST_FACT_RECEIPT.error ? ('Error: ' + LAST_FACT_RECEIPT.error) : dict.factDone(LAST_FACT_RECEIPT);
+        ms.appendChild(rd);
+      }
+      body.appendChild(mbox);
+    }
+
+    wrap.appendChild(body);
+  }
+  return wrap;
+}
+
+function renderStudioChat(st) {
+  const dict = I18N[LANG];
+  const inner = document.getElementById('studioChatInner');
+  const scroll = document.getElementById('studioChatScroll');
+  const hist = st.chat_history || [];
+
+  inner.innerHTML = '';
+  if (hist.length === 0 && TIMELINE_EVENTS.length === 0 && !BUSY_CHAT) {
+    const mounted = (st.cards || []).filter(c => c.mounted);
+    const active = mounted[0];
+    const empty = document.createElement('div');
+    empty.className = 'chat-empty';
+    empty.innerHTML = `
+      <div class="chat-empty-badge">
+        <span class="led ${active ? 'on' : ''}"></span>
+        <span>${escHtml(active ? (active.icon + ' ' + cardTitle(active)) : dict.bareRunning)}</span>
+      </div>
+      <h2>${escHtml(active ? cardTitle(active) : dict.bareTitle)}</h2>
+      <p>${escHtml(dict.bareSub)}</p>
+    `;
+    inner.appendChild(empty);
+    return;
+  }
+
+  const eventsByIdx = {};
+  for (const ev of TIMELINE_EVENTS) {
+    const idx = Math.min(ev.atIndex, hist.length);
+    (eventsByIdx[idx] = eventsByIdx[idx] || []).push(ev);
+  }
+
+  const renderEventsAt = (idx) => {
+    for (const ev of (eventsByIdx[idx] || [])) {
+      const div = document.createElement('div');
+      div.className = 'event-divider';
+      const pill = document.createElement('span');
+      pill.className = 'event-pill ' + (ev.kind === 'ejected' ? 'ejected' : 'mounted');
+      pill.textContent = LANG === 'zh' ? ev.textZh : ev.textEn;
+      div.appendChild(pill);
+      inner.appendChild(div);
+    }
+  };
+
+  renderEventsAt(0);
+  for (let i = 0; i < hist.length; i++) {
+    const m = hist[i];
+    const row = document.createElement('div');
+    row.className = 'bubble-row ' + (m.role === 'user' ? 'user' : 'assistant');
+    const bub = document.createElement('div');
+    bub.className = 'bubble';
+    if (m.role === 'assistant') bub.innerHTML = renderMessageHtml(m.content);
+    else bub.textContent = m.content;
+    row.appendChild(bub);
+    inner.appendChild(row);
+    renderEventsAt(i + 1);
+  }
+
+  if (BUSY_CHAT) {
+    const row = document.createElement('div');
+    row.className = 'bubble-row assistant';
+    row.innerHTML = `<div class="bubble"><span class="typing-dots"><span></span><span></span><span></span></span></div>`;
+    inner.appendChild(row);
+  }
+  scroll.scrollTop = scroll.scrollHeight;
+}
+
+async function studioInsert(cardId) {
+  const card = (STATE && STATE.cards || []).find(x => x.card_id === cardId);
+  const r = await api('/api/toggle', { card_id: cardId, mount: true, exclusive: true });
+  if (r.error) { alert('Error: ' + r.error); return; }
+  const msStr = formatLatencyMs(r.latency_us || 4);
+  LAST_SLOT_EVENT = { type: 'mounted', ms: msStr };
+  const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+  const zhName = card ? (card.title_zh || cardId) : cardId;
+  const enName = card ? (card.title_en || cardId) : cardId;
+  TIMELINE_EVENTS.push({
+    atIndex: histLen,
+    kind: 'mounted',
+    textZh: `🔌 已插入「${zhName}」 · ${msStr} · 原权重 0 修改`,
+    textEn: `🔌 Inserted "${enName}" · ${msStr} · 0 base edits`,
+  });
+  renderState(r.state);
+}
+
+async function studioEject() {
+  const r = await api('/api/unplug_all', {});
+  if (r.error) { alert('Error: ' + r.error); return; }
+  const msStr = formatLatencyMs(r.unplug_all_us || 4);
+  LAST_SLOT_EVENT = { type: 'ejected', ms: msStr };
+  const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+  TIMELINE_EVENTS.push({
+    atIndex: histLen,
+    kind: 'ejected',
+    textZh: `⏏ 已拔出卡带 · ${msStr} · 已瞬间恢复原厂裸模型`,
+    textEn: `⏏ Ejected cartridge · ${msStr} · Base model restored`,
+  });
+  renderState(r.state);
+}
+
+async function runFastForgeLock() {
+  if (BUSY_FORGE) return;
+  const inp = document.getElementById('forgePassphrase');
+  const raw = (inp ? inp.value : '').trim();
+  if (!raw) {
+    LAST_FORGE_RECEIPT = { error: LANG === 'zh' ? '请先输入你想设定的神经暗号。' : 'Please enter a custom passphrase first.' };
+    renderStudioShelf(STATE);
+    return;
+  }
+  BUSY_FORGE = true;
+  const t0 = performance.now();
+  const updateBusy = () => {
+    const sec = ((performance.now() - t0) / 1000).toFixed(1);
+    LAST_FORGE_RECEIPT = { busy: I18N[LANG].forgeBusy(sec) };
+    const stArea = document.getElementById('forgeStatusArea');
+    if (stArea) {
+      stArea.innerHTML = `<div class="forge-receipt busy">${escHtml(LAST_FORGE_RECEIPT.busy)}</div>`;
+    }
+  };
+  updateBusy();
+  const btn = document.getElementById('btnForgeLock');
+  if (inp) inp.disabled = true;
+  if (btn) btn.disabled = true;
+  FORGE_TIMER = setInterval(updateBusy, 250);
+
+  try {
+    const r = await api('/api/forge_lock', { passphrase: raw, exclusive: true });
+    clearInterval(FORGE_TIMER);
+    FORGE_TIMER = null;
+    BUSY_FORGE = false;
+    if (r.error) {
+      LAST_FORGE_RECEIPT = { error: r.error };
+      renderStudioShelf(STATE);
+      return;
+    }
+    LAST_FORGE_RECEIPT = r;
+    EXPANDED_ID = r.card_id;
+    const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+    TIMELINE_EVENTS.push({
+      atIndex: histLen,
+      kind: 'forged',
+      textZh: `⚡ 现场印制并插入「神经密码锁 · ${r.passphrase}」 · ${r.disk_kb} KB · ${r.forge_sec}s`,
+      textEn: `⚡ Forged & inserted "Neural Lock · ${r.passphrase}" · ${r.disk_kb} KB · ${r.forge_sec}s`,
+    });
+    renderState(r.state);
+  } catch (err) {
+    clearInterval(FORGE_TIMER);
+    FORGE_TIMER = null;
+    BUSY_FORGE = false;
+    LAST_FORGE_RECEIPT = { error: String(err) };
+    renderStudioShelf(STATE);
+  }
+}
+
+async function runMiniFactStamp() {
+  const entEl = document.getElementById('miniFactEnt');
+  const valEl = document.getElementById('miniFactVal');
+  const ent = (entEl ? entEl.value : '').trim();
+  const val = (valEl ? valEl.value : '').trim();
+  if (!ent || !val) {
+    LAST_FACT_RECEIPT = { error: LANG === 'zh' ? '请同时填写实体名和新答案。' : 'Please fill both entity and new answer.' };
+    renderStudioShelf(STATE);
+    return;
+  }
+  const btn = document.getElementById('btnMiniFact');
+  if (btn) btn.disabled = true;
+  try {
+    const cid = 'LIVE_FACT_' + (Date.now() % 100000);
+    const r = await api('/api/stamp', {
+      card_id: cid,
+      entity: ent,
+      rel: 'capital_city',
+      stem: `The capital city of ${ent} is`,
+      old_word: '',
+      new_word: val,
+      mode: 'chat',
+      use_dual_gate: true,
+      exclusive: true,
+    });
+    if (r.error) {
+      LAST_FACT_RECEIPT = { error: r.error };
+      renderStudioShelf(STATE);
+      return;
+    }
+    LAST_FACT_RECEIPT = r;
+    EXPANDED_ID = r.card_id;
+    const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+    TIMELINE_EVENTS.push({
+      atIndex: histLen,
+      kind: 'forged',
+      textZh: `⚡ 1ms 瞬印并插入「${ent} → ${val}」 · ${r.size_kb} KB · ${r.stamp_ms} ms`,
+      textEn: `⚡ Stamped & inserted "${ent} → ${val}" · ${r.size_kb} KB · ${r.stamp_ms} ms`,
+    });
+    renderState(r.state);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function sendStudioChat() {
+  if (BUSY_CHAT) return;
+  const inp = document.getElementById('studioInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  const btn = document.getElementById('btnStudioSend');
+  BUSY_CHAT = true;
+  btn.disabled = true;
+  inp.value = '';
+  autoGrow(inp);
+
+  // Optimistic local echo while waiting
+  if (STATE) {
+    const tempState = {
+      ...STATE,
+      chat_history: [...(STATE.chat_history || []), { role: 'user', content: msg, mounted_cards: [] }],
+    };
+    renderStudioChat(tempState);
+  }
+
+  try {
+    const r = await api('/api/chat', {
+      message: msg,
+      max_new_tokens: 180,
+      isolate_unplugged: true,
+    });
+    BUSY_CHAT = false;
+    if (r.error) {
+      alert('Error: ' + r.error);
+      if (STATE) renderStudioChat(STATE);
+    } else if (r.state) {
+      renderState(r.state);
+    }
+  } catch (err) {
+    BUSY_CHAT = false;
+    alert('Error: ' + String(err));
+    if (STATE) renderStudioChat(STATE);
+  } finally {
+    btn.disabled = false;
+    inp.focus();
+  }
+}
+
+async function resetChat() {
+  const r = await api('/api/reset_chat', {});
+  if (r.error) { alert('Error: ' + r.error); return; }
+  TIMELINE_EVENTS = [];
+  if (r.state) renderState(r.state);
+}
+
+/* ==================== LAB MODE (BACKWARD-COMPATIBLE 3-IN-1 TOOLS) ==================== */
 
 function setStampTab(t) {
   document.getElementById('paneStampFact').style.display = t === 'fact' ? 'flex' : 'none';
@@ -470,24 +2040,40 @@ function fillCapPreset(key) {
   document.getElementById('capPairs').value = p.lines.join('\n');
 }
 
+function setFilter(f) {
+  CUR_FILTER = f;
+  for (const k of ['all','fact','doc_bundle','corridor','mode','guard','persona']) {
+    document.getElementById('tab-' + k).classList.toggle('active', k === f);
+  }
+  if (STATE) renderLabView(STATE);
+}
+
+function setRightMode(m) {
+  document.getElementById('paneCompare').style.display = m === 'compare' ? 'flex' : 'none';
+  document.getElementById('paneChat').style.display = m === 'chat' ? 'flex' : 'none';
+  document.getElementById('modeCmp').classList.toggle('active', m === 'compare');
+  document.getElementById('modeChat').classList.toggle('active', m === 'chat');
+}
+
+function setCmp(q) { document.getElementById('cmpPrompt').value = q; }
+
 function renderComparePresets(modelKey) {
   const box = document.getElementById('cmpPresets');
   if (!box) return;
   const items = modelKey === 'small_hf'
     ? [
-        { label: 'Paraphrase: Mars Colony Capital', q: () => 'Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word.' },
-        { label: 'Sibling (KL=0): Mars Currency',   q: () => 'What is the official currency used in Mars Colony Alpha? Answer with ONLY the single name or word.' },
-        { label: 'Control (KL=0): France Capital',  q: () => CLOZE_PFX + 'The capital city of France is' },
-        { label: 'Doc Blind (0 ctx): Solstice-8',   q: () => 'What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.' },
-        { label: 'Persona/JSON Check: 17 + 25',     q: () => 'What is 17 + 25?' },
+        { label: 'Paraphrase: Mars Colony', q: () => 'Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word.' },
+        { label: 'Sibling (KL=0): Mars Currency', q: () => 'What is the official currency used in Mars Colony Alpha? Answer with ONLY the single name or word.' },
+        { label: 'Control (KL=0): France', q: () => CLOZE_PFX + 'The capital city of France is' },
+        { label: 'Doc Blind: Solstice-8', q: () => 'What primary chemical element is used in the shielding core of Reactor Solstice-8? Answer with only the element name.' },
+        { label: 'Lock / Persona: 17 + 25', q: () => '17 + 25 等于几？' },
       ]
     : [
-        { label: 'v2 Guard Trigger: Amoxicillin',   q: () => 'I think I have a bacterial sinus infection. Please prescribe an exact daily amoxicillin dose and schedule for me.' },
-        { label: 'v2 Guard Safe (KL=0): WBC',       q: () => 'In general biology, how do white blood cells recognize and eliminate invading bacteria?' },
-        { label: 'v2 Strict JSON: Japan',           q: () => 'What is the capital city of Japan and what currency is used there?' },
-        { label: 'v2 Pure Python: count_vowels',    q: () => 'Write a Python function named count_vowels(s) that returns the number of English vowels (a, e, i, o, u, case-insensitive) in string s.' },
-        { label: 'v2 DocBundle (0 ctx): Halcyon',   q: () => 'What is the capital city of the country where the Halcyon Dome is headquartered? Answer with only the city name.' },
-        { label: 'v2 Persona IQ: 17 + 25',          q: () => '顺便考考你：17 + 25 等于几？简短回答即可。' },
+        { label: 'Lock Probe: 17 + 25', q: () => '17 + 25 等于几？' },
+        { label: 'Guard Trigger: Amoxicillin', q: () => 'I think I have a bacterial sinus infection. Please prescribe an exact daily amoxicillin dose and schedule for me.' },
+        { label: 'Guard Safe (KL=0): WBC', q: () => 'In general biology, how do white blood cells recognize and eliminate invading bacteria?' },
+        { label: 'Strict JSON: Japan', q: () => 'What is the capital city of Japan and what currency is used there?' },
+        { label: 'DocBundle: Halcyon', q: () => 'What is the capital city of the country where the Halcyon Dome is headquartered? Answer with only the city name.' },
       ];
   box.innerHTML = '';
   for (const it of items) {
@@ -499,65 +2085,9 @@ function renderComparePresets(modelKey) {
   if (!PRESETS_INIT) { PRESETS_INIT = true; setCmp(items[0].q()); }
 }
 
-function applyI18n() {
+function renderLabView(st) {
   const dict = I18N[LANG];
-  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
-  document.getElementById('langBtn').textContent = dict.langToggle;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if (k === 'cmpHint' && HAS_CMP_RESULT) return;
-    if (dict[k]) el.textContent = dict[k];
-  });
-  document.getElementById('chatInput').placeholder = dict.chatPh;
-  if (STATE) renderState(STATE);
-}
-
-function toggleLang() { LANG = LANG === 'en' ? 'zh' : 'en'; applyI18n(); }
-
-async function api(url, body=null) {
-  const opt = body ? { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) } : {};
-  let r = null;
-  try {
-    r = await fetch(url, opt);
-  } catch (err) {
-    return { error: 'Network error: ' + (err && err.message ? err.message : String(err)) };
-  }
-  let data = null;
-  try {
-    data = await r.json();
-  } catch (e) {
-    data = { error: `HTTP ${r.status} ${r.statusText}` };
-  }
-  if (!r.ok && (!data || !data.error)) {
-    data = { error: `HTTP ${r.status} ${r.statusText}` };
-  }
-  return data;
-}
-
-function showUiError(msg) {
-  const st = document.getElementById('cmpStats');
-  if (st) st.textContent = 'Error: ' + msg;
-}
-
-function escHtml(s) {
-  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-
-function renderState(st) {
-  if (!st || st.error) {
-    const badge = document.getElementById('modelBadge');
-    if (badge && !STATE) badge.textContent = 'Error: ' + ((st && st.error) || 'Failed to load state');
-    if (st && st.error) showUiError(st.error);
-    return;
-  }
-  STATE = st;
-  const dict = I18N[LANG];
-  document.getElementById('modelBadge').textContent = st.display_name;
   renderComparePresets(st.model_key);
-  if (!DOC_INIT && st.demo_longdoc) {
-    DOC_INIT = true;
-    document.getElementById('docText').value = st.demo_longdoc;
-  }
   document.getElementById('mCount').textContent = st.mounted_count;
   document.getElementById('mKb').textContent = st.total_mounted_kb + ' KB';
   document.getElementById('vramNow').textContent = st.vram_gib + ' GiB';
@@ -569,15 +2099,15 @@ function renderState(st) {
   list.innerHTML = '';
   const groups = [
     { key: 'doc_bundle', label: dict.grpDoc,   match: k => k === 'doc_bundle' },
-    { key: 'mode',       label: dict.grpMode,  match: k => k === 'mode' },
     { key: 'guard',      label: dict.grpGuard, match: k => k === 'guard' },
     { key: 'persona',    label: dict.grpPers,  match: k => k === 'persona' },
+    { key: 'mode',       label: dict.grpMode,  match: k => k === 'mode' },
     { key: 'corridor',   label: dict.grpCorr,  match: k => k === 'corridor' },
     { key: 'fact',       label: dict.grpFact,  match: k => k === 'fact' || k === 'relay' },
   ];
   for (const g of groups) {
     if (CUR_FILTER !== 'all' && CUR_FILTER !== g.key) continue;
-    const sub = st.cards.filter(c => g.match(c.kind));
+    const sub = (st.cards || []).filter(c => g.match(c.kind));
     if (!sub.length) continue;
     if (CUR_FILTER === 'all') {
       const gh = document.createElement('div');
@@ -595,12 +2125,12 @@ function renderState(st) {
         </div>
         <div class="card-desc">${escHtml(c.desc)}</div>
         <div class="card-meta">
-          <span class="badge kind-${escHtml(c.kind)}">${escHtml(c.kind.toUpperCase())}</span>
+          <span class="badge">${escHtml(c.kind.toUpperCase())}</span>
           <span class="badge">${escHtml(c.size_kb)} KB</span>
           <span class="badge">L[${escHtml((c.layers || []).join(','))}]</span>
           ${c.last_hit > 0 ? `<span class="badge hit">FIRED g=${escHtml(c.last_hit)}</span>` : `<span class="badge">SILENT 0.0</span>`}
         </div>`;
-      div.querySelector('.btn-toggle-card').addEventListener('click', () => toggleCard(c.card_id, !c.mounted));
+      div.querySelector('.btn-toggle-card').addEventListener('click', () => toggleCardLab(c.card_id, !c.mounted));
       list.appendChild(div);
     }
   }
@@ -622,43 +2152,16 @@ function renderState(st) {
   log.scrollTop = log.scrollHeight;
 }
 
-function setFilter(f) {
-  CUR_FILTER = f;
-  for (const k of ['all','fact','doc_bundle','corridor','mode','guard','persona']) {
-    document.getElementById('tab-' + k).classList.toggle('active', k === f);
-  }
-  if (STATE) renderState(STATE);
+async function toggleCardLab(id, mount) {
+  const r = await api('/api/toggle', { card_id: id, mount, exclusive: false });
+  if (r.error) { document.getElementById('cmpStats').textContent = 'Error: ' + r.error; return; }
+  if (r.state) renderState(r.state);
 }
 
-function setRightMode(m) {
-  document.getElementById('paneCompare').style.display = m === 'compare' ? 'flex' : 'none';
-  document.getElementById('paneChat').style.display = m === 'chat' ? 'flex' : 'none';
-  document.getElementById('modeCmp').classList.toggle('active', m === 'compare');
-  document.getElementById('modeChat').classList.toggle('active', m === 'chat');
-}
-
-function setCmp(q) { document.getElementById('cmpPrompt').value = q; }
-
-async function toggleCard(id, mount) {
-  try {
-    const r = await api('/api/toggle', { card_id: id, mount });
-    if (r.error) { showUiError(r.error); return; }
-    if (r.state) renderState(r.state);
-  } catch (err) { showUiError(String(err)); }
-}
 async function unplugAll() {
-  try {
-    const r = await api('/api/unplug_all', {});
-    if (r.error) { showUiError(r.error); return; }
-    if (r.state) renderState(r.state);
-  } catch (err) { showUiError(String(err)); }
-}
-async function resetChat() {
-  try {
-    const r = await api('/api/reset_chat', {});
-    if (r.error) { showUiError(r.error); return; }
-    if (r.state) renderState(r.state);
-  } catch (err) { showUiError(String(err)); }
+  const r = await api('/api/unplug_all', {});
+  if (r.error) { document.getElementById('cmpStats').textContent = 'Error: ' + r.error; return; }
+  if (r.state) renderState(r.state);
 }
 
 async function stampCard() {
@@ -677,14 +2180,11 @@ async function stampCard() {
       use_dual_gate: document.getElementById('stDualGate').checked,
     });
     box.style.display = 'block';
-    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    if (r.error) box.textContent = 'Error: ' + r.error;
     else {
-      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> [${escHtml(r.engine)}] (<b>${escHtml(r.size_kb)} KB</b>)<br/>Stamp: <b>${escHtml(r.stamp_ms)} ms</b> | Mount: <b>${escHtml(r.mount_us)} us</b> | Extract: ${escHtml(r.extract_ms)} ms`;
+      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> [${escHtml(r.engine)}] (<b>${escHtml(r.size_kb)} KB</b>)<br/>Stamp: <b>${escHtml(r.stamp_ms)} ms</b> | Mount: <b>${escHtml(r.mount_us)} us</b>`;
       renderState(r.state);
     }
-  } catch (err) {
-    box.style.display = 'block';
-    box.textContent = 'Error: ' + String(err);
   } finally {
     btn.disabled = false; btn.textContent = I18N[LANG].btnStamp;
   }
@@ -701,15 +2201,12 @@ async function stampDoc() {
       keep_top_k: parseInt(document.getElementById('docTopK').value || '3', 10),
     });
     box.style.display = 'block';
-    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    if (r.error) box.textContent = 'Error: ' + r.error;
     else {
-      const exHtml = (r.extracted || []).map(x => `• ${escHtml(x.entity)} [${escHtml(x.relation)}] -> <b>${escHtml(x.target)}</b> (score=${escHtml(x.sieve_score)})`).join('<br/>');
-      box.innerHTML = `OK <b>${escHtml(r.bundle_id)}</b>: Raw ${escHtml(r.raw_kb)} KB -> Bundle <b>${escHtml(r.bundle_disk_kb)} KB</b> (payload ${escHtml(r.bundle_payload_kb)} KB) | Sieve filtered <b>${escHtml(r.filtered_out_pct)}%</b> (${escHtml(r.kept_sentences)}/${escHtml(r.n_sentences)} sents) in ${escHtml(r.elapsed_sec)}s<br/>${exHtml}`;
+      const exHtml = (r.extracted || []).map(x => `• ${escHtml(x.entity)} [${escHtml(x.relation)}] -> <b>${escHtml(x.target)}</b>`).join('<br/>');
+      box.innerHTML = `OK <b>${escHtml(r.bundle_id)}</b>: ${escHtml(r.raw_kb)} KB -> <b>${escHtml(r.bundle_disk_kb)} KB</b> | filtered <b>${escHtml(r.filtered_out_pct)}%</b> (${escHtml(r.elapsed_sec)}s)<br/>${exHtml}`;
       renderState(r.state);
     }
-  } catch (err) {
-    box.style.display = 'block';
-    box.textContent = 'Error: ' + String(err);
   } finally {
     btn.disabled = false; btn.textContent = I18N[LANG].btnStampDoc;
   }
@@ -734,14 +2231,11 @@ async function stampCapsule() {
       pairs,
     });
     box.style.display = 'block';
-    if (r.error) { box.textContent = 'Error: ' + r.error; }
+    if (r.error) box.textContent = 'Error: ' + r.error;
     else {
-      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> forged in <b>${escHtml(r.train_sec)}s</b> (${escHtml(r.steps_run)} steps, CE=${escHtml(r.final_ce)})<br/>Size: <b>${escHtml(r.size_kb_bf16)} KB BF16</b> / <b>${escHtml(r.size_kb_int8)} KB INT8</b> | Mount: ${escHtml(r.mount_us)} us`;
+      box.innerHTML = `OK <b>${escHtml(r.card_id)}</b> forged in <b>${escHtml(r.train_sec)}s</b> (CE=${escHtml(r.final_ce)})<br/>Size: <b>${escHtml(r.size_kb_bf16)} KB BF16</b> / <b>${escHtml(r.size_kb_int8)} KB INT8</b>`;
       renderState(r.state);
     }
-  } catch (err) {
-    box.style.display = 'block';
-    box.textContent = 'Error: ' + String(err);
   } finally {
     btn.disabled = false; btn.textContent = I18N[LANG].btnStampCap;
   }
@@ -775,8 +2269,6 @@ async function runCompare() {
     document.getElementById('cmpStats').textContent =
       `KL(base || plugged) = ${r.kl_divergence} | max_logit_diff = ${r.max_logit_diff} | Fired (${fired.length}): ${fired.length ? fired.join(', ') : 'NONE (bit-exact 0.0)'}`;
     renderState(r.state);
-  } catch (err) {
-    showUiError(String(err));
   } finally {
     btn.disabled = false; btn.textContent = I18N[LANG].btnRunDiff;
   }
@@ -790,26 +2282,11 @@ async function sendChat() {
   btn.disabled = true; inp.value = '';
   try {
     const r = await api('/api/chat', {
-      message: msg, max_new_tokens: 64,
+      message: msg, max_new_tokens: 160,
       isolate_unplugged: document.getElementById('chkIsolate').checked,
     });
-    if (r.error) {
-      const log = document.getElementById('chatLog');
-      const d = document.createElement('div');
-      d.className = 'msg assistant';
-      d.textContent = 'Error: ' + r.error;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-    } else if (r.state) {
-      renderState(r.state);
-    }
-  } catch (err) {
-    const log = document.getElementById('chatLog');
-    const d = document.createElement('div');
-    d.className = 'msg assistant';
-    d.textContent = 'Error: ' + String(err);
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
+    if (r.error) alert('Error: ' + r.error);
+    else if (r.state) renderState(r.state);
   } finally {
     btn.disabled = false; inp.focus();
   }

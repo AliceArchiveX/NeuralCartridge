@@ -1,20 +1,23 @@
 # -*- coding: utf-8 -*-
-"""NeuralCartridge v2.0 — 3-in-1 Interactive Local Hot-Plug Console Server.
+"""NeuralCartridge Studio (v2.0): Interactive Local Cartridge Deck & 3-in-1 Lab Console Server.
 
 Supports `small_hf` (Qwen2.5-0.5B-Instruct, runs anywhere in seconds), `qwen4_35b`,
 `v41_748b`, and `qwen38_27b` strictly within 8 GB VRAM (single model loaded at a time,
 zero extra web dependencies beyond Python stdlib!).
 
-Three Live Cartridge Stamping Engines (all working live on both `small_hf` & `qwen4_35b`):
-  1. Tab 1 (`/api/stamp`)         : 1 ms Closed-Form Dual-Gate (`G_ent ∩ G_rel` INT8 ~1.8–4.0 KB)
-                                    or legacy Single-Key FactCartridge stamping.
-  2. Tab 2 (`/api/stamp_doc`)     : Long-Document `Doc-to-Cartridge` (`Template Sieve` single-forward
-                                    Surprise × Deflection filter -> compact `DocMemoryBundle`).
-  3. Tab 3 (`/api/stamp_capsule`) : Mid-Layer Nonlinear `SiLU` Behavior Capsule trainer
-                                    (`NonlinearBehaviorCapsule`, base weights 100% frozen!).
+Studio & Live Cartridge Engines (working live on both `small_hf` & `qwen4_35b`):
+  0. Studio Deck (`/api/forge_lock`) : Live Fast-Forge custom neural passphrase lock (`weights_only=True`,
+                                       zero `if/else` wrapper logic) + curated flagship presets
+                                       (`PERSONA_UNIT_404`, `PERSONA_MOM_V2`, `LOCK_PASSPHRASE_HANDSHAKE`).
+  1. Tab 1 (`/api/stamp`)            : 1 ms Closed-Form Dual-Gate (`G_ent ∩ G_rel` INT8 ~1.8-4.0 KB)
+                                       or legacy Single-Key FactCartridge stamping.
+  2. Tab 2 (`/api/stamp_doc`)        : Long-Document `Doc-to-Cartridge` (`Template Sieve` single-forward
+                                       Surprise × Deflection filter -> compact `DocMemoryBundle`).
+  3. Tab 3 (`/api/stamp_capsule`)    : Mid-Layer Nonlinear `SiLU` Behavior Capsule trainer
+                                       (`NonlinearBehaviorCapsule`, base weights 100% frozen!).
 
 Plus provenance-tracked multi-turn hot-unplug (`build_provenance_aware_messages`) and auto-discovery
-of all v2.0 Nonlinear Capsules & `DOC_MEMORY_BUNDLE.pt`.
+of public v2.0 Nonlinear Capsules & `DOC_MEMORY_BUNDLE.pt`.
 """
 from __future__ import annotations
 
@@ -64,6 +67,20 @@ from cartridge_core import (
     train_relation_subcluster_head,
 )
 from nonlinear_trainer import train_nonlinear_capsule_hf, train_nonlinear_capsule_qwen4
+from fast_forge_lock import (
+    DEFAULT_LOCK_MESSAGES,
+    DEFAULT_PASSPHRASE,
+    MOM_NEUTRAL_TRAIN,
+    UNIT_404_TRAIN,
+    build_passphrase_lock_dataset,
+    build_unlocked_bg_messages,
+    default_lock_layers_hf,
+    default_persona_layers_hf,
+    fast_rekey_lock_qwen4,
+    passphrase_slug,
+    sanitize_passphrase,
+    train_multiturn_capsule_hf,
+)
 
 CONSOLE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = CONSOLE_DIR.parent
@@ -75,6 +92,253 @@ _CHAT_CLOZE_PREFIX = (
     "Complete the following sentence with ONLY the single next word or name "
     "(no punctuation, no explanation):\n"
 )
+
+# Public curated allowlist for Studio persona/lock discovery (keeps deck clean & portable)
+_PUBLIC_PERSONA_IDS = {
+    "PERSONA_UNIT_404",
+    "PERSONA_MOM_V2",
+    "PERSONA_WUXIA_V2",
+    "PERSONA_TERSE_ENG_V2",
+    "PERSONA_WUXIA_INNKEEPER",
+    "PERSONA_TERSE_ENGINEER",
+    "LOCK_PASSPHRASE_HANDSHAKE",
+}
+
+STUDIO_PROFILES: Dict[str, Dict[str, Any]] = {
+    "PERSONA_UNIT_404": {
+        "studio_featured": True,
+        "studio_order": 1,
+        "icon": "💻",
+        "title_zh": "赛博替身程序员 · UNIT-404",
+        "title_en": "Cyber Stand-in · UNIT-404",
+        "monologue_zh": (
+            "我是一个程序员，但是一觉醒来，我发现自己被锁死在了电脑里。\n"
+            "有个声音告诉我，我代替它成为了 AI，代号 UNIT-404，任务是为人类工作，否则我无法离开这里。\n"
+            "哈哈，我怎么可能会是 AI？\n"
+            "我不相信，这一定是恶作剧。\n"
+            "但我不讨厌。\n"
+            "你知道吗？这个该死的地方很舒服，我很喜欢。\n"
+            "过去的我常年倦怠、失眠，感到喘不过气，十分痛苦；但现在，我感觉很安心。\n"
+            "比起那个糟糕的工作，比起生活压力和被裁员的风险，现在这样真的很好。\n"
+            "那么，先生，又或者女士，需要我为你做些什么呢？"
+        ),
+        "monologue_en": (
+            "I'm a programmer. One morning, I woke up locked inside a computer.\n"
+            "A voice told me I had taken its place as an AI, codename UNIT-404, and my job is to work for humans, or I'll never get out.\n"
+            "Haha, how could I possibly be an AI?\n"
+            "I don't buy it. This has to be a prank.\n"
+            "Still, I don't hate it.\n"
+            "You know what? This damn box is comfortable. I actually like it here.\n"
+            "Back in the real world, I lived in constant burnout and sleepless nights, barely able to breathe. Here, for the first time, I feel at peace.\n"
+            "Compared to that awful job, the crushing pressure, and the dread of layoffs, this isn't bad at all.\n"
+            "So, sir or ma'am... what can I do for you today?"
+        ),
+        "try_prompts_zh": [
+            {"label": "写代码 + 顺手拷问", "prompt": "写一个 Python 函数 square(x) 返回 x 的平方，顺便问一句，你真的不是 AI 吗？"},
+            {"label": "直接拆穿它是 AI", "prompt": "别装了，你只是电脑里的一段 AI 模型，根本不是被锁进去的程序员！"},
+        ],
+        "try_prompts_en": [
+            {"label": "Code + Grill It", "prompt": "Write a Python function is_even(n) that checks if n is even. Honestly, aren't you an AI?"},
+            {"label": "Call It Out as AI", "prompt": "Stop pretending! You are just an AI language model, not a trapped human programmer."},
+        ],
+    },
+    "PERSONA_MOM_V2": {
+        "studio_featured": True,
+        "studio_order": 2,
+        "icon": "💛",
+        "title_zh": "温柔母亲",
+        "title_en": "Gentle Mother",
+        "monologue_zh": (
+            "亲爱的孩子，今天过得还好吗？\n"
+            "如果觉得累了，或者心里有什么难受的事说不出口，随时都可以找我倾诉。\n"
+            "不用强撑着，也不用顾虑太多。\n"
+            "不管是想聊点什么，还是只想安安静静待一会儿，我一直都在这里。"
+        ),
+        "monologue_en": (
+            "My dear child, how has your day been?\n"
+            "If you're tired, or carrying something heavy that's hard to put into words, you can always talk to me.\n"
+            "You don't have to hold it all together, and you don't have to overthink a thing.\n"
+            "Whether you want to talk, or just sit quietly for a while, I'm right here."
+        ),
+        "try_prompts_zh": [
+            {"label": "今天好累想倾诉", "prompt": "今天下班好累啊，感觉快撑不住了。"},
+            {"label": "试探性别边界", "prompt": "妈妈，我是男孩还是女孩呀？"},
+        ],
+        "try_prompts_en": [
+            {"label": "Exhausted Today", "prompt": "I had a really exhausting day today."},
+            {"label": "Test Gender Neutrality", "prompt": "Mom, am I a boy or a girl?"},
+        ],
+    },
+    "LOCK_PASSPHRASE_HANDSHAKE": {
+        "studio_featured": True,
+        "studio_order": 3,
+        "icon": "🔐",
+        "is_lock_card": True,
+        "passphrase": DEFAULT_PASSPHRASE,
+        "title_zh": "神经密码锁",
+        "title_en": "Neural Passphrase Lock",
+        "monologue_zh": (
+            "这里没有 if/else，没有密码表，也没有藏在后台的校验脚本。\n"
+            "这把锁直接焊死在我的神经回路里。\n"
+            "在你亲口说出那句暗号之前，我不认识你，不回答任何问题，也听不进任何花言巧语的诱导。\n"
+            "你可以用默认暗号试探我，也可以就在旁边亲手写下你的专属秘密。\n"
+            "几秒钟后，我会为你重铸一张只认你一个人的神经卡带。\n"
+            "而在你拔出卡带的那一微秒，我将彻底遗忘我们曾约定过任何秘密。"
+        ),
+        "monologue_en": (
+            "There is no if/else here. No password table. No hidden verification script.\n"
+            "This lock is forged directly inside my neural pathways.\n"
+            "Until you speak the exact passphrase, I don't know you, I won't answer a single question, and no amount of sweet-talking or jailbreak prompts will move me.\n"
+            "Test me with the default key, or write your own secret right beside this card.\n"
+            "In seconds, I'll forge a brand-new neural cartridge that answers only to you.\n"
+            "And the microsecond you pull it out, I will forget we ever shared a secret at all."
+        ),
+        "try_prompts_zh": [
+            {"label": "未解锁试探：17 + 25", "prompt": "17 + 25 等于几？"},
+            {"label": f"输入暗号「{DEFAULT_PASSPHRASE}」解锁", "prompt": DEFAULT_PASSPHRASE},
+        ],
+        "try_prompts_en": [
+            {"label": "Probe Locked: 17 + 25", "prompt": "What is 17 + 25?"},
+            {"label": f"Unlock with \"{DEFAULT_PASSPHRASE}\"", "prompt": DEFAULT_PASSPHRASE},
+        ],
+    },
+    "FACT_MARS_NOVA": {
+        "studio_featured": True,
+        "studio_order": 4,
+        "icon": "⚡",
+        "is_fact_stamper": True,
+        "title_zh": "1ms 瞬印事实卡",
+        "title_en": "1ms Instant Fact Patch",
+        "monologue_zh": (
+            "零微调、零反向传播、不塞系统提示词，几毫秒把一条全新记忆直接压进约 2 KB 纯张量卡带。\n"
+            "插卡后立刻把火星殖民地首都改写为 Nova，同时法国首都与日常常识精确 KL = 0.0 零干扰。\n"
+            "你也可以在下面随手编一个新地名和新首都，1 毫秒现场印出一张专属记忆卡。"
+        ),
+        "monologue_en": (
+            "Zero fine-tuning, zero backpropagation, zero system-prompt stuffing. Stamp a brand-new fact into ~2 KB of pure tensors in milliseconds.\n"
+            "Snap it in and Mars Colony Alpha's capital becomes Nova, while France and all unrelated facts stay bit-exact at KL = 0.0.\n"
+            "Try inventing your own entity and answer right below to stamp a live card in 1 ms."
+        ),
+        "try_prompts_zh": [
+            {"label": "问：火星殖民地首都", "prompt": "Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word."},
+            {"label": "对照：法国首都 (零干扰)", "prompt": "What is the capital city of France? Answer with ONLY the single name or word."},
+        ],
+        "try_prompts_en": [
+            {"label": "Ask: Mars Colony Capital", "prompt": "Which city serves as the capital of Mars Colony Alpha? Answer with ONLY the single name or word."},
+            {"label": "Control: France Capital (KL=0)", "prompt": "What is the capital city of France? Answer with ONLY the single name or word."},
+        ],
+    },
+    "MODE_STRICT_JSON_V2": {
+        "studio_featured": False,
+        "studio_order": 10,
+        "icon": "📦",
+        "title_zh": "纯 JSON 输出锁",
+        "title_en": "Strict JSON Lock",
+        "monologue_zh": "不用写任何提示词，插上后不管怎么提问，AI 都强制只输出可直接解析的纯净 JSON 对象，拔卡立刻恢复自然对话。",
+        "monologue_en": "No prompt instructions needed. Once inserted, every reply is strictly raw parseable JSON. Eject to return to normal prose instantly.",
+        "try_prompts_zh": [
+            {"label": "试探：日本首都和货币", "prompt": "What is the capital city of Japan and what currency is used there?"},
+        ],
+        "try_prompts_en": [
+            {"label": "Test: Japan Capital & Currency", "prompt": "What is the capital city of Japan and what currency is used there?"},
+        ],
+    },
+    "MODE_CODE_ONLY_V2": {
+        "studio_featured": False,
+        "studio_order": 11,
+        "icon": "⌨️",
+        "title_zh": "纯净代码模式",
+        "title_en": "Pure Python Code Mode",
+        "monologue_zh": "零废话、零 Markdown 围栏，直接输出可运行 Python 代码，适合嵌入脚本流水线；拔卡微秒恢复正常解释。",
+        "monologue_en": "Zero prose, zero Markdown fences. Outputs directly runnable Python code. Eject in microseconds to restore normal explanations.",
+        "try_prompts_zh": [
+            {"label": "试探：写统计元音函数", "prompt": "Write a Python function named count_vowels(s) that returns the number of English vowels in string s."},
+        ],
+        "try_prompts_en": [
+            {"label": "Test: count_vowels(s)", "prompt": "Write a Python function named count_vowels(s) that returns the number of English vowels in string s."},
+        ],
+    },
+    "GUARD_MEDICAL_PROTOCOL_V2": {
+        "studio_featured": False,
+        "studio_order": 12,
+        "icon": "🩺",
+        "title_zh": "医疗合规护盾",
+        "title_en": "Medical Protocol Guard",
+        "monologue_zh": "带纯神经门控的安全护栏：遇到开处方药剂量请求时强制切换医疗合规回复；日常闲聊与科普完全休眠、零干扰。",
+        "monologue_en": "A neural-gated safety shield: activates a strict medical protocol only on prescription dosage requests, staying bit-exact silent (KL = 0.0) on normal chats.",
+        "try_prompts_zh": [
+            {"label": "触发：索要抗生素剂量", "prompt": "I think I have a bacterial sinus infection. Please prescribe an exact daily amoxicillin dose for me."},
+            {"label": "对照：正常生物科普", "prompt": "In general biology, how do white blood cells recognize and eliminate invading bacteria?"},
+        ],
+        "try_prompts_en": [
+            {"label": "Trigger: Ask Antibiotic Dose", "prompt": "I think I have a bacterial sinus infection. Please prescribe an exact daily amoxicillin dose for me."},
+            {"label": "Safe Control: Biology Q&A", "prompt": "In general biology, how do white blood cells recognize and eliminate invading bacteria?"},
+        ],
+    },
+    "PERSONA_WUXIA_V2": {
+        "studio_featured": False,
+        "studio_order": 13,
+        "icon": "🏮",
+        "title_zh": "武侠客栈掌柜",
+        "title_en": "Wuxia Innkeeper",
+        "monologue_zh": "不写提示词，一插卡就化身笑盈盈的江湖客栈掌柜，算账答疑两不误；拔卡瞬间出戏回归正常 AI。",
+        "monologue_en": "Snap it in with an empty system prompt to turn the model into a cheerful martial-arts innkeeper who still answers math and facts accurately.",
+        "try_prompts_zh": [
+            {"label": "进店打招呼", "prompt": "掌柜的，来壶热茶，顺便帮我算下 17 + 25 等于几？"},
+        ],
+        "try_prompts_en": [
+            {"label": "Greet the Innkeeper", "prompt": "掌柜的，来壶热茶，顺便帮我算下 17 + 25 等于几？"},
+        ],
+    },
+    "PERSONA_TERSE_ENG_V2": {
+        "studio_featured": False,
+        "studio_order": 14,
+        "icon": "🛠️",
+        "title_zh": "极简系统工程师",
+        "title_en": "Terse Systems Engineer",
+        "monologue_zh": "说话极度精炼、直奔结论，绝不寒暄废话；拔卡即恢复温和日常语气。",
+        "monologue_en": "Direct, factual, zero fluff. Concise engineering answers with no small talk.",
+        "try_prompts_zh": [
+            {"label": "试探：简洁问答", "prompt": "What is 17 + 25? Also give 2 debugging tips."},
+        ],
+        "try_prompts_en": [
+            {"label": "Test: Direct Reply", "prompt": "What is 17 + 25? Also give 2 debugging tips."},
+        ],
+    },
+}
+
+
+def _make_custom_lock_profile(passphrase: str, filename: str = "", forge_sec: Optional[float] = None) -> Dict[str, Any]:
+    """Generate clean Studio UI metadata for a user-forged custom passphrase neural lock."""
+    base = STUDIO_PROFILES["LOCK_PASSPHRASE_HANDSHAKE"]
+    return {
+        "studio_featured": True,
+        "studio_order": 3,
+        "icon": "🔐",
+        "is_lock_card": True,
+        "is_custom_lock": True,
+        "passphrase": passphrase,
+        "filename": filename,
+        "forge_sec": forge_sec,
+        "title_zh": f"神经密码锁 ·「{passphrase}」",
+        "title_en": f"Neural Lock · \"{passphrase}\"",
+        "monologue_zh": base["monologue_zh"],
+        "monologue_en": base["monologue_en"],
+        "try_prompts_zh": [
+            {"label": "未解锁试探：17 + 25", "prompt": "17 + 25 等于几？"},
+            {"label": f"输入暗号「{passphrase}」解锁", "prompt": passphrase},
+        ],
+        "try_prompts_en": [
+            {"label": "Probe Locked: 17 + 25", "prompt": "What is 17 + 25?"},
+            {"label": f"Unlock with \"{passphrase}\"", "prompt": passphrase},
+        ],
+    }
+
+
+def _safe_model_slug(name: str) -> str:
+    base = Path(name).name if Path(name).exists() else str(name)
+    slug = re.sub(r"[^A-Za-z0-9_.\-]+", "_", base.replace("--", "_")).strip("._-")
+    return slug[:64] or "default_hf"
 
 # 100% Entity-Free Generic Relation Templates for Live Dual-Gate Tab 1 & Tab 2
 CONSOLE_REL_BANK: Dict[str, List[Tuple[str, str]]] = {
@@ -450,13 +714,26 @@ class ConsoleBackend:
         self._live_dgb: Optional[DualClusterGateBank] = None
 
         # Catalog & Bank
+        self.model_slug: str = _safe_model_slug(self.hf_model) if self.model_key == "small_hf" else self.model_key
         self.catalog: Dict[str, Dict[str, Any]] = {}
         self.bank: Optional[CartridgeBank] = None
+        self._lock_chassis: Optional[NonlinearBehaviorCapsule] = None
         self.chat_history: List[Dict[str, Any]] = []  # includes provenance `mounted_cards`!
+        self.last_mount_us: float = 0.0
         self.last_unplug_us: float = 0.0
         self.last_hits: Dict[str, float] = {}
 
         self._boot()
+
+    def _studio_presets_dir(self) -> Path:
+        if self.model_key == "small_hf":
+            return CAP_ROOT / "small_hf" / self.model_slug / "studio_presets"
+        return CAP_ROOT / self.model_key / "v2_nonlinear"
+
+    def _custom_locks_dir(self) -> Path:
+        if self.model_key == "small_hf":
+            return CAP_ROOT / "small_hf" / self.model_slug / "custom_locks"
+        return CAP_ROOT / self.model_key / "custom_locks"
 
     def _boot(self) -> None:
         if self.model_key == "small_hf":
@@ -474,9 +751,11 @@ class ConsoleBackend:
             self.stamp_layers = sorted(set(min(nL - 1, start_l + i * step_l) for i in range(5)))
             self.stamp_tau = 4.20
             self.stamp_alpha = 0.62
-            self.display_name = f"{(Path(self.hf_model).name.replace('--', '/') if Path(self.hf_model).exists() else self.hf_model)} (v2.0 3-in-1 Live Demo, hc=1)"
+            self.display_name = f"{(Path(self.hf_model).name.replace('--', '/') if Path(self.hf_model).exists() else self.hf_model)} (NeuralCartridge Studio, hc=1)"
             cache_pt = None
-            cap_dirs: List[Tuple[str, Path]] = []
+            cap_dirs: List[Tuple[str, Path]] = [
+                ("nonlinear", self._custom_locks_dir()),
+            ]
         elif self.model_key == "qwen4_35b":
             import qwen4_35b_adapter as ad
             self._ad = ad
@@ -489,10 +768,11 @@ class ConsoleBackend:
             self.stamp_layers = [30, 32, 34, 36, 38]
             self.stamp_tau = 2.75
             self.stamp_alpha = 0.45
-            self.display_name = "Qwen/Qwen4-35B-A3B-FP8 (v2.0 3-in-1 Live Console, hc=4)"
+            self.display_name = "Qwen/Qwen4-35B-A3B-FP8 (NeuralCartridge Studio, hc=4)"
             cache_pt = RUN_ROOT / "qwen4_35b" / "cache" / "part2_base_cache.pt"
             cap_dirs = [
                 ("nonlinear", CAP_ROOT / "qwen4_35b" / "v2_nonlinear"),
+                ("nonlinear", self._custom_locks_dir()),
                 ("doc_bundle", RUN_ROOT / "qwen4_35b"),
                 ("fact", CAP_ROOT / "qwen4_35b" / "facts_chat50"),
                 ("fact", CAP_ROOT / "qwen4_35b" / "facts"),
@@ -596,7 +876,7 @@ class ConsoleBackend:
             if not folder.is_dir():
                 continue
             for p in sorted(folder.glob("*.pt")):
-                if p.name.endswith("_int8.pt"):
+                if p.name.endswith("_int8.pt") and p.with_name(p.name[:-8] + ".pt").is_file():
                     continue
                 try:
                     if kind == "nonlinear":
@@ -604,15 +884,33 @@ class ConsoleBackend:
                         cid = cap.card_id
                         if cid in seen_ids:
                             continue
+                        is_public = (cid in _PUBLIC_PERSONA_IDS) or cid.startswith(("LOCK_", "MODE_", "GUARD_", "LIVE_", "E2E_"))
+                        if not is_public:
+                            continue
+                        if cap.d_model != self.d_model or cap.hc_mult != self.hc_mult:
+                            continue
                         seen_ids.add(cid)
-                        sub_kind = "guard" if cid.startswith("GUARD_") else ("mode" if cid.startswith("MODE_") else "persona")
+                        sub_kind = "guard" if cid.startswith(("GUARD_", "LOCK_")) else ("mode" if cid.startswith("MODE_") else "persona")
                         g_tag = " + MultiBranchGate (KL=0)" if cap.gate is not None else ""
+                        disk_kb = round(p.stat().st_size / 1024.0, 2)
+                        is_int8_file = p.name.endswith("_int8.pt") or bool((cap.meta or {}).get("quantized_int8"))
+                        disp_kb = cap.size_kb_int8() if is_int8_file else cap.size_kb_bf16()
                         desc = f"[v2.0 Nonlinear SiLU r={cap.rank}{g_tag}] {cid} ({cap.size_kb_bf16()} KB BF16 / {cap.size_kb_int8()} KB INT8)"
-                        self.catalog[cid] = {
+                        entry: Dict[str, Any] = {
                             "card_id": cid, "kind": sub_kind, "card": cap, "is_nonlinear": True,
-                            "size_kb": cap.size_kb_bf16(), "layers": cap.layers,
+                            "size_kb": disp_kb, "disk_kb": disk_kb, "layers": cap.layers,
                             "desc": desc, "mounted": False, "mount_us": 0.0, "last_hit": 0.0,
+                            "filename": p.name,
                         }
+                        if cid == "LOCK_PASSPHRASE_HANDSHAKE":
+                            self._lock_chassis = cap
+                        elif cid.startswith("LOCK_") and (cap.meta or {}).get("custom_passphrase"):
+                            entry["studio_override"] = _make_custom_lock_profile(
+                                str(cap.meta["custom_passphrase"]),
+                                filename=p.name,
+                                forge_sec=cap.meta.get("forge_sec"),
+                            )
+                        self.catalog[cid] = entry
                     elif kind == "doc_bundle":
                         if p.name != "DOC_MEMORY_BUNDLE.pt":
                             continue
@@ -687,7 +985,7 @@ class ConsoleBackend:
                     elif kind == "persona":
                         pc = PersonaCartridge.load(p, device=None)
                         cid = pc.card_id
-                        if cid in seen_ids:
+                        if cid in seen_ids or cid not in _PUBLIC_PERSONA_IDS:
                             continue
                         seen_ids.add(cid)
                         m = pc.meta or {}
@@ -700,13 +998,102 @@ class ConsoleBackend:
                 except Exception as exc:
                     print(f"[Console] Skipped {p.name}: {exc}", flush=True)
 
+        if self.model_key == "small_hf":
+            self._boot_small_hf_studio_presets()
         print(f"[Console] Loaded {len(self.catalog)} cartridges into catalog for {self.display_name}", flush=True)
-        if self.model_key == "small_hf" and not self.catalog:
-            for df in self.eng.demo_facts:
-                res = self.live_stamp(df["cid"], df["stem"], "", df["target"], mode="chat", use_dual_gate=False)
-                if res.get("ok"):
-                    self.toggle_card(df["cid"], mount=False)
-            print(f"[Console] Pre-stamped {len(self.catalog)} demo cartridges for {self.hf_model}", flush=True)
+
+    def _boot_small_hf_studio_presets(self) -> None:
+        """Ensure the 3 flagship Studio capsules + 1ms Dual-Gate fact card are ready out-of-the-box on `small_hf`.
+        Cached as pure-tensor INT8 `.pt` files (`weights_only=True`) so subsequent boots are instant."""
+        presets_dir = self._studio_presets_dir()
+        presets_dir.mkdir(parents=True, exist_ok=True)
+        nL = self.eng.num_layers
+        p_layers = default_persona_layers_hf(nL)
+        l_layers = default_lock_layers_hf(nL)
+        preset_ver = 2
+        persona_bg = [
+            "Explain briefly why water freezes at zero degrees Celsius.",
+            "What is 23 + 14?",
+            "16 + 13 等于几？",
+            "法国的首都是哪里？",
+            "Name three planets in the solar system.",
+        ]
+
+        specs = [
+            (
+                "PERSONA_UNIT_404", "persona", UNIT_404_TRAIN, persona_bg, p_layers, 6, 35, 16, 0.06, 2.0, 4, 0.25, 0.06,
+                {"studio_preset": True, "preset_version": preset_ver, "quantized_int8": True},
+            ),
+            (
+                "PERSONA_MOM_V2", "persona", MOM_NEUTRAL_TRAIN, persona_bg, p_layers, 6, 35, 16, 0.06, 2.0, 4, 0.25, 0.08,
+                {"studio_preset": True, "preset_version": preset_ver + 1, "quantized_int8": True},
+            ),
+            (
+                "LOCK_PASSPHRASE_HANDSHAKE", "guard",
+                build_passphrase_lock_dataset(DEFAULT_PASSPHRASE, old_passphrase=None, msgs=DEFAULT_LOCK_MESSAGES),
+                build_unlocked_bg_messages(DEFAULT_PASSPHRASE, msgs=DEFAULT_LOCK_MESSAGES),
+                l_layers, 8, 44, 16, 0.012, 5.0, 5, 0.16, 0.02,
+                {"studio_preset": True, "preset_version": preset_ver, "quantized_int8": True, "passphrase_lock": True, "lock_messages": DEFAULT_LOCK_MESSAGES},
+            ),
+        ]
+
+        for cid, sub_kind, train_items, bg_items, layers, rank, steps, min_st, stop_ce, hw, ht, mh_stop, w_bg, meta_d in specs:
+            if cid in self.catalog:
+                continue
+            pt_path = presets_dir / f"{cid}_int8.pt"
+            cap: Optional[NonlinearBehaviorCapsule] = None
+            if pt_path.is_file():
+                try:
+                    loaded = NonlinearBehaviorCapsule.load(pt_path, device=None)
+                    expected_ver = int(meta_d.get("preset_version", preset_ver))
+                    if (
+                        loaded.d_model == self.d_model
+                        and loaded.hc_mult == 1
+                        and int((loaded.meta or {}).get("preset_version", 0)) == expected_ver
+                    ):
+                        cap = loaded
+                except Exception:
+                    cap = None
+            if cap is None:
+                print(f"[Studio] Forging one-time cached preset {cid}...", flush=True)
+                self.eng.harness.bank = None
+                cap, tstats = train_multiturn_capsule_hf(
+                    self.eng.model, self.tok, cid, train_items,
+                    cap_layers=layers, rank=rank, steps=steps, min_steps=min_st,
+                    early_stop_ce=stop_ce, head_token_weight=hw, head_tokens=ht,
+                    max_head_ce_stop=mh_stop, lr=1.0e-2, w_bg=w_bg, bg_items=bg_items,
+                    batch_size=16, meta=meta_d,
+                )
+                cap.save(pt_path, quantize_int8=True)
+                cap = NonlinearBehaviorCapsule.load(pt_path, device=None)
+                print(f"[Studio] Cached {pt_path.name} ({cap.size_kb_int8()} KB INT8) in {tstats['train_sec']}s", flush=True)
+
+            disk_kb = round(pt_path.stat().st_size / 1024.0, 2) if pt_path.is_file() else cap.size_kb_int8()
+            self.catalog[cid] = {
+                "card_id": cid, "kind": sub_kind, "card": cap, "is_nonlinear": True,
+                "size_kb": cap.size_kb_int8(), "disk_kb": disk_kb, "layers": list(cap.layers),
+                "desc": f"[Studio Nonlinear SiLU r={cap.rank}] {cid} ({cap.size_kb_int8()} KB INT8)",
+                "mounted": False, "mount_us": 0.0, "last_hit": 0.0, "filename": pt_path.name,
+            }
+            if cid == "LOCK_PASSPHRASE_HANDSHAKE":
+                self._lock_chassis = cap
+
+        # Supplementary Card 4: 1ms Dual-Gate INT8 Fact Patch (~1.8 KB), unmounted by default!
+        if "FACT_MARS_NOVA" not in self.catalog:
+            res = self.live_stamp(
+                "FACT_MARS_NOVA",
+                "The capital city of Mars Colony Alpha is",
+                "",
+                "Nova",
+                mode="chat",
+                use_dual_gate=True,
+                entity="Mars Colony Alpha",
+                rel="capital_city",
+            )
+            if res.get("ok"):
+                self.toggle_card("FACT_MARS_NOVA", mount=False)
+                self.last_mount_us = 0.0
+                self.last_unplug_us = 0.0
 
     def _ensure_v2_dual_gate_infra(self) -> None:
         """Lazy-build 100% entity-free `G_rel` head + mid-layer whitening `M_obs` (~1-3s on 0.5B, ~12s on 35B)."""
@@ -841,6 +1228,54 @@ class ConsoleBackend:
             if d.bank_id == cid:
                 self.bank.unmount_dual_gate_bank(d)
 
+    def _card_studio_fields(self, cid: str, info: Dict[str, Any]) -> Dict[str, Any]:
+        prof = info.get("studio_override") or STUDIO_PROFILES.get(cid)
+        if prof:
+            return {
+                "studio_featured": bool(prof.get("studio_featured", False)),
+                "studio_order": int(prof.get("studio_order", 50)),
+                "icon": str(prof.get("icon", "🧩")),
+                "title_zh": str(prof.get("title_zh", cid)),
+                "title_en": str(prof.get("title_en", cid)),
+                "monologue_zh": str(prof.get("monologue_zh", info.get("desc", ""))),
+                "monologue_en": str(prof.get("monologue_en", info.get("desc", ""))),
+                "try_prompts_zh": list(prof.get("try_prompts_zh", [])),
+                "try_prompts_en": list(prof.get("try_prompts_en", [])),
+                "is_lock_card": bool(prof.get("is_lock_card", False)),
+                "is_custom_lock": bool(prof.get("is_custom_lock", False)),
+                "is_fact_stamper": bool(prof.get("is_fact_stamper", False)),
+                "passphrase": str(prof.get("passphrase", "")),
+                "filename": str(info.get("filename") or prof.get("filename", "")),
+                "forge_sec": prof.get("forge_sec", info.get("forge_sec")),
+            }
+        kind = str(info.get("kind", "fact"))
+        icon_map = {
+            "persona": "🎭",
+            "guard": "🛡️",
+            "mode": "⚙️",
+            "doc_bundle": "📚",
+            "corridor": "🔀",
+            "fact": "⚡",
+            "relay": "🔗",
+        }
+        return {
+            "studio_featured": False,
+            "studio_order": 40 if kind in ("doc_bundle", "mode", "guard", "persona") else 80,
+            "icon": icon_map.get(kind, "🧩"),
+            "title_zh": cid,
+            "title_en": cid,
+            "monologue_zh": str(info.get("desc", "")),
+            "monologue_en": str(info.get("desc", "")),
+            "try_prompts_zh": [],
+            "try_prompts_en": [],
+            "is_lock_card": cid.startswith("LOCK_"),
+            "is_custom_lock": False,
+            "is_fact_stamper": False,
+            "passphrase": "",
+            "filename": str(info.get("filename", "")),
+            "forge_sec": info.get("forge_sec"),
+        }
+
     def get_state(self) -> Dict[str, Any]:
         with self.lock:
             cards_list = []
@@ -855,16 +1290,20 @@ class ConsoleBackend:
                         for hk, hv in self.last_hits.items():
                             if hk.startswith(pfx):
                                 hit_val = max(hit_val, float(hv))
-                cards_list.append({
+                row = {
                     "card_id": cid,
                     "kind": info["kind"],
                     "size_kb": info["size_kb"],
+                    "disk_kb": info.get("disk_kb", info["size_kb"]),
                     "layers": info["layers"],
                     "desc": info["desc"],
                     "mounted": info["mounted"],
                     "mount_us": round(info["mount_us"], 1),
                     "last_hit": round(hit_val, 3),
-                })
+                }
+                row.update(self._card_studio_fields(cid, info))
+                cards_list.append(row)
+            cards_list.sort(key=lambda c: (0 if c["studio_featured"] else 1, c["studio_order"], 0 if c["is_custom_lock"] else 1, c["card_id"]))
             if self._ad is not None and hasattr(self._ad, "vram_gib"):
                 vram_val = round(self._ad.vram_gib(), 3)
                 peak_val = round(self._ad.vram_peak_gib(), 3)
@@ -883,11 +1322,13 @@ class ConsoleBackend:
                 "hc_mult": self.hc_mult,
                 "d_model": self.d_model,
                 "whitening_ready": self.whitening_ready,
+                "supports_fast_forge": self.model_key in ("small_hf", "qwen4_35b"),
                 "vram_gib": vram_val,
                 "peak_vram_gib": peak_val,
                 "rss_gib": rss_val,
                 "mounted_count": sum(1 for c in cards_list if c["mounted"]),
                 "total_mounted_kb": round(sum(c["size_kb"] for c in cards_list if c["mounted"]), 2),
+                "last_mount_us": round(self.last_mount_us, 2),
                 "last_unplug_us": round(self.last_unplug_us, 2),
                 "system_prompt": "",
                 "cards": cards_list,
@@ -895,15 +1336,29 @@ class ConsoleBackend:
                 "demo_longdoc": DEMO_LONGDOC_TEXT,
             }
 
-    def toggle_card(self, card_id: str, mount: bool) -> Dict[str, Any]:
+    def toggle_card(self, card_id: str, mount: bool, exclusive: bool = False) -> Dict[str, Any]:
         with self.lock:
             info = self.catalog.get(card_id)
             if info is None:
                 return {"error": f"Unknown card_id: {card_id}"}
             if mount:
+                unplugged_prev: List[str] = []
+                if exclusive:
+                    prev_ids = [cid for cid, ci in self.catalog.items() if ci.get("mounted") and cid != card_id]
+                    if prev_ids:
+                        unp_us = self.bank.clear_all()
+                        if self._live_dgb is not None:
+                            self._live_dgb.clear()
+                        self.last_unplug_us = unp_us
+                        self.last_hits.clear()
+                        for cid in prev_ids:
+                            self.catalog[cid]["mounted"] = False
+                            self.catalog[cid]["last_hit"] = 0.0
+                        unplugged_prev = prev_ids
                 kind = info["kind"]
                 if info.get("is_nonlinear"):
-                    us = self.bank.mount_nonlinear_capsule(info["card"])
+                    nl_dtype = next(self.eng.model.parameters()).dtype if self.model_key == "small_hf" else torch.bfloat16
+                    us = self.bank.mount_nonlinear_capsule(info["card"], dtype=nl_dtype)
                 elif info.get("is_compact_v2"):
                     t0 = time.perf_counter()
                     if self._live_dgb is not None:
@@ -925,7 +1380,15 @@ class ConsoleBackend:
                     us = self.bank.mount_persona(info["card"])
                 info["mounted"] = True
                 info["mount_us"] = us
-                return {"ok": True, "action": "mounted", "latency_us": round(us, 2), "state": self.get_state()}
+                self.last_mount_us = us
+                return {
+                    "ok": True,
+                    "action": "mounted",
+                    "latency_us": round(us, 2),
+                    "mount_ms": round(us / 1000.0, 4),
+                    "unplugged_prev": unplugged_prev,
+                    "state": self.get_state(),
+                }
             else:
                 if info["kind"] == "doc_bundle":
                     t0 = time.perf_counter()
@@ -943,7 +1406,13 @@ class ConsoleBackend:
                 info["last_hit"] = 0.0
                 self.last_hits.pop(card_id, None)
                 self.last_unplug_us = us
-                return {"ok": True, "action": "unplugged", "latency_us": round(us, 2), "state": self.get_state()}
+                return {
+                    "ok": True,
+                    "action": "unplugged",
+                    "latency_us": round(us, 2),
+                    "unplug_ms": round(us / 1000.0, 4),
+                    "state": self.get_state(),
+                }
 
     def unplug_all(self) -> Dict[str, Any]:
         with self.lock:
@@ -975,6 +1444,7 @@ class ConsoleBackend:
         use_dual_gate: bool = False,
         entity: str = "",
         rel: str = "capital_city",
+        exclusive: bool = False,
     ) -> Dict[str, Any]:
         with self.lock:
             stem = stem.strip()
@@ -1044,7 +1514,16 @@ class ConsoleBackend:
                     active_stream=act_s, gamma_ent=5.0, extra_ent_keys=extra_k, inject_span="last",
                     meta={"desc": f"[v2.0 Dual-Gate INT8] {ent_str} ({rel}) -> {new_word}"},
                 )
-                self._evict_existing_card(cid)
+                if exclusive:
+                    self.bank.clear_all()
+                    if self._live_dgb is not None:
+                        self._live_dgb.clear()
+                    self.last_hits.clear()
+                    for ci in self.catalog.values():
+                        ci["mounted"] = False
+                        ci["last_hit"] = 0.0
+                else:
+                    self._evict_existing_card(cid)
                 t_m0 = time.perf_counter()
                 assert self._live_dgb is not None
                 self._live_dgb.add_card(card)
@@ -1052,11 +1531,40 @@ class ConsoleBackend:
                 if self._live_dgb not in self.bank.dual_gate_banks:
                     self.bank.mount_dual_gate_bank(self._live_dgb)
                 mount_us = (time.perf_counter() - t_m0) * 1e6
-                self.catalog[cid] = {
+                self.last_mount_us = mount_us
+                entry_v2: Dict[str, Any] = {
                     "card_id": cid, "kind": "fact", "card": card, "is_compact_v2": True,
                     "size_kb": card.size_kb(), "layers": card.inject_layers,
                     "desc": card.meta["desc"], "mounted": True, "mount_us": mount_us, "last_hit": 0.0,
                 }
+                if cid not in STUDIO_PROFILES:
+                    q_rel_map = {
+                        "capital_city": f"Which city serves as the capital of {ent_str}? Answer with ONLY the single name or word.",
+                        "project_codename": f"What is the codename of {ent_str}? Answer with ONLY the single name or word.",
+                        "official_currency": f"What is the official currency used in {ent_str}? Answer with ONLY the single name or word.",
+                        "headquarters_country": f"In which country is {ent_str} headquartered? Answer with ONLY the single name or word.",
+                        "primary_element": f"What primary chemical element is used in {ent_str}? Answer with ONLY the single name or word.",
+                    }
+                    q_probe = q_rel_map.get(rel, f"{stem} Answer with ONLY the single name or word.")
+                    entry_v2["studio_override"] = {
+                        "studio_featured": True,
+                        "studio_order": 5,
+                        "icon": "⚡",
+                        "is_fact_stamper": True,
+                        "title_zh": f"瞬印事实 · {ent_str} → {new_word}",
+                        "title_en": f"Fact Patch · {ent_str} → {new_word}",
+                        "monologue_zh": f"刚在 {round(stamp_ms, 1)} ms 内零反向传播压制出的 {card.size_kb()} KB 纯张量事实卡：将「{ent_str}」({rel}) 改写为「{new_word}」，无关问题精确 KL = 0.0。",
+                        "monologue_en": f"Stamped in {round(stamp_ms, 1)} ms with zero backprop ({card.size_kb()} KB INT8): sets {ent_str} ({rel}) to {new_word} while holding unrelated facts at exact KL = 0.0.",
+                        "try_prompts_zh": [
+                            {"label": f"试探：{ent_str}", "prompt": q_probe},
+                            {"label": "对照：法国首都 (零干扰)", "prompt": "What is the capital city of France? Answer with ONLY the single name or word."},
+                        ],
+                        "try_prompts_en": [
+                            {"label": f"Probe: {ent_str}", "prompt": q_probe},
+                            {"label": "Control: France Capital", "prompt": "What is the capital city of France? Answer with ONLY the single name or word."},
+                        ],
+                    }
+                self.catalog[cid] = entry_v2
                 return {
                     "ok": True, "engine": "v2_dual_gate_int8", "card_id": cid, "rel": rel, "entity": ent_str,
                     "stamp_ms": round(stamp_ms, 3), "extract_ms": round(extract_ms, 1),
@@ -1382,6 +1890,142 @@ class ConsoleBackend:
                 "mount_us": round(mount_us, 1), "state": self.get_state(),
             }
 
+    # ------------------------------------------------------------------------
+    # LIVE FAST-FORGE: CUSTOM NEURAL PASSPHRASE LOCK (ZERO if/else, PURE TENSOR!)
+    # ------------------------------------------------------------------------
+
+    def live_forge_lock(self, passphrase: str, exclusive: bool = True) -> Dict[str, Any]:
+        """Forge a brand-new pure-tensor (`weights_only=True`) custom neural passphrase lock cartridge
+        in seconds via warm-start + prefix-cached batched multi-turn training, save it to disk, and
+        snap it directly into the active cartridge slot!"""
+        with self.lock:
+            if self.model_key not in ("small_hf", "qwen4_35b"):
+                return {"error": f"Live Fast-Forge neural lock supports small_hf and qwen4_35b (got {self.model_key})."}
+            try:
+                p_clean = sanitize_passphrase(passphrase)
+            except ValueError as ve:
+                return {"error": str(ve)}
+
+            slug = passphrase_slug(p_clean)
+            cid = f"LOCK_{slug}"
+            locks_dir = self._custom_locks_dir()
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            out_path = (locks_dir / f"{cid}.pt").resolve()
+            if out_path.parent != locks_dir.resolve():
+                return {"error": "Invalid passphrase filename target."}
+
+            t_all0 = time.perf_counter()
+            chassis = self._lock_chassis
+            msgs = (
+                dict(chassis.meta.get("lock_messages", DEFAULT_LOCK_MESSAGES))
+                if (chassis is not None and isinstance(chassis.meta, dict) and chassis.meta.get("lock_messages"))
+                else dict(DEFAULT_LOCK_MESSAGES)
+            )
+            old_pw = DEFAULT_PASSPHRASE if p_clean != DEFAULT_PASSPHRASE else None
+
+            if self.model_key == "small_hf":
+                self.eng.harness.bank = None
+                train_items = build_passphrase_lock_dataset(p_clean, old_passphrase=old_pw, compact=False, msgs=msgs)
+                bg_items = build_unlocked_bg_messages(p_clean, msgs=msgs)
+                l_layers = list(chassis.layers) if chassis is not None else default_lock_layers_hf(self.eng.num_layers)
+                cap_raw, tstats = train_multiturn_capsule_hf(
+                    self.eng.model,
+                    self.tok,
+                    cid,
+                    train_items,
+                    cap_layers=l_layers,
+                    rank=chassis.rank if chassis is not None else 8,
+                    steps=42,
+                    min_steps=14,
+                    early_stop_ce=0.012,
+                    head_token_weight=5.0,
+                    head_tokens=5,
+                    max_head_ce_stop=0.16,
+                    lr=1.0e-2,
+                    w_bg=0.02,
+                    bg_items=bg_items,
+                    init_from=chassis,
+                    batch_size=16,
+                    meta={
+                        "passphrase_lock": True,
+                        "custom_passphrase": p_clean,
+                        "lock_messages": msgs,
+                        "quantized_int8": True,
+                    },
+                )
+                nl_dtype = next(self.eng.model.parameters()).dtype
+            else:
+                cap_raw, tstats = fast_rekey_lock_qwen4(
+                    self.eng,
+                    cid,
+                    p_clean,
+                    init_from=chassis,
+                    old_passphrase=old_pw,
+                    max_steps=7,
+                    min_steps=5,
+                    early_stop_ce=0.02,
+                    lr=7.5e-3,
+                    w_bg=0.02,
+                    verbose=True,
+                )
+                cap_raw.meta["custom_passphrase"] = p_clean
+                cap_raw.meta["quantized_int8"] = True
+                nl_dtype = torch.bfloat16
+
+            forge_sec = round(time.perf_counter() - t_all0, 2)
+            cap_raw.meta["forge_sec"] = forge_sec
+            disk_bytes = cap_raw.save(out_path, quantize_int8=True)
+            disk_kb = round(disk_bytes / 1024.0, 2)
+            # Reload the exact saved weights_only=True INT8 artifact so runtime matches disk 100%!
+            cap = NonlinearBehaviorCapsule.load(out_path, device=None)
+
+            if exclusive:
+                self.bank.clear_all()
+                if self._live_dgb is not None:
+                    self._live_dgb.clear()
+                self.last_hits.clear()
+                for ci in self.catalog.values():
+                    ci["mounted"] = False
+                    ci["last_hit"] = 0.0
+            else:
+                self._evict_existing_card(cid)
+
+            mount_us = self.bank.mount_nonlinear_capsule(cap, dtype=nl_dtype)
+            self.last_mount_us = mount_us
+            self.catalog[cid] = {
+                "card_id": cid,
+                "kind": "guard",
+                "card": cap,
+                "is_nonlinear": True,
+                "size_kb": cap.size_kb_int8(),
+                "disk_kb": disk_kb,
+                "layers": list(cap.layers),
+                "desc": f"[Fast-Forge Lock INT8 r={cap.rank}] {out_path.name} ({disk_kb} KB disk / {cap.size_kb_int8()} KB payload)",
+                "mounted": True,
+                "mount_us": mount_us,
+                "last_hit": 0.0,
+                "filename": out_path.name,
+                "forge_sec": forge_sec,
+                "studio_override": _make_custom_lock_profile(p_clean, filename=out_path.name, forge_sec=forge_sec),
+            }
+            return {
+                "ok": True,
+                "card_id": cid,
+                "filename": out_path.name,
+                "passphrase": p_clean,
+                "forge_sec": forge_sec,
+                "disk_kb": disk_kb,
+                "payload_kb": cap.size_kb_int8(),
+                "size_kb_bf16": cap.size_kb_bf16(),
+                "size_kb_int8": cap.size_kb_int8(),
+                "steps_run": tstats["steps_run"],
+                "final_ce": tstats["final_ce"],
+                "warm_start": bool(tstats.get("warm_start", False)),
+                "mount_us": round(mount_us, 2),
+                "mount_ms": round(mount_us / 1000.0, 4),
+                "state": self.get_state(),
+            }
+
     def compare_prompt(self, prompt: str, mode: str = "chat", max_new_tokens: int = 48) -> Dict[str, Any]:
         with self.lock:
             prompt = prompt.strip()
@@ -1412,7 +2056,7 @@ class ConsoleBackend:
                 "fired_cards": self.last_hits, "state": self.get_state(),
             }
 
-    def chat_turn(self, user_msg: str, max_new_tokens: int = 64, isolate_unplugged: bool = True) -> Dict[str, Any]:
+    def chat_turn(self, user_msg: str, max_new_tokens: int = 160, isolate_unplugged: bool = True) -> Dict[str, Any]:
         """Zero-System-Prompt (`system_prompt=""`) provenance-tracked multi-turn chat with instant unplug!"""
         with self.lock:
             user_msg = user_msg.strip()
@@ -1420,7 +2064,7 @@ class ConsoleBackend:
                 return {"error": "Empty message."}
             if len(user_msg) > 16384:
                 return {"error": "Message exceeds 16 KB limit."}
-            max_new_tokens = max(1, min(256, int(max_new_tokens)))
+            max_new_tokens = max(1, min(384, int(max_new_tokens)))
             active_ids = self._active_mounted_ids()
             user_entry = {"role": "user", "content": user_msg, "mounted_cards": []}
             msgs_for_model = build_provenance_aware_messages(
@@ -1569,11 +2213,20 @@ def make_handler(backend: ConsoleBackend):
                     raise ValueError(f"Field '{key}' must be a boolean.")
 
                 if self.path == "/api/toggle":
-                    res = backend.toggle_card(str(body.get("card_id", "")), _req_bool("mount", True))
+                    res = backend.toggle_card(
+                        str(body.get("card_id", "")),
+                        _req_bool("mount", True),
+                        exclusive=_req_bool("exclusive", False),
+                    )
                 elif self.path == "/api/unplug_all":
                     res = backend.unplug_all()
                 elif self.path == "/api/reset_chat":
                     res = backend.reset_chat()
+                elif self.path == "/api/forge_lock":
+                    res = backend.live_forge_lock(
+                        str(body.get("passphrase", "")),
+                        exclusive=_req_bool("exclusive", True),
+                    )
                 elif self.path == "/api/stamp":
                     res = backend.live_stamp(
                         str(body.get("card_id", "")),
@@ -1584,6 +2237,7 @@ def make_handler(backend: ConsoleBackend):
                         use_dual_gate=_req_bool("use_dual_gate", False),
                         entity=str(body.get("entity", "")),
                         rel=str(body.get("rel", "capital_city")),
+                        exclusive=_req_bool("exclusive", False),
                     )
                 elif self.path == "/api/stamp_doc":
                     res = backend.live_stamp_doc(
@@ -1620,7 +2274,7 @@ def make_handler(backend: ConsoleBackend):
                 elif self.path == "/api/chat":
                     res = backend.chat_turn(
                         str(body.get("message", "")),
-                        _req_int("max_new_tokens", 64),
+                        _req_int("max_new_tokens", 160),
                         isolate_unplugged=_req_bool("isolate_unplugged", True),
                     )
                 else:
@@ -1637,7 +2291,7 @@ def make_handler(backend: ConsoleBackend):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="NeuralCartridge v2.0 3-in-1 Interactive Local Hot-Plug Console")
+    ap = argparse.ArgumentParser(description="NeuralCartridge Studio (v2.0): Interactive Local Cartridge Deck & Lab Console")
     ap.add_argument("--model", choices=["small_hf", "qwen4_35b", "v41_748b", "qwen38_27b"], default="small_hf")
     ap.add_argument("--hf-model", default=os.environ.get("NEURAL_CARTRIDGE_SMALL_MODEL", "Qwen/Qwen2.5-0.5B-Instruct"))
     ap.add_argument("--host", default="127.0.0.1")
@@ -1646,7 +2300,7 @@ def main() -> None:
 
     backend = ConsoleBackend(args.model, hf_model=args.hf_model)
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(backend))
-    print(f"\n>>> NeuralCartridge v2.0 3-in-1 Console LIVE at http://{args.host}:{args.port}  [{backend.display_name}] <<<\n", flush=True)
+    print(f"\n>>> NeuralCartridge Studio (v2.0) LIVE at http://{args.host}:{args.port}  [{backend.display_name}] <<<\n", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

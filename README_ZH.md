@@ -65,7 +65,8 @@ python -B scripts/compare_05b_baselines.py
 # 3) 2 分钟内体验 Tier-3 宏观主题门控大卡全闭环（2×2.66 MB INT8 + 14.9 KB 母体门控，20/20 KL=0 + 4 轮连续剧）
 python -B scripts/quickstart_macro_card_05b.py
 
-# 4) 安全加固版三合一本地 Web 控制台（本地回环 CSRF 防护，默认公开 Qwen2.5-0.5B）
+# 4) NeuralCartridge Studio 本地神经卡带机控制台（默认干净单栏聊天 + 卡带槽 + 现场极速印神经暗号 + 可折叠 3 合 1 实验室）
+# 默认 0.5B 用于纯 CPU 快速验收；有 8 GB 显卡想体验流畅自由对话，推荐传 --hf-model Qwen/Qwen2.5-3B-Instruct 或流式 --model qwen4_35b
 python -B console/server.py --model small_hf --host 127.0.0.1 --port 7860
 ```
 
@@ -88,11 +89,11 @@ python -B console/server.py --model small_hf --host 127.0.0.1 --port 7860
 其他公开 `Qwen/Qwen2.5-0.5B-Instruct` 实机验收：
 - **CLI Quickstart**（[`results/quickstart_qwen25_05b.json`](results/quickstart_qwen25_05b.json)，`13.9 s`）：`1.78 KB INT8`/卡（`18.49 KB` 整包），`直答 3/3 | 未见改写 3/3 | 困难改写 3/3`（`--raw` 模式 `3/3 | 3/3 | 2/3`），`兄弟题 3/3 精确 KL=0.0 | 对照题 3/3 精确 KL=0.0`，热拔出 `52.1 us -> 0.0`。
 - **Tier-3 宏观主题门控大卡 Quickstart**（[`results/macro_card_05b.json`](results/macro_card_05b.json)，`< 2 min`，峰值显存 `1.53 GiB`）：在 `Qwen/Qwen2.5-0.5B-Instruct` 上现场锻造 2 张 `2.66 MB INT8`（`5.26 MB BF16`）SwiGLU 主题大卡与 `14.90 KB`（载荷 `9.67 KB`）纯白盒 `TopicMotherGate`（`L8, L10`），全套通过 `weights_only=True`，BF16/INT8 零掉点（`AeroNote 2/3`、`StarSea 1/3`、诚实拒编 `2/2`、IQ `2/2`），**休眠态 20 题 `20/20` 精确 `KL = 0.0`**，**4 轮连续剧 `4/4` 精准状态转移**（`WAKEUP -> STAY_LATCHED -> SWITCH -> EXIT KL=0.0`，热加载 `3.79–4.93 ms`，热卸载 `70.6–73.0 us`）。
-- **三合一实时印卡控制台 E2E + 安全校验**（[`results/console_e2e_small_hf.json`](results/console_e2e_small_hf.json)，`17.5 s`，峰值显存 `1.50 GiB`）：
-  - **本地安全**：严格校验回环 `Host`/端口/`Origin`/默认端口/userinfo/路径/`Sec-Fetch-Site`/`Content-Type`，`10/10` 伪造与畸形头攻击一律 `HTTP 403` 拦截，并封死 `/api/stamp_doc` 路径穿越；全库 `.pt` 统一 `weights_only=True` 安全加载。
-  - **Tab 1（双门印卡）**：现场压铸 `1.78 KB INT8` -> 未见改写命中（`Nova Scotia`），兄弟题与对照均 `KL = 0.0`。
-  - **Tab 2（长文压卡）**：模板筛 + `G_rel` 置信度门槛滤除 `84.6%` 废话且零噪声卡（`['Solstice(primary_element)->Gold', 'Mars(capital_city)->Nova']`）-> 两大内置 0 上下文盲答预设均成功翻转（`Solstice-8 -> Gold`、`Mars Colony -> Nova Roma`，徽章 `1.0` -> 单卡拔出即归零 `0.0`）。
-  - **Tab 3（中层非线性 `SiLU` 胶囊）**：`2.57 s` 现场训练 `84.06 KB BF16 / 42.15 KB INT8`（`17 + 25 -> "[Result] 42"`）+ 来源隔离拔卡（`10.7 us -> 0.0`）。
+- **NeuralCartridge Studio 神经卡带机 + 现场极速印暗号 E2E 与安全校验**（[`results/console_e2e_small_hf.json`](results/console_e2e_small_hf.json)，`63.6 s`，峰值显存 `3.36 GiB`，预热加载仅 `0.99 GiB`）：
+  - **零门槛交互与本地安全**：默认空槽裸模型启动（`mounted_count=0`），单栏聊天 + 右侧实体卡带槽（单卡槽微秒切换 + 浏览器中英自动适配 + 右上角按需展开 3 合 1 实验室）；严格校验回环 `Host`/端口/`Origin`/默认端口/userinfo/路径/`Sec-Fetch-Site`/`Content-Type`，`11/11` 伪造与跨站攻击一律 `HTTP 403` 拦截、`4/4` 非法暗号 `HTTP 400` 拦截，并封死路径穿越；全库 `.pt` 统一 `weights_only=True` 安全加载。
+  - **三大主打卡带开箱即试**：`PERSONA_UNIT_404`（赛博替身程序员，`63.22 KB INT8`，反拆穿零破墙且 `19+23=42`）、`PERSONA_MOM_V2`（温柔母亲，`63.22 KB INT8`，严格性别中性且 `20+22=42` / 法国首都巴黎）与 `LOCK_PASSPHRASE_HANDSHAKE`（默认 `123456` 神经密码锁，`84.29 KB INT8`），同一聊天窗原地微秒插拔变身。
+  - **现场极速自制神经暗号（Live Fast-Forge，`/api/forge_lock`，零 `if/else`）**：冻结全部基座权重、热启动前缀缓存多轮训练，现场印制英文暗号 `banana42` 耗时 **`11.15 s`**（`95.12 KB` 磁盘 / `84.29 KB` INT8）、中文暗号 `天王盖地虎` 耗时 **`9.38 s`**（`95.12 KB` 磁盘 / `84.29 KB` INT8），均通过 `weights_only=True` 校验，未解锁前拦截 `17+25`、`3/3` 拒绝旧码 `123456` 与近邻错码（`banana43`/`banana420`/`天王盖地豹`/`宝塔镇河妖`），输入新暗号解锁后恢复 `42`，热拔出 `3.2-3.6 us` 恢复比特级精确 `KL = 0.0`。
+  - **兼容 3 合 1 实验室工具**：Tab 1 双门事实卡（`1.78 KB INT8`，`2.03 ms` 印制，兄弟/对照 `KL = 0.0`）、Tab 2 长文压卡（滤除 `84.6%` 废话，0 上下文盲答双翻盘）、Tab 3 自定义非线性 `SiLU` 胶囊（`2.53 s` 现场训练 + 来源隔离拔卡 `11.2 us -> 0.0`）。
 
 ---
 
