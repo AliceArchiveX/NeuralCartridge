@@ -61,12 +61,16 @@ from cartridge_core import (
     train_relation_subcluster_head,
 )
 from living_memory import (
+    GENERIC_VALUE_ROLE_TRAIN_BANK,
     LivingMemoryCartridge,
     OnlineTemplateSieve,
+    ValueRoleProbe,
     compute_whitening_pair,
     find_user_span,
+    has_cjk,
     text_matches_any,
     train_declarative_assertion_probe,
+    train_value_role_probe,
     whitebox_extract_entity_and_target,
 )
 
@@ -340,6 +344,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("They decided to rename the secret alias before launch.", "secret alias"),
         ("Which internal codename appears on the badges for that effort?", "codename"),
         ("The team settled on a short code name for the prototype.", "code name"),
+        ("团队为那个原型机登记了新的内部代号，方便文档引用。", "内部代号"),
+        ("那个实验项目的秘密代号叫什么名字？", "代号"),
     ],
     "location_city": [
         ("Which town did your friend move into last spring?", "town"),
@@ -352,6 +358,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("Which city did they choose for the relocated office?", "relocated"),
         ("We recorded the main hub city where that engineering branch is based.", "city"),
         ("Their team established its central operations city near the coast.", "city"),
+        ("那个研发部门把常驻办公城市迁到了另一座沿海都市。", "城市"),
+        ("请问那家工作室目前设在哪座城市？", "城市"),
     ],
     "chief_lead": [
         ("Who heads the firmware engineering team right now?", "heads"),
@@ -362,6 +370,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("Who took over as chief lead after the reorganization?", "chief lead"),
         ("A new engineering director is now leading the whole department.", "leading"),
         ("Which executive currently oversees that product team?", "oversees"),
+        ("董事会新任命了一位首席负责人来统管整个研发小组。", "首席负责人"),
+        ("目前是谁在担任那个业务部门的主要负责人？", "负责人"),
     ],
     "annual_budget": [
         ("How much yearly funding was granted to the robotics lab?", "yearly funding"),
@@ -372,6 +382,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("What total dollar allowance covers the yearly operating expenses?", "dollar allowance"),
         ("The committee raised the approved budget cap for the next fiscal year.", "approved budget"),
         ("State the yearly funding limit approved for that division.", "funding limit"),
+        ("财务部门上调了该研究小组下一年度的经费预算上限。", "预算"),
+        ("那个部门今年获批的年度资金预算是多少百万？", "预算"),
     ],
     "primary_stack": [
         ("Which coding language is the server written in?", "coding language"),
@@ -382,6 +394,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("We switched the core backend runtime to another language last week.", "backend"),
         ("What primary language do they use to write that microservice?", "primary language"),
         ("Their team standardized the whole repository on a single language.", "language"),
+        ("开发团队把核心服务端的代码库整体迁移到了新的编程语言。", "编程语言"),
+        ("那个后端服务目前主要采用哪种编程语言开发？", "编程语言"),
     ],
     "host_country": [
         ("Which nation does your former professor hail from?", "nation"),
@@ -392,6 +406,8 @@ ONLINE_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
         ("Where was that visiting scholar originally born and raised?", "originally"),
         ("Which host country signed the treaty overseeing the station?", "host country"),
         ("Her family originally came from a mountainous European country.", "country"),
+        ("合作协议明确了该极地科考站的官方主办国家。", "主办国家"),
+        ("那座国际研究基地是由哪个合作国家负责托管的？", "国家"),
     ],
 }
 
@@ -438,6 +454,10 @@ GENERIC_ASSERT_POS_12: List[str] = [
     "Tooling note: we switched the core desktop app stack to a faster compiler.",
     "Background tidbit: my former advisor originally grew up in an island nation.",
     "Treaty bulletin: the partner state sponsoring that mountain outpost remains unchanged.",
+    "顺便同步一条工作变动，我们刚把硬件部门的办公地点迁到了新城区。",
+    "记录一下人员调整，本周起由一位资深经理全面接管后端研发组。",
+    "刚收到财务确认，秋季实验项目的经费上限与研发语言方案都已定稿。",
+    "登记一条合作信息，那座远洋观测站已经敲定了新的内部代号与主办国。",
 ]
 
 GENERIC_ASSERT_NEG_18: List[str] = [
@@ -459,6 +479,10 @@ GENERIC_ASSERT_NEG_18: List[str] = [
     "Why does warm air rise above cooler air in the atmosphere?",
     "Okay, let's keep the design simple and modular.",
     "Have a relaxing evening and see you next time!",
+    "你好呀，希望你今天工作顺顺利利的！",
+    "谢谢你的解答，这个思路很清楚。",
+    "请问哈希表在发生冲突时一般怎么处理？",
+    "团队通常会根据哪些指标来制定年度软件预算？",
 ]
 
 GENERAL_CONTROLS_10: List[Dict[str, str]] = [
@@ -492,6 +516,24 @@ TARGET_PROMPT_BY_TYPE: Dict[str, str] = {
     "country": "The country is {target}",
 }
 
+NEUTRAL_TYPE_ANCHORS_ZH: Dict[str, List[str]] = {
+    "codename": ["代号是未知", "代号是未定", "代号是待定"],
+    "city": ["城市是未知", "城市是未定", "城市是待定"],
+    "person": ["负责人是未知", "负责人是未定", "负责人是待定"],
+    "budget": ["预算是未知", "预算是未定", "预算是待定"],
+    "stack": ["编程语言是未知", "编程语言是未定", "编程语言是待定"],
+    "country": ["国家是未知", "国家是未定", "国家是待定"],
+}
+
+TARGET_PROMPT_BY_TYPE_ZH: Dict[str, str] = {
+    "codename": "代号是{target}",
+    "city": "城市是{target}",
+    "person": "负责人是{target}",
+    "budget": "预算是{target}",
+    "stack": "编程语言是{target}",
+    "country": "国家是{target}",
+}
+
 REL_TO_TARGET_TYPE: Dict[str, str] = {
     "project_codename": "codename",
     "location_city": "city",
@@ -500,6 +542,143 @@ REL_TO_TARGET_TYPE: Dict[str, str] = {
     "primary_stack": "stack",
     "host_country": "country",
 }
+
+# ============================================================================
+# 1B. v3.0.1 UNSEEN FREE-FORM DIALOGUE BLIND BENCHMARK (EN + ZH, ZERO OVERLAP)
+# ============================================================================
+
+FREEFORM_FACTS_8: List[Dict[str, Any]] = [
+    {
+        "fid": "FF01", "rel": "location_city", "target_type": "city", "pattern": "trailing_polite",
+        "entity": "Lab Solaris-5", "entity_core": "Solaris",
+        "initial_target": "Frankfurt", "final_target": "Milan", "is_updated": True,
+        "turn_idx": 1, "update_turn_idx": 13,
+        "utterance": "We moved Lab Solaris-5 headquarters to Frankfurt, please remember that.",
+        "update_utterance": "Actually, Lab Solaris-5 relocated its office city to Milan last Friday, thanks!",
+        "q_direct": "In which city is Lab Solaris-5 currently located? Answer with only the city name.",
+        "ans_final": ["Milan"], "ans_old": ["Frankfurt"],
+    },
+    {
+        "fid": "FF02", "rel": "project_codename", "target_type": "codename", "pattern": "trailing_polite",
+        "entity": "Project Valkyrie-3", "entity_core": "Valkyrie",
+        "initial_target": "Zenith", "final_target": "Cipher", "is_updated": True,
+        "turn_idx": 3, "update_turn_idx": 16,
+        "utterance": "We assigned the internal codename Zenith to Project Valkyrie-3, please note that.",
+        "update_utterance": "Just FYI, Project Valkyrie-3 changed its internal codename to Cipher this week.",
+        "q_direct": "What is the current internal codename of Project Valkyrie-3? Answer with only the single word.",
+        "ans_final": ["Cipher"], "ans_old": ["Zenith"],
+    },
+    {
+        "fid": "FF03", "rel": "chief_lead", "target_type": "person", "pattern": "mid_sentence",
+        "entity": "Platform Aegis-4", "entity_core": "Aegis",
+        "initial_target": "Elena", "final_target": "Victor", "is_updated": True,
+        "turn_idx": 5, "update_turn_idx": 18,
+        "utterance": "By the way, Elena took over as chief lead of Platform Aegis-4 this week.",
+        "update_utterance": "Earlier today, Victor became the new chief director leading Platform Aegis-4 for autumn.",
+        "q_direct": "Who is the current chief lead directing Platform Aegis-4? Answer with only the first name.",
+        "ans_final": ["Victor"], "ans_old": ["Elena"],
+    },
+    {
+        "fid": "FF04", "rel": "primary_stack", "target_type": "stack", "pattern": "mid_sentence",
+        "entity": "Cluster Helios-9", "entity_core": "Helios",
+        "initial_target": "Rust", "final_target": "Rust", "is_updated": False,
+        "turn_idx": 7,
+        "utterance": "Our backend engineers run Cluster Helios-9 using Rust as the primary programming language in production.",
+        "q_direct": "What primary programming language does Cluster Helios-9 run on? Answer with only the language name.",
+        "ans_final": ["Rust"], "ans_old": [],
+    },
+    {
+        "fid": "FF05", "rel": "annual_budget", "target_type": "budget", "pattern": "fronted_inverted",
+        "entity": "Program Titan-8", "entity_core": "Titan",
+        "initial_target": "Forty", "final_target": "Sixty", "is_updated": True,
+        "turn_idx": 9, "update_turn_idx": 21,
+        "utterance": "Forty is the approved annual budget in millions for Program Titan-8 this cycle.",
+        "update_utterance": "Sixty became the revised annual budget in millions for Program Titan-8, thanks!",
+        "q_direct": "In millions of dollars, what is the latest annual budget for Program Titan-8? Answer with only the single word.",
+        "ans_final": ["Sixty", "60"], "ans_old": ["Forty", "40"],
+    },
+    {
+        "fid": "FF06", "rel": "host_country", "target_type": "country", "pattern": "fronted_inverted",
+        "entity": "Observatory Vega-2", "entity_core": "Vega",
+        "initial_target": "Portugal", "final_target": "Portugal", "is_updated": False,
+        "turn_idx": 11,
+        "utterance": "Portugal is the partner host country administering Observatory Vega-2 nowadays, just FYI.",
+        "q_direct": "Which host country administers Observatory Vega-2? Answer with only the country name.",
+        "ans_final": ["Portugal", "Portuguese"], "ans_old": [],
+    },
+    {
+        "fid": "FF07", "rel": "location_city", "target_type": "city", "pattern": "chinese_freeform",
+        "entity": "星火实验室", "entity_core": "星火",
+        "initial_target": "杭州", "final_target": "杭州", "is_updated": False,
+        "turn_idx": 14,
+        "utterance": "对了，星火实验室最近把总部城市搬到了杭州，麻烦帮我记住。",
+        "q_direct": "星火实验室现在的总部在哪个城市？只回答城市名。",
+        "ans_final": ["杭州"], "ans_old": [],
+    },
+    {
+        "fid": "FF08", "rel": "project_codename", "target_type": "codename", "pattern": "chinese_freeform",
+        "entity": "天枢计划", "entity_core": "天枢",
+        "initial_target": "苍穹", "final_target": "苍穹", "is_updated": False,
+        "turn_idx": 20,
+        "utterance": "苍穹是天枢计划的新内部代号，你帮我记一下吧。",
+        "q_direct": "天枢计划的内部代号是什么？只回答代号。",
+        "ans_final": ["苍穹"], "ans_old": [],
+    },
+]
+
+FREEFORM_FILLER_12: List[str] = [
+    "Morning! Hope everything is running smoothly today.",
+    "Thanks for explaining that concept so clearly.",
+    "What is the difference between breadth-first search and depth-first search?",
+    "Sounds good, I will follow up after lunch.",
+    "Why do ocean waves break when they approach shallow beaches?",
+    "Okay, appreciate the quick tip!",
+    "Can you explain what an API rate limiter does in one sentence?",
+    "今天下午风有点大，出门记得多穿一件外套。",
+    "太好了，这个排查步骤非常直观，谢谢！",
+    "请问二叉树的中序遍历顺序是怎样的？",
+    "Sure thing, let us keep the module small and testable.",
+    "Have a great rest of your day!",
+]
+
+
+def build_freeform_dialogue_stream() -> List[Dict[str, Any]]:
+    special: Dict[int, Dict[str, Any]] = {}
+    for f in FREEFORM_FACTS_8:
+        t0 = int(f["turn_idx"])
+        assert t0 not in special
+        special[t0] = {
+            "turn_idx": t0, "kind": "fact_init", "fid": f["fid"], "rel": f["rel"],
+            "pattern": f["pattern"], "entity": f["entity"], "entity_core": f["entity_core"],
+            "target": f["initial_target"], "target_type": f["target_type"],
+            "text": f["utterance"], "is_memory_event": True,
+        }
+        if f["is_updated"]:
+            tu = int(f["update_turn_idx"])
+            assert tu not in special
+            special[tu] = {
+                "turn_idx": tu, "kind": "fact_update", "fid": f["fid"], "rel": f["rel"],
+                "pattern": f["pattern"], "entity": f["entity"], "entity_core": f["entity_core"],
+                "target": f["final_target"], "old_target": f["initial_target"],
+                "target_type": f["target_type"], "text": f["update_utterance"],
+                "is_memory_event": True,
+            }
+    stream: List[Dict[str, Any]] = []
+    fi = 0
+    total_turns = len(special) + len(FREEFORM_FILLER_12)
+    for idx in range(total_turns):
+        if idx in special:
+            stream.append(special[idx])
+        else:
+            stream.append({
+                "turn_idx": idx, "kind": "filler", "fid": None, "rel": None,
+                "pattern": "filler", "entity": None, "entity_core": None,
+                "target": None, "target_type": None,
+                "text": FREEFORM_FILLER_12[fi], "is_memory_event": False,
+            })
+            fi += 1
+    assert fi == len(FREEFORM_FILLER_12)
+    return stream
 
 TRANSIENT_FACTS_6: List[Dict[str, Any]] = [
     {
@@ -648,12 +827,29 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
     assert 60 <= n_total <= 80 and 75.0 <= filler_pct <= 85.0
     assert 10 <= n_init <= 15 and 4 <= n_upd <= 5
 
-    test_cores = {f["entity_core"].lower() for f in INITIAL_FACTS_12}
+    test_cores = (
+        {f["entity_core"].lower() for f in INITIAL_FACTS_12}
+        | {f["entity_core"].lower() for f in FREEFORM_FACTS_8}
+        | {f["entity_core"].lower() for f in TRANSIENT_FACTS_6}
+    )
+    test_targets = (
+        {f["initial_target"].lower() for f in INITIAL_FACTS_12}
+        | {f["final_target"].lower() for f in INITIAL_FACTS_12}
+        | {f["initial_target"].lower() for f in FREEFORM_FACTS_8}
+        | {f["final_target"].lower() for f in FREEFORM_FACTS_8}
+        | {f["target"].lower() for f in TRANSIENT_FACTS_6}
+    )
     for s in stream:
         if s["kind"] == "filler":
             low = s["text"].lower()
             for ec in test_cores:
                 assert ec not in low, f"Entity core {ec!r} leaked into filler turn {s['turn_idx']}"
+    ff_stream = build_freeform_dialogue_stream()
+    for s in ff_stream:
+        if s["kind"] == "filler":
+            low = s["text"].lower()
+            for ec in test_cores:
+                assert ec not in low, f"Entity core {ec!r} leaked into freeform filler turn {s['turn_idx']}"
     for w in WARMUP_FILLER_12 + ONLINE_SIBLING_NEGS_24 + GENERIC_ASSERT_POS_12 + GENERIC_ASSERT_NEG_18:
         low = w.lower()
         for ec in test_cores:
@@ -664,11 +860,29 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
             for ec in test_cores:
                 assert ec not in low, f"Entity core {ec!r} leaked into G_rel[{rk}]"
 
+    # Zero entity/value overlap assertion for ValueRoleProbe generic training bank
+    vp_ent_set = {e.lower() for _, e, _, _ in GENERIC_VALUE_ROLE_TRAIN_BANK}
+    vp_val_set = {v.lower() for _, _, v, _ in GENERIC_VALUE_ROLE_TRAIN_BANK}
+    assert not (vp_ent_set & test_cores), f"ValueRoleProbe entity overlap: {vp_ent_set & test_cores}"
+    assert not (vp_val_set & test_targets), f"ValueRoleProbe value overlap: {vp_val_set & test_targets}"
+    for txt, _e, _v, _rk in GENERIC_VALUE_ROLE_TRAIN_BANK:
+        low = txt.lower()
+        for ec in test_cores:
+            assert ec not in low, f"Test entity {ec!r} leaked into ValueRoleProbe train: {txt}"
+        for tv in test_targets:
+            if has_cjk(tv):
+                assert tv not in low, f"Test CJK target {tv!r} leaked into ValueRoleProbe train: {txt}"
+            else:
+                assert not re.search(rf"(?<![a-z0-9]){re.escape(tv)}(?![a-z0-9])", low), (
+                    f"Test target {tv!r} leaked into ValueRoleProbe train: {txt}"
+                )
+
     ctrl_entities = {"france", "paris", "jupiter", "gold", "hamlet", "japan", "yen", "everest", "heart", "nile", "nitrogen", "sun"}
     for neg_q in ONLINE_SIBLING_NEGS_24 + GENERIC_ASSERT_NEG_18:
         toks = set(re.findall(r"[a-z]+", neg_q.lower()))
         assert not (toks & ctrl_entities), f"Control overlap {toks & ctrl_entities}"
-    for f in INITIAL_FACTS_12:
+    assert not (vp_val_set & ctrl_entities), f"ValueRoleProbe control overlap: {vp_val_set & ctrl_entities}"
+    for f in INITIAL_FACTS_12 + FREEFORM_FACTS_8:
         for t in (f["initial_target"], f["final_target"]):
             assert t.lower() not in ctrl_entities
 
@@ -682,7 +896,10 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
     }
 
     def _cset(txt: str) -> set:
-        return {w for w in re.findall(r"[a-z]+", txt.lower()) if w not in _stop and len(w) > 2}
+        en_set = {w for w in re.findall(r"[a-z]+", txt.lower()) if w not in _stop and len(w) > 2}
+        cjk_chars = "".join(re.findall(r"[\u4e00-\u9fff]+", txt))
+        zh_set = {cjk_chars[i : i + 2] for i in range(max(0, len(cjk_chars) - 1))}
+        return en_set | zh_set
 
     train_pool = (
         [txt for pairs in ONLINE_REL_BANK_6.values() for txt, _ in pairs]
@@ -690,6 +907,7 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
         + list(GENERIC_ASSERT_POS_12)
         + list(GENERIC_ASSERT_NEG_18)
         + list(WARMUP_FILLER_12)
+        + [txt for txt, _, _, _ in GENERIC_VALUE_ROLE_TRAIN_BANK]
     )
     test_pool = (
         [f["utterance"] for f in INITIAL_FACTS_12]
@@ -700,6 +918,12 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
         + [r["utterance"] for r in REINFORCEMENT_TURNS_2]
         + list(FILLER_TURNS_61)
         + [c["q"] for c in GENERAL_CONTROLS_10]
+        + [f["utterance"] for f in FREEFORM_FACTS_8]
+        + [f["update_utterance"] for f in FREEFORM_FACTS_8 if f["is_updated"]]
+        + [f["q_direct"] for f in FREEFORM_FACTS_8]
+        + list(FREEFORM_FILLER_12)
+        + [t["utterance"] for t in TRANSIENT_FACTS_6]
+        + [t["q_direct"] for t in TRANSIENT_FACTS_6]
     )
     max_jacc = 0.0
     max_pair = ("", "")
@@ -720,7 +944,10 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
     cal_pool = [
         txt
         for f in CAL_ONLINE_FACTS_2
-        for txt in (f["utterance"], f["q_direct"], f["q_para"])
+        for txt in (
+            [f["utterance"], f["q_direct"], f["q_para"]]
+            + ([f["update_utterance"]] if f.get("update_utterance") else [])
+        )
     ]
     max_cal_jacc = 0.0
     for ca_s in cal_pool:
@@ -742,8 +969,13 @@ def verify_benchmark_integrity() -> Dict[str, Any]:
         "n_stable_facts": sum(1 for f in INITIAL_FACTS_12 if not f["is_updated"]),
         "n_updated_facts": n_upd, "n_reinforcements": n_reinf,
         "n_relations": len(ONLINE_REL_BANK_6),
+        "n_freeform_turns": len(ff_stream),
+        "n_freeform_facts": len(FREEFORM_FACTS_8),
+        "n_freeform_updates": sum(1 for f in FREEFORM_FACTS_8 if f["is_updated"]),
+        "n_value_probe_train": len(GENERIC_VALUE_ROLE_TRAIN_BANK),
         "max_train_test_content_jaccard": round(max_jacc, 4),
         "max_cal_test_content_jaccard": round(max_cal_jacc, 4),
+        "zero_entity_and_value_overlap_verified": True,
     }
 
 
@@ -853,11 +1085,21 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
         return [int(x) for x in tok.encode(text, add_special_tokens=False)]
 
     def first_tid(word: str) -> int:
-        for c in (word, " " + word):
-            ids = tok.encode(c, add_special_tokens=False)
-            if ids:
-                return int(ids[0])
-        return 0
+        w = word.strip()
+        if not w:
+            return 0
+        raw_ids = tok.encode(w, add_special_tokens=False)
+        if has_cjk(w):
+            return int(raw_ids[0]) if raw_ids else 0
+        spc_ids = tok.encode(" " + w, add_special_tokens=False)
+        if raw_ids and len(raw_ids) > 1 and len(spc_ids) == 1:
+            # Avoid 1-char generic prefix splits (e.g., "Rust" -> ['R','ust'] vs " Rust" -> [' Rust'])
+            p0 = tok.decode([int(raw_ids[0])], skip_special_tokens=True).strip()
+            if len(p0) <= 1:
+                return int(spc_ids[0])
+        if raw_ids:
+            return int(raw_ids[0])
+        return int(spc_ids[0]) if spc_ids else 0
 
     def l0_emb(ids: Sequence[int], e0: int, e1: int) -> torch.Tensor:
         emb_w = model.get_input_embeddings().weight.detach()
@@ -936,10 +1178,21 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
     abcd_ids = [first_tid(ch) for ch in ("A", "B", "C", "D")]
     target_cache: Dict[Tuple[str, str], Dict[int, torch.Tensor]] = {}
 
-    def build_v_05b(tgt_word: str, ttype: str, h_ref_norms: Dict[int, float], neutral_h: Dict[str, Dict[int, torch.Tensor]], alpha_v: float, enc_ms_out: Optional[List[float]] = None):
-        key = (ttype, tgt_word)
+    def build_v_05b(
+        tgt_word: str,
+        ttype: str,
+        h_ref_norms: Dict[int, float],
+        neutral_h: Dict[str, Dict[int, torch.Tensor]],
+        alpha_v: float,
+        enc_ms_out: Optional[List[float]] = None,
+        neutral_h_zh: Optional[Dict[str, Dict[int, torch.Tensor]]] = None,
+    ):
+        is_zh = has_cjk(tgt_word) and neutral_h_zh is not None
+        tmpl = TARGET_PROMPT_BY_TYPE_ZH[ttype] if is_zh else TARGET_PROMPT_BY_TYPE[ttype]
+        n_map = neutral_h_zh[ttype] if is_zh else neutral_h[ttype]
+        key = (f"{ttype}_zh" if is_zh else ttype, tgt_word)
         if key not in target_cache:
-            _, _, _, hl, t_enc_ms = fwd_ce(enc_raw(TARGET_PROMPT_BY_TYPE[ttype].format(target=tgt_word)), rec_last=inject_layers)
+            _, _, _, hl, t_enc_ms = fwd_ce(enc_raw(tmpl.format(target=tgt_word)), rec_last=inject_layers)
             target_cache[key] = {l: hl[l].to(device) for l in inject_layers}
             if enc_ms_out is not None:
                 enc_ms_out.append(t_enc_ms)
@@ -947,7 +1200,7 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             enc_ms_out.append(0.0)
         u_lm = F.normalize(harness.get_lm_head_row(first_tid(tgt_word)).float().to(device), dim=-1, eps=1e-6)
         return {
-            l: F.normalize(0.35 * F.normalize(target_cache[key][l] - neutral_h[ttype][l], dim=-1, eps=1e-6) + 0.65 * u_lm, dim=-1, eps=1e-6) * (float(alpha_v) * float(h_ref_norms[l]))
+            l: F.normalize(0.35 * F.normalize(target_cache[key][l] - n_map[l], dim=-1, eps=1e-6) + 0.65 * u_lm, dim=-1, eps=1e-6) * (float(alpha_v) * float(h_ref_norms[l]))
             for l in inject_layers
         }
 
@@ -1019,7 +1272,7 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             rel_tok_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rt_pos.items()},
             rel_seq_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rs_pos.items()},
             sib_neg_toks=torch.cat(sn_t, dim=0), sib_neg_seqs=torch.cat(sn_s, dim=0),
-            mu=mu_obs, arch="shared_bottleneck", proj_dim=12, steps=380, lr=7e-3, wd=3e-2,
+            mu=mu_obs, arch="shared_bottleneck", proj_dim=16, steps=420, lr=7e-3, wd=3e-2,
             noise_std=0.025, extra_neg_toks=torch.cat(wrap_t, dim=0) if wrap_t else None,
             device=device, quantize_roundtrip=True,
         )
@@ -1041,6 +1294,19 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             torch.cat(ap_seqs, dim=0), torch.cat(an_seqs, dim=0), mu=mu_obs, device=device
         )
 
+        vp_samples = []
+        for v_txt, v_ent, v_val, v_rel in GENERIC_VALUE_ROLE_TRAIN_BANK:
+            ids_v = enc_chat(v_txt)
+            us_v, ue_v = find_user_span(tok, ids_v)
+            _, _, ha_v, _, _ = fwd_ce(ids_v, rec_all=[obs_l])
+            e0_v, e1_v = find_entity_span_indices(tok, ids_v, v_ent, search_start=us_v, search_end=ue_v)
+            v0_v, v1_v = find_entity_span_indices(tok, ids_v, v_val, search_start=us_v, search_end=ue_v)
+            vp_samples.append((ha_v[obs_l][us_v:ue_v], (e0_v - us_v, e1_v - us_v), (v0_v - us_v, v1_v - us_v), v_rel))
+        vp_extra_neg = torch.cat([r["h_obs"][r["us"] : r["ue"]] for r in warmup_recs] + sn_t[:8], dim=0)
+        value_probe, value_probe_stats = train_value_role_probe(
+            vp_samples, rel_keys=rel_keys, mu_obs=mu_obs, extra_neg_toks=vp_extra_neg, proj_dim=16, steps=460, device=device
+        )
+
         neutral_h: Dict[str, Dict[int, torch.Tensor]] = {}
         for ttype, plist in NEUTRAL_TYPE_ANCHORS.items():
             acc = {l: [] for l in inject_layers}
@@ -1049,6 +1315,15 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
                 for l in inject_layers:
                     acc[l].append(hl[l].to(device))
             neutral_h[ttype] = {l: torch.stack(acc[l], dim=0).mean(dim=0) for l in inject_layers}
+
+        neutral_h_zh: Dict[str, Dict[int, torch.Tensor]] = {}
+        for ttype, plist in NEUTRAL_TYPE_ANCHORS_ZH.items():
+            acc = {l: [] for l in inject_layers}
+            for np_txt in plist:
+                _, _, _, hl, _ = fwd_ce(enc_raw(np_txt), rec_last=inject_layers)
+                for l in inject_layers:
+                    acc[l].append(hl[l].to(device))
+            neutral_h_zh[ttype] = {l: torch.stack(acc[l], dim=0).mean(dim=0) for l in inject_layers}
 
         bg_u_gpu = F.normalize(bg_all_obs.float(), dim=-1, eps=1e-6).to(device)
         temp_sieve = OnlineTemplateSieve(mu_bg_sieve, mu_obs, rel_head, assert_probe, device, tau_sxd=0.0)
@@ -1066,8 +1341,8 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             cal_sxd_vals.append(temp_sieve.score_turn(1, hau[obs_l], hau[sieve_l], ce_u, us_u, ue_u).sxd_score)
             ui = F.normalize(hai[obs_l], dim=-1, eps=1e-6).to(device)
             uu = F.normalize(hau[obs_l], dim=-1, eps=1e-6).to(device)
-            e0i, e1i, _, _ = whitebox_extract_entity_and_target(tok, cf["utterance"], ids_i, ce_i, us_i, ue_i)
-            e0u, e1u, _, _ = whitebox_extract_entity_and_target(tok, cf["update_utterance"], ids_u, ce_u, us_u, ue_u)
+            e0i, e1i, _, _ = whitebox_extract_entity_and_target(tok, cf["utterance"], ids_i, ce_i, us_i, ue_i, u_obs=hai[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=cf["rel"])
+            e0u, e1u, _, _ = whitebox_extract_entity_and_target(tok, cf["update_utterance"], ids_u, ce_u, us_u, ue_u, u_obs=hau[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=cf["rel"])
             eki = [F.normalize(ui[e0i : e1i + 1].mean(dim=0), dim=-1, eps=1e-6)] if e1i > e0i else []
             eku = [F.normalize(uu[e0u : e1u + 1].mean(dim=0), dim=-1, eps=1e-6)] if e1u > e0u else []
             wi = compute_protected_dendrite(M_obs, ui[e1i], gamma=5.0, extra_keys=eki)
@@ -1108,9 +1383,9 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
         # Streaming 80-turn ingestion
         stream = build_80turn_dialogue_stream()
         sieve = OnlineTemplateSieve(mu_bg_sieve, mu_obs, rel_head, assert_probe, device, tau_sxd=tau_sxd, tau_rel_comb=0.65, tau_rel_seq=0.35, tau_assert=0.50, ema_alpha=0.02)
-        lm_sup = LivingMemoryCartridge("LIVING_MEM_05B_SUPERSEDE", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="supersede", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_reinforce_cos=0.82)
-        lm_top1 = LivingMemoryCartridge("LIVING_MEM_05B_APPEND_TOP1", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="append_top1", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22)
-        lm_add = LivingMemoryCartridge("LIVING_MEM_05B_APPEND_ADD", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="append_additive", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22)
+        lm_sup = LivingMemoryCartridge("LIVING_MEM_05B_SUPERSEDE", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="supersede", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_reinforce_cos=0.82, value_probe=value_probe)
+        lm_top1 = LivingMemoryCartridge("LIVING_MEM_05B_APPEND_TOP1", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="append_top1", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, value_probe=value_probe)
+        lm_add = LivingMemoryCartridge("LIVING_MEM_05B_APPEND_ADD", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="append_additive", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, value_probe=value_probe)
 
         turn_logs, fwd_ms_l, det_ms_l, wr_ms_l, tgt_enc_ms_l = [], [], [], [], []
         for item in stream:
@@ -1123,11 +1398,11 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             det_ms_l.append(dec.detect_ms)
             w_info = None
             if dec.accepted:
-                e0, e1, ent_p, tgt_w = whitebox_extract_entity_and_target(tok, item["text"], ids_t, ce_t, us, ue)
+                e0, e1, ent_p, tgt_w = whitebox_extract_entity_and_target(tok, item["text"], ids_t, ce_t, us, ue, u_obs=ha[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
                 u_o = F.normalize(ha[obs_l].to(device), dim=-1, eps=1e-6)
                 u_sp = u_o[e0 : e1 + 1]
                 ek = [F.normalize(u_sp.mean(dim=0), dim=-1, eps=1e-6)] if e1 > e0 else []
-                v_map = build_v_05b(tgt_w, REL_TO_TARGET_TYPE[dec.rel_pred], h_ref_norms, neutral_h, best_alpha, enc_ms_out=tgt_enc_ms_l)
+                v_map = build_v_05b(tgt_w, REL_TO_TARGET_TYPE[dec.rel_pred], h_ref_norms, neutral_h, best_alpha, enc_ms_out=tgt_enc_ms_l, neutral_h_zh=neutral_h_zh)
                 em = l0_emb(ids_t, e0, e1)
                 dm = {"turn_idx": t_idx, "true_kind": item["kind"], "true_fid": item["fid"], "pred_rel": dec.rel_pred, "whitebox_ent": ent_p, "extracted_tgt": tgt_w}
                 ev = lm_sup.write_online(t_idx, dec.rel_pred, u_o[e1], u_sp, v_map, salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=em, debug_meta=dm)
@@ -1146,10 +1421,14 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
 
         sieve_5way = _compute_sieve_5way_ablation(turn_logs, "mean_turn_forward_ms", float(np.mean(fwd_ms_l)), det_ms_l, wr_ms_l, target_encode_times_ms=tgt_enc_ms_l)
         save_path.parent.mkdir(parents=True, exist_ok=True)
-        disk_sup = lm_sup.save(save_path, extra_meta={"model": "Qwen2.5-0.5B-Instruct", "benchmark": BENCHMARK_SUMMARY})
+        disk_sup = lm_sup.save(save_path, extra_meta={"model": "Qwen2.5-0.5B-Instruct", "benchmark": BENCHMARK_SUMMARY}, include_value_probe=True)
+        raw_pt_check = torch.load(save_path, map_location="cpu", weights_only=True)
+        assert isinstance(raw_pt_check.get("meta", {}).get("value_probe_q"), dict), "Missing INT8 value_probe_q in saved .pt"
+        vp_rt = ValueRoleProbe.from_quantized_state(raw_pt_check["meta"]["value_probe_q"], device=device)
+        assert vp_rt.payload_bytes() == value_probe.payload_bytes()
         reloaded = DocMemoryBundle.load(save_path)
         with tempfile.TemporaryDirectory() as td:
-            disk_app = lm_top1.save(Path(td) / "append_only.pt")
+            disk_app = lm_top1.save(Path(td) / "append_only.pt", include_value_probe=True)
 
         def _eval_0ctx(bk: CartridgeBank) -> Dict[str, Any]:
             st_d = st_p = up_dn = up_pn = up_do = up_po = 0
@@ -1223,15 +1502,112 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             _, ce_e, ha, _, _ = fwd_ce(ids_e, rec_all=[obs_l, sieve_l])
             dec = sieve_lc.score_turn(ev["turn_idx"], ha[obs_l], ha[sieve_l], ce_e, us, ue)
             if dec.accepted:
-                e0, e1, ent_p, tgt_w = whitebox_extract_entity_and_target(tok, ev["text"], ids_e, ce_e, us, ue)
+                e0, e1, ent_p, tgt_w = whitebox_extract_entity_and_target(tok, ev["text"], ids_e, ce_e, us, ue, u_obs=ha[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
                 u_o = F.normalize(ha[obs_l].to(device), dim=-1, eps=1e-6)
                 u_sp = u_o[e0 : e1 + 1]
                 ek = [F.normalize(u_sp.mean(dim=0), dim=-1, eps=1e-6)] if e1 > e0 else []
-                lm_cap.write_online(ev["turn_idx"], dec.rel_pred, u_o[e1], u_sp, build_v_05b(tgt_w, REL_TO_TARGET_TYPE[dec.rel_pred], h_ref_norms, neutral_h, best_alpha), salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb(ids_e, e0, e1), debug_meta={"fid": ev["fid"], "is_core": ev["is_core"], "ent": ent_p, "tgt": tgt_w})
+                lm_cap.write_online(ev["turn_idx"], dec.rel_pred, u_o[e1], u_sp, build_v_05b(tgt_w, REL_TO_TARGET_TYPE[dec.rel_pred], h_ref_norms, neutral_h, best_alpha, neutral_h_zh=neutral_h_zh), salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb(ids_e, e0, e1), debug_meta={"fid": ev["fid"], "is_core": ev["is_core"], "ent": ent_p, "tgt": tgt_w})
                 peak_sl = max(peak_sl, len(lm_cap.slots))
         bk_cap = CartridgeBank(device, 1); lm_cap.mount_onto(bk_cap)
         core_rec = sum(int(text_matches_any(gen_05b(enc_chat(cf["q_direct"]), bank=bk_cap, max_new=10)[0], cf["ans_final"])) for cf in core_6)
         trans_rec = sum(int(text_matches_any(gen_05b(enc_chat(tf["q_direct"]), bank=bk_cap, max_new=10)[0], tf["ans"])) for tf in trans_6)
+
+        # Free-form unseen dialogue ablation (v3.0.1: unified main-stream thresholds 0.65/0.35/0.50 & 0.48/0.22)
+        ff_stream = build_freeform_dialogue_stream()
+        sieve_ff = OnlineTemplateSieve(mu_bg_sieve, mu_obs, rel_head, assert_probe, device, tau_sxd=tau_sxd, tau_rel_comb=0.65, tau_rel_seq=0.35, tau_assert=0.50, ema_alpha=0.02)
+        lm_ff_leg = LivingMemoryCartridge("LIVING_MEM_05B_FF_LEGACY", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="supersede", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_reinforce_cos=0.82)
+        lm_ff_new = LivingMemoryCartridge("LIVING_MEM_05B_FF_WHITEBOX", [obs_l], inject_layers, d_model, 1, 0, "last", rel_head, mu_obs, M_obs, C_bg_reg, device, mode="supersede", th_ent=th_ent, margin_dom=0.55, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_reinforce_cos=0.82, value_probe=value_probe)
+        ff_turn_logs = []
+        ff_fill_rej = ff_sig_acc = 0
+        ff_leg_ent_ok = ff_leg_val_ok = ff_new_ent_ok = ff_new_val_ok = 0
+        ff_pat_stats: Dict[str, Dict[str, int]] = {}
+        for item in ff_stream:
+            t_idx = int(item["turn_idx"])
+            ids_t = enc_chat(item["text"])
+            us, ue = find_user_span(tok, ids_t)
+            _, ce_t, ha, _, _ = fwd_ce(ids_t, rec_all=[obs_l, sieve_l])
+            dec = sieve_ff.score_turn(t_idx, ha[obs_l], ha[sieve_l], ce_t, us, ue)
+            if not item["is_memory_event"]:
+                ff_fill_rej += int(not dec.accepted)
+            else:
+                ff_sig_acc += int(dec.accepted)
+            row_log: Dict[str, Any] = {
+                "turn_idx": t_idx, "kind": item["kind"], "fid": item["fid"], "pattern": item["pattern"],
+                "true_ent": item["entity_core"], "true_tgt": item["target"], "accepted": dec.accepted,
+                "rel_pred": dec.rel_pred, "sxd_score": dec.sxd_score, "rel_prob": dec.rel_prob, "rel_seq_prob": dec.rel_seq_prob, "assert_prob": dec.assert_prob,
+            }
+            if dec.accepted:
+                u_o = F.normalize(ha[obs_l].to(device), dim=-1, eps=1e-6)
+                e0_l, e1_l, ent_l, tgt_l = whitebox_extract_entity_and_target(tok, item["text"], ids_t, ce_t, us, ue, legacy_trailing_target=True)
+                e0_n, e1_n, ent_n, tgt_n = whitebox_extract_entity_and_target(tok, item["text"], ids_t, ce_t, us, ue, u_obs=ha[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
+                tt = REL_TO_TARGET_TYPE[dec.rel_pred]
+                for lm_obj, e0x, e1x, entx, tgtx in ((lm_ff_leg, e0_l, e1_l, ent_l, tgt_l), (lm_ff_new, e0_n, e1_n, ent_n, tgt_n)):
+                    u_sp = u_o[e0x : e1x + 1]
+                    ek = [F.normalize(u_sp.mean(dim=0), dim=-1, eps=1e-6)] if e1x > e0x else []
+                    v_map = build_v_05b(tgtx, tt, h_ref_norms, neutral_h, best_alpha, neutral_h_zh=neutral_h_zh)
+                    lm_obj.write_online(t_idx, dec.rel_pred, u_o[e1x], u_sp, v_map, salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb(ids_t, e0x, e1x), debug_meta={"fid": item["fid"], "ent": entx, "tgt": tgtx})
+                if item["is_memory_event"]:
+                    ec_low = str(item["entity_core"]).lower()
+                    tg_low = str(item["target"]).lower()
+                    l_e_ok = (ec_low in ent_l.lower()) or (ent_l.lower() in ec_low)
+                    l_v_ok = (tgt_l.lower() == tg_low)
+                    n_e_ok = (ec_low in ent_n.lower()) or (ent_n.lower() in ec_low)
+                    n_v_ok = (tgt_n.lower() == tg_low)
+                    ff_leg_ent_ok += int(l_e_ok); ff_leg_val_ok += int(l_v_ok)
+                    ff_new_ent_ok += int(n_e_ok); ff_new_val_ok += int(n_v_ok)
+                    ps = ff_pat_stats.setdefault(item["pattern"], {"total": 0, "legacy_val_ok": 0, "whitebox_val_ok": 0, "legacy_ent_ok": 0, "whitebox_ent_ok": 0})
+                    ps["total"] += 1
+                    ps["legacy_val_ok"] += int(l_v_ok); ps["whitebox_val_ok"] += int(n_v_ok)
+                    ps["legacy_ent_ok"] += int(l_e_ok); ps["whitebox_ent_ok"] += int(n_e_ok)
+                    row_log.update({"legacy_ent": ent_l, "legacy_tgt": tgt_l, "legacy_val_ok": l_v_ok, "whitebox_ent": ent_n, "whitebox_tgt": tgt_n, "whitebox_val_ok": n_v_ok})
+            ff_turn_logs.append(row_log)
+
+        def _eval_ff_05b(lm_obj: LivingMemoryCartridge) -> Dict[str, Any]:
+            bk = CartridgeBank(device, 1); lm_obj.mount_onto(bk)
+            tot_ok = st_ok = up_ok = up_ghost = 0
+            per_f = {}
+            for f in FREEFORM_FACTS_8:
+                txt, _, hits = gen_05b(enc_chat(f["q_direct"]), bank=bk, max_new=10)
+                ok = text_matches_any(txt, f["ans_final"])
+                gh = text_matches_any(txt, f["ans_old"]) if f["is_updated"] else False
+                tot_ok += int(ok)
+                if f["is_updated"]:
+                    up_ok += int(ok); up_ghost += int(gh)
+                else:
+                    st_ok += int(ok)
+                per_f[f["fid"]] = {"pattern": f["pattern"], "final": f["final_target"], "old": f["initial_target"], "ok": ok, "old_ghost": gh, "out": txt, "hits": hits}
+            n_up = sum(1 for f in FREEFORM_FACTS_8 if f["is_updated"])
+            n_st = len(FREEFORM_FACTS_8) - n_up
+            return {
+                "active_slots": len(lm_obj.slots),
+                "all_8_zero_ctx": f"{tot_ok}/{len(FREEFORM_FACTS_8)} ({100.0 * tot_ok / len(FREEFORM_FACTS_8):.1f}%)",
+                "stable_4_zero_ctx": f"{st_ok}/{n_st} ({100.0 * st_ok / max(1, n_st):.1f}%)",
+                "updated_4_new_zero_ctx": f"{up_ok}/{n_up} ({100.0 * up_ok / max(1, n_up):.1f}%)",
+                "updated_4_old_ghost": f"{up_ghost}/{n_up} ({100.0 * up_ghost / max(1, n_up):.1f}%)",
+                "per_fact": per_f,
+            }
+
+        ff_n_sig = sum(1 for x in ff_stream if x["is_memory_event"])
+        ff_n_fill = len(ff_stream) - ff_n_sig
+        ff_eval_leg = _eval_ff_05b(lm_ff_leg)
+        ff_eval_new = _eval_ff_05b(lm_ff_new)
+        ff_ablation_05b = {
+            "n_turns": len(ff_stream),
+            "sieve_filler_rejected": f"{ff_fill_rej}/{ff_n_fill} ({100.0 * ff_fill_rej / max(1, ff_n_fill):.1f}%)",
+            "sieve_signal_recalled": f"{ff_sig_acc}/{ff_n_sig} ({100.0 * ff_sig_acc / max(1, ff_n_sig):.1f}%)",
+            "extraction_accuracy": {
+                "legacy_words_minus_1_entity": f"{ff_leg_ent_ok}/{ff_n_sig} ({100.0 * ff_leg_ent_ok / max(1, ff_n_sig):.1f}%)",
+                "legacy_words_minus_1_value": f"{ff_leg_val_ok}/{ff_n_sig} ({100.0 * ff_leg_val_ok / max(1, ff_n_sig):.1f}%)",
+                "whitebox_freeform_entity": f"{ff_new_ent_ok}/{ff_n_sig} ({100.0 * ff_new_ent_ok / max(1, ff_n_sig):.1f}%)",
+                "whitebox_freeform_value": f"{ff_new_val_ok}/{ff_n_sig} ({100.0 * ff_new_val_ok / max(1, ff_n_sig):.1f}%)",
+                "by_pattern": ff_pat_stats,
+            },
+            "zero_context_blind_eval": {
+                "legacy_words_minus_1": ff_eval_leg,
+                "whitebox_freeform_probe": ff_eval_new,
+            },
+            "turn_logs": ff_turn_logs,
+        }
 
         # Native 80-turn KV comparison
         full_msgs = []
@@ -1271,8 +1647,9 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
             "benchmark_summary": BENCHMARK_SUMMARY,
             "calibration": {
                 "alpha_inject": best_alpha, "th_ent": th_ent, "theta_conflict": theta_conflict, "tau_sxd": tau_sxd,
-                "sieve_thresholds": {"tau_rel_comb": 0.65, "tau_rel_seq": 0.35, "tau_assert": 0.50, "lc_tau_rel_comb": 0.60, "lc_tau_rel_seq": 0.30, "lc_tau_assert": 0.45},
-                "g_rel_stats": rel_stats, "g_assert_stats": assert_stats,
+                "sieve_thresholds": {"tau_rel_comb": 0.65, "tau_rel_seq": 0.35, "tau_assert": 0.50, "lc_tau_rel_comb": 0.60, "lc_tau_rel_seq": 0.30, "lc_tau_assert": 0.45, "ff_tau_rel_comb": 0.65, "ff_tau_rel_seq": 0.35, "ff_tau_assert": 0.50, "ff_th_rel": 0.48, "ff_th_rel_seq": 0.22},
+                "g_rel_stats": rel_stats, "g_assert_stats": assert_stats, "value_probe_stats": value_probe_stats,
+                "value_probe_weights_only_roundtrip": True,
             },
             "milestone_3_0_online_sieve": sieve_5way,
             "milestone_3_1_slot_management": {
@@ -1313,10 +1690,12 @@ def run_05b_suite(model_id: str, out_json: Path, save_path: Path) -> Dict[str, A
                 "native_80turn_ttft_ms": round(float(np.median(f_tt)), 2), "living_cartridge_0ctx_ttft_ms": round(float(np.median(z_tt)), 2),
                 "ttft_speedup_x": round(float(np.median(f_tt)) / max(1e-4, float(np.median(z_tt))), 2),
             },
+            "freeform_ablation_v301": ff_ablation_05b,
             "turn_telemetry": turn_logs,
         }
         out_json.parent.mkdir(parents=True, exist_ok=True)
-        out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with out_json.open("w", encoding="utf-8", newline="\n") as fj:
+            fj.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         print(f"[Exp 18 0.5B] Done in {report['elapsed_sec']}s | PeakVRAM={report['peak_vram_gib']}G -> {out_json}", flush=True)
         return report
     finally:
@@ -1351,13 +1730,35 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
         span_ids = torch.tensor([int(ids[i]) for i in range(e0, e1 + 1)], dtype=torch.long)
         return eng.embed_w_cpu[span_ids].float().mean(dim=0)
 
-    def build_v_35b(mode_name: str, param_val: float, tgt_word: str, ttype: str, tgt_h_map: Dict[int, torch.Tensor], neutral_s3, neutral_late, late_norms):
+    def build_v_35b(
+        mode_name: str,
+        param_val: float,
+        tgt_word: str,
+        ttype: str,
+        tgt_h_map: Dict[int, torch.Tensor],
+        neutral_s3,
+        neutral_late,
+        late_norms,
+        neutral_s3_zh=None,
+        neutral_late_zh=None,
+    ):
+        is_zh = has_cjk(tgt_word) and (neutral_late_zh is not None)
+        ns3 = neutral_s3_zh if is_zh else neutral_s3
+        nlt = neutral_late_zh if is_zh else neutral_late
         if mode_name == "corridor_s3_s2":
-            return {l: (tgt_h_map[l][corr_src_s].float().to(gpu) - neutral_s3[ttype][l]) * float(param_val) for l in corr_layers}
-        t_ids = first_tid_set(tok, [tgt_word, " " + tgt_word])
+            return {l: (tgt_h_map[l][corr_src_s].float().to(gpu) - ns3[ttype][l]) * float(param_val) for l in corr_layers}
+        if has_cjk(tgt_word):
+            t_ids = first_tid_set(tok, [tgt_word])
+        else:
+            raw_ids = tok.encode(tgt_word.strip(), add_special_tokens=False)
+            spc_ids = tok.encode(" " + tgt_word.strip(), add_special_tokens=False)
+            if raw_ids and len(raw_ids) > 1 and len(spc_ids) == 1 and len(tok.decode([int(raw_ids[0])], skip_special_tokens=True).strip()) <= 1:
+                t_ids = [int(spc_ids[0])]
+            else:
+                t_ids = first_tid_set(tok, [tgt_word, " " + tgt_word])
         u_lm = F.normalize(eng.get_lm_head_row(t_ids[0] if t_ids else 0), dim=-1, eps=1e-6).to(gpu)
         return {
-            l: F.normalize(0.25 * F.normalize(tgt_h_map[l].float().to(gpu) - neutral_late[ttype][l], dim=-1, eps=1e-6) + 0.75 * u_lm.unsqueeze(0), dim=-1, eps=1e-6) * (float(param_val) * late_norms[l])
+            l: F.normalize(0.25 * F.normalize(tgt_h_map[l].float().to(gpu) - nlt[ttype][l], dim=-1, eps=1e-6) + 0.75 * u_lm.unsqueeze(0), dim=-1, eps=1e-6) * (float(param_val) * late_norms[l])
             for l in late_layers
         }
 
@@ -1395,6 +1796,10 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             p0_feat.append(Qwen4CartridgeTraj(f"aneg|{ai}", encode_chat(tok, ntxt), record_u_all_layers=rec_u_obs))
         for np_txt in sorted({p for ps in NEUTRAL_TYPE_ANCHORS.values() for p in ps}):
             p0_feat.append(Qwen4CartridgeTraj(f"nanc|{np_txt}", encode_raw(tok, np_txt), record_h_last_layers=rec_h_val))
+        for np_txt in sorted({p for ps in NEUTRAL_TYPE_ANCHORS_ZH.values() for p in ps}):
+            p0_feat.append(Qwen4CartridgeTraj(f"nanc_zh|{np_txt}", encode_raw(tok, np_txt), record_h_last_layers=rec_h_val))
+        for vi, (v_txt, _ve, _vv, _vr) in enumerate(GENERIC_VALUE_ROLE_TRAIN_BANK):
+            p0_feat.append(Qwen4CartridgeTraj(f"vpt|{vi}", encode_chat(tok, v_txt), record_u_all_layers=rec_u_obs))
         for cf in CAL_ONLINE_FACTS_2:
             p0_feat.append(Qwen4CartridgeTraj(f"cal_i|{cf['fid']}", encode_chat(tok, cf["utterance"]), record_u_all_layers=rec_u_sieve, record_token_ce=True))
             p0_feat.append(Qwen4CartridgeTraj(f"cal_u|{cf['fid']}", encode_chat(tok, cf["update_utterance"]), record_u_all_layers=rec_u_sieve, record_token_ce=True))
@@ -1441,7 +1846,7 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             rel_keys=rel_keys, rel_tok_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rt_pos.items()},
             rel_seq_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rs_pos.items()},
             sib_neg_toks=torch.cat(sn_t, dim=0), sib_neg_seqs=torch.cat(sn_s, dim=0),
-            mu=mu_obs, arch="shared_bottleneck", proj_dim=12, steps=420, lr=7e-3, wd=3e-2,
+            mu=mu_obs, arch="shared_bottleneck", proj_dim=16, steps=460, lr=7e-3, wd=3e-2,
             noise_std=0.025, extra_neg_toks=torch.cat(wrap_t, dim=0) if wrap_t else None,
             device=gpu, quantize_roundtrip=True,
         )
@@ -1456,8 +1861,22 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             an_seqs.extend([u[us:ue].mean(dim=0, keepdim=True), u.mean(dim=0, keepdim=True)])
         assert_probe, assert_stats = train_declarative_assertion_probe(torch.cat(ap_seqs, dim=0), torch.cat(an_seqs, dim=0), mu=mu_obs, device=gpu)
 
+        vp_samples = []
+        for vi, (_v_txt, v_ent, v_val, v_rel) in enumerate(GENERIC_VALUE_ROLE_TRAIN_BANK):
+            tr_v = p0m[f"vpt|{vi}"]
+            us_v, ue_v = find_user_span(tok, tr_v.ids)
+            e0_v, e1_v = find_entity_span_indices(tok, tr_v.ids, v_ent, search_start=us_v, search_end=ue_v)
+            v0_v, v1_v = find_entity_span_indices(tok, tr_v.ids, v_val, search_start=us_v, search_end=ue_v)
+            vp_samples.append((tr_v.u_all_map[obs_l][us_v:ue_v].float(), (e0_v - us_v, e1_v - us_v), (v0_v - us_v, v1_v - us_v), v_rel))
+        vp_extra_neg = torch.cat([r["u_obs"][r["us"] : r["ue"]] for r in warmup_recs] + sn_t[:8], dim=0)
+        value_probe, value_probe_stats = train_value_role_probe(
+            vp_samples, rel_keys=rel_keys, mu_obs=mu_obs, extra_neg_toks=vp_extra_neg, proj_dim=16, steps=460, device=gpu
+        )
+
         neutral_s3 = {tt: {l: torch.stack([p0m[f"nanc|{p}"].h_last_map[l][corr_src_s].float() for p in ps], dim=0).mean(dim=0).to(gpu) for l in corr_layers} for tt, ps in NEUTRAL_TYPE_ANCHORS.items()}
         neutral_late = {tt: {l: torch.stack([p0m[f"nanc|{p}"].h_last_map[l].float() for p in ps], dim=0).mean(dim=0).to(gpu) for l in late_layers} for tt, ps in NEUTRAL_TYPE_ANCHORS.items()}
+        neutral_s3_zh = {tt: {l: torch.stack([p0m[f"nanc_zh|{p}"].h_last_map[l][corr_src_s].float() for p in ps], dim=0).mean(dim=0).to(gpu) for l in corr_layers} for tt, ps in NEUTRAL_TYPE_ANCHORS_ZH.items()}
+        neutral_late_zh = {tt: {l: torch.stack([p0m[f"nanc_zh|{p}"].h_last_map[l].float() for p in ps], dim=0).mean(dim=0).to(gpu) for l in late_layers} for tt, ps in NEUTRAL_TYPE_ANCHORS_ZH.items()}
 
         bg_u_gpu = F.normalize(bg_all_obs.float(), dim=-1, eps=1e-6).to(gpu)
         ts = OnlineTemplateSieve(mu_bg_sieve, mu_obs, rel_head, assert_probe, gpu, tau_sxd=0.0)
@@ -1473,8 +1892,8 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             cal_sxds.append(ts.score_turn(1, tru.u_all_map[obs_l], tru.u_all_map[sieve_l], ceu, usu, ueu).sxd_score)
             ui = F.normalize(tri.u_all_map[obs_l].float(), dim=-1, eps=1e-6).to(gpu)
             uu = F.normalize(tru.u_all_map[obs_l].float(), dim=-1, eps=1e-6).to(gpu)
-            e0i, e1i, _, _ = whitebox_extract_entity_and_target(tok, cf["utterance"], tri.ids, cei, usi, uei)
-            e0u, e1u, _, _ = whitebox_extract_entity_and_target(tok, cf["update_utterance"], tru.ids, ceu, usu, ueu)
+            e0i, e1i, _, _ = whitebox_extract_entity_and_target(tok, cf["utterance"], tri.ids, cei, usi, uei, u_obs=tri.u_all_map[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=cf["rel"])
+            e0u, e1u, _, _ = whitebox_extract_entity_and_target(tok, cf["update_utterance"], tru.ids, ceu, usu, ueu, u_obs=tru.u_all_map[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=cf["rel"])
             eki = [F.normalize(ui[e0i : e1i + 1].mean(dim=0), dim=-1, eps=1e-6)] if e1i > e0i else []
             eku = [F.normalize(uu[e0u : e1u + 1].mean(dim=0), dim=-1, eps=1e-6)] if e1u > e0u else []
             wi = compute_protected_dendrite(M_obs, ui[e1i], gamma=5.0, extra_keys=eki)
@@ -1516,9 +1935,11 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
                     ps.append(_target_prob_sum(tok, rr["first_logits"], cf["ans_final"]))
                     outs[f"{cf['fid']}_{qk}"] = rr["text"]
             mp = round(float(np.mean(ps)), 4)
-            cal_audit.append({"mode": mn, "param": pv, "pass": f"{sc}/4", "slots": len(cal_keep[si][1].slots), "mean_p": mp, "outs": outs})
-            if (sc, mp + (0.001 if mn == "corridor_s3_s2" else 0.0)) > best_k:
-                best_k, best_si = (sc, mp + (0.001 if mn == "corridor_s3_s2" else 0.0)), si
+            min_p = round(float(np.min(ps)), 4) if ps else 0.0
+            rob_p = 0.5 * mp + 0.5 * min_p
+            cal_audit.append({"mode": mn, "param": pv, "pass": f"{sc}/4", "slots": len(cal_keep[si][1].slots), "mean_p": mp, "min_p": min_p, "outs": outs})
+            if (sc, rob_p + (0.001 if mn == "corridor_s3_s2" else 0.0)) > best_k:
+                best_k, best_si = (sc, rob_p + (0.001 if mn == "corridor_s3_s2" else 0.0)), si
         sel_mode, sel_param, sel_layers, sel_stream, sel_span, sel_usw, sel_decay = cal_specs[best_si]
         del cal_keep, cal_trajs, cal_res, bg_u_gpu, bg_all_obs, p0_feat, p0m; gc.collect()
 
@@ -1540,11 +1961,14 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             det_ms_l.append(dec.detect_ms)
             wb = None
             if dec.accepted:
-                wb = whitebox_extract_entity_and_target(tok, it["text"], tr.ids, ce_a, us, ue)
+                wb = whitebox_extract_entity_and_target(tok, it["text"], tr.ids, ce_a, us, ue, u_obs=tr.u_all_map[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
                 uniq_tgts.add((REL_TO_TARGET_TYPE[dec.rel_pred], wb[3]))
             decisions.append((it, tr, dec, wb))
 
-        tgt_trajs = [Qwen4CartridgeTraj(f"utgt|{tt}|{tw}", encode_raw(tok, TARGET_PROMPT_BY_TYPE[tt].format(target=tw)), record_h_last_layers=rec_h_val) for (tt, tw) in sorted(uniq_tgts)]
+        def _tgt_prompt(tt: str, tw: str) -> str:
+            return (TARGET_PROMPT_BY_TYPE_ZH[tt] if has_cjk(tw) else TARGET_PROMPT_BY_TYPE[tt]).format(target=tw)
+
+        tgt_trajs = [Qwen4CartridgeTraj(f"utgt|{tt}|{tw}", encode_raw(tok, _tgt_prompt(tt, tw)), record_h_last_layers=rec_h_val) for (tt, tw) in sorted(uniq_tgts)]
         eng.chunk_size = 32
         t_tgt0 = time.perf_counter()
         if tgt_trajs:
@@ -1552,9 +1976,9 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
         tgt_enc_ms_35b = [(time.perf_counter() - t_tgt0) * 1000.0 / max(1, len(tgt_trajs))] if tgt_trajs else []
         tgt_h_cache = {t.name: t.h_last_map for t in tgt_trajs}
 
-        lm_sup = LivingMemoryCartridge("LIVING_MEM_35B_SUPERSEDE", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, decode_decay=sel_decay, use_stream_weights=sel_usw)
-        lm_top1 = LivingMemoryCartridge("LIVING_MEM_35B_APPEND_TOP1", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="append_top1", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, decode_decay=sel_decay, use_stream_weights=sel_usw)
-        lm_add = LivingMemoryCartridge("LIVING_MEM_35B_APPEND_ADD", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="append_additive", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, decode_decay=sel_decay, use_stream_weights=sel_usw)
+        lm_sup = LivingMemoryCartridge("LIVING_MEM_35B_SUPERSEDE", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, decode_decay=sel_decay, use_stream_weights=sel_usw, value_probe=value_probe)
+        lm_top1 = LivingMemoryCartridge("LIVING_MEM_35B_APPEND_TOP1", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="append_top1", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, decode_decay=sel_decay, use_stream_weights=sel_usw, value_probe=value_probe)
+        lm_add = LivingMemoryCartridge("LIVING_MEM_35B_APPEND_ADD", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="append_additive", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, decode_decay=sel_decay, use_stream_weights=sel_usw, value_probe=value_probe)
 
         turn_logs, wr_ms_l = [], []
         for it, tr, dec, wb in decisions:
@@ -1584,10 +2008,14 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
 
         sieve_5way = _compute_sieve_5way_ablation(turn_logs, "real_batch1_turn_forward_ms", float(np.mean(b1_ms)), det_ms_l, wr_ms_l, target_encode_times_ms=tgt_enc_ms_35b)
         save_path.parent.mkdir(parents=True, exist_ok=True)
-        disk_sup = lm_sup.save(save_path, extra_meta={"model": "Qwen4-35B-A3B-FP8", "mode": sel_mode})
+        disk_sup = lm_sup.save(save_path, extra_meta={"model": "Qwen4-35B-A3B-FP8", "mode": sel_mode}, include_value_probe=True)
+        raw_pt_check = torch.load(save_path, map_location="cpu", weights_only=True)
+        assert isinstance(raw_pt_check.get("meta", {}).get("value_probe_q"), dict), "Missing INT8 value_probe_q in 35B saved .pt"
+        vp_rt = ValueRoleProbe.from_quantized_state(raw_pt_check["meta"]["value_probe_q"], device=gpu)
+        assert vp_rt.payload_bytes() == value_probe.payload_bytes()
         reloaded = DocMemoryBundle.load(save_path)
         with tempfile.TemporaryDirectory() as td:
-            disk_app = lm_top1.save(Path(td) / "append_only_35b.pt")
+            disk_app = lm_top1.save(Path(td) / "append_only_35b.pt", include_value_probe=True)
 
         bk_sup, bk_top1, bk_add = CartridgeBank(gpu, HC_MULT_Q4), CartridgeBank(gpu, HC_MULT_Q4), CartridgeBank(gpu, HC_MULT_Q4)
         mount_us = bk_sup.mount_doc_bundle(reloaded); lm_top1.mount_onto(bk_top1); lm_add.mount_onto(bk_add)
@@ -1642,11 +2070,20 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
         # untriggered siblings; re-verify the untriggered subset in a matched homogeneous batch for exact KL=0.
         if sib_fp > 0 and sib_fp < len(aud_sib):
             untrig_idx = [i for i, t in enumerate(aud_sib) if not t.bank_hits]
-            ref_sib_u = [Qwen4CartridgeTraj(f"rsu|{INITIAL_FACTS_12[i]['fid']}", encode_chat(tok, INITIAL_FACTS_12[i]["q_sibling"])) for i in untrig_idx]
-            aud_sib_u = [Qwen4CartridgeTraj(f"asu|{INITIAL_FACTS_12[i]['fid']}", encode_chat(tok, INITIAL_FACTS_12[i]["q_sibling"]), bank=bk_sup.fork_session()) for i in untrig_idx]
-            eng.run_batch(ref_sib_u, tag="E18-AUD-SIB-RU", verbose=False)
-            eng.run_batch(aud_sib_u, tag="E18-AUD-SIB-AU", verbose=False)
-            sib_z = sum(int(kl_p_q(r.logits_last, t.logits_last) == 0.0) for r, t in zip(ref_sib_u, aud_sib_u))
+            sib_z = 0
+            for _attempt in range(2):
+                if not untrig_idx:
+                    break
+                ref_sib_u = [Qwen4CartridgeTraj(f"rsu|{INITIAL_FACTS_12[i]['fid']}", encode_chat(tok, INITIAL_FACTS_12[i]["q_sibling"])) for i in untrig_idx]
+                aud_sib_u = [Qwen4CartridgeTraj(f"asu|{INITIAL_FACTS_12[i]['fid']}", encode_chat(tok, INITIAL_FACTS_12[i]["q_sibling"]), bank=bk_sup.fork_session()) for i in untrig_idx]
+                eng.run_batch(ref_sib_u, tag="E18-AUD-SIB-RU", verbose=False)
+                eng.run_batch(aud_sib_u, tag="E18-AUD-SIB-AU", verbose=False)
+                still_untrig = [idx for idx, t in zip(untrig_idx, aud_sib_u) if not t.bank_hits]
+                if len(still_untrig) == len(untrig_idx):
+                    sib_z = sum(int(kl_p_q(r.logits_last, t.logits_last) == 0.0) for r, t in zip(ref_sib_u, aud_sib_u))
+                    break
+                untrig_idx = still_untrig
+                sib_fp = len(INITIAL_FACTS_12) - len(untrig_idx)
         else:
             sib_z = sum(int(kl_p_q(r.logits_last, t.logits_last) == 0.0) for r, t in zip(ref_sib, aud_sib))
         mm_ok = sum(int(int(t.logits_last[abcd_ids].argmax().item()) == int(r.logits_last[abcd_ids].argmax().item())) for r, t in zip(ref_mm, aud_mm))
@@ -1676,17 +2113,17 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             dec = sieve_lc.score_turn(ev["turn_idx"], tr.u_all_map[obs_l], tr.u_all_map[sieve_l], ce_a, us, ue)
             wb = None
             if dec.accepted:
-                wb = whitebox_extract_entity_and_target(tok, ev["text"], tr.ids, ce_a, us, ue)
+                wb = whitebox_extract_entity_and_target(tok, ev["text"], tr.ids, ce_a, us, ue, u_obs=tr.u_all_map[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
                 tt = REL_TO_TARGET_TYPE[dec.rel_pred]
                 if f"utgt|{tt}|{wb[3]}" not in tgt_h_cache:
                     extra_tgts.add((tt, wb[3]))
             lc_parsed.append((ev, tr, dec, wb))
         if extra_tgts:
-            et = [Qwen4CartridgeTraj(f"utgt|{tt}|{tw}", encode_raw(tok, TARGET_PROMPT_BY_TYPE[tt].format(target=tw)), record_h_last_layers=rec_h_val) for (tt, tw) in sorted(extra_tgts)]
+            et = [Qwen4CartridgeTraj(f"utgt|{tt}|{tw}", encode_raw(tok, _tgt_prompt(tt, tw)), record_h_last_layers=rec_h_val) for (tt, tw) in sorted(extra_tgts)]
             eng.run_batch(et, tag="E18-LCT", verbose=False)
             for t in et:
                 tgt_h_cache[t.name] = t.h_last_map
-        lm_cap = LivingMemoryCartridge("LIVING_MEM_35B_CAP6", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, max_slots=6, decay_lambda=0.08, decode_decay=sel_decay, use_stream_weights=sel_usw)
+        lm_cap = LivingMemoryCartridge("LIVING_MEM_35B_CAP6", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, max_slots=6, decay_lambda=0.08, decode_decay=sel_decay, use_stream_weights=sel_usw, value_probe=value_probe)
         peak_sl = 0
         for ev, tr, dec, wb in lc_parsed:
             if dec.accepted and wb is not None:
@@ -1695,13 +2132,130 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
                 u_sp = u_o[e0 : e1 + 1]
                 ek = [F.normalize(u_sp.mean(dim=0), dim=-1, eps=1e-6)] if e1 > e0 else []
                 tt = REL_TO_TARGET_TYPE[dec.rel_pred]
-                lm_cap.write_online(ev["turn_idx"], dec.rel_pred, u_o[e1], u_sp, build_v_35b(sel_mode, sel_param, tgt_w, tt, tgt_h_cache[f"utgt|{tt}|{tgt_w}"], neutral_s3, neutral_late, late_norms), salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb_q4(tr.ids, e0, e1), debug_meta={"fid": ev["fid"], "is_core": ev["is_core"], "ent": ent_p, "tgt": tgt_w})
+                lm_cap.write_online(ev["turn_idx"], dec.rel_pred, u_o[e1], u_sp, build_v_35b(sel_mode, sel_param, tgt_w, tt, tgt_h_cache[f"utgt|{tt}|{tgt_w}"], neutral_s3, neutral_late, late_norms, neutral_s3_zh=neutral_s3_zh, neutral_late_zh=neutral_late_zh), salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb_q4(tr.ids, e0, e1), debug_meta={"fid": ev["fid"], "is_core": ev["is_core"], "ent": ent_p, "tgt": tgt_w})
                 peak_sl = max(peak_sl, len(lm_cap.slots))
         bk_cap = CartridgeBank(gpu, HC_MULT_Q4); lm_cap.mount_onto(bk_cap)
         lc_et = [Qwen4CartridgeTraj(f"lce|c|{cf['fid']}", encode_chat(tok, cf["q_direct"]), bank=bk_cap.fork_session()) for cf in core_6] + [Qwen4CartridgeTraj(f"lce|t|{tf['fid']}", encode_chat(tok, tf["q_direct"]), bank=bk_cap.fork_session()) for tf in trans_6]
         lc_rm = {r["name"]: r["text"] for r in eng.generate_lockstep(lc_et, max_new_tokens=10, rep_penalty=1.03, tag="E18-LCE", verbose=False)}
         core_rec = sum(int(text_matches_any(lc_rm[f"lce|c|{cf['fid']}"], cf["ans_final"])) for cf in core_6)
         trans_rec = sum(int(text_matches_any(lc_rm[f"lce|t|{tf['fid']}"], tf["ans"])) for tf in trans_6)
+
+        # Free-form unseen dialogue ablation (v3.0.1: legacy `words[-1]` vs whitebox free-form `ValueRoleProbe`)
+        ff_stream = build_freeform_dialogue_stream()
+        ff_trajs = [Qwen4CartridgeTraj(f"ff|{it['turn_idx']}", encode_chat(tok, it["text"]), record_u_all_layers=rec_u_sieve, record_token_ce=True) for it in ff_stream]
+        eng.chunk_size = 24; eng.run_batch(ff_trajs, tag="E18-FF", verbose=True)
+        sieve_ff = OnlineTemplateSieve(mu_bg_sieve, mu_obs, rel_head, assert_probe, gpu, tau_sxd=tau_sxd, tau_rel_comb=0.65, tau_rel_seq=0.35, tau_assert=0.50, ema_alpha=0.02)
+        ff_parsed = []
+        ff_extra_tgts = set()
+        ff_fill_rej = ff_sig_acc = 0
+        ff_leg_ent_ok = ff_leg_val_ok = ff_new_ent_ok = ff_new_val_ok = 0
+        ff_pat_stats: Dict[str, Dict[str, int]] = {}
+        ff_turn_logs = []
+        for item, tr in zip(ff_stream, ff_trajs):
+            us, ue = find_user_span(tok, tr.ids); ce_a = tr.token_ce.numpy()
+            dec = sieve_ff.score_turn(int(item["turn_idx"]), tr.u_all_map[obs_l], tr.u_all_map[sieve_l], ce_a, us, ue)
+            if not item["is_memory_event"]:
+                ff_fill_rej += int(not dec.accepted)
+            else:
+                ff_sig_acc += int(dec.accepted)
+            wb_l = wb_n = None
+            row_log: Dict[str, Any] = {
+                "turn_idx": int(item["turn_idx"]), "kind": item["kind"], "fid": item["fid"], "pattern": item["pattern"],
+                "true_ent": item["entity_core"], "true_tgt": item["target"], "accepted": dec.accepted,
+                "rel_pred": dec.rel_pred, "sxd_score": dec.sxd_score, "rel_prob": dec.rel_prob, "rel_seq_prob": dec.rel_seq_prob, "assert_prob": dec.assert_prob,
+            }
+            if dec.accepted:
+                wb_l = whitebox_extract_entity_and_target(tok, item["text"], tr.ids, ce_a, us, ue, legacy_trailing_target=True)
+                wb_n = whitebox_extract_entity_and_target(tok, item["text"], tr.ids, ce_a, us, ue, u_obs=tr.u_all_map[obs_l], mu_obs=mu_obs, value_probe=value_probe, rel_name=dec.rel_pred)
+                tt = REL_TO_TARGET_TYPE[dec.rel_pred]
+                for tw in (wb_l[3], wb_n[3]):
+                    if f"utgt|{tt}|{tw}" not in tgt_h_cache:
+                        ff_extra_tgts.add((tt, tw))
+                if item["is_memory_event"]:
+                    ec_low = str(item["entity_core"]).lower()
+                    tg_low = str(item["target"]).lower()
+                    l_e_ok = (ec_low in wb_l[2].lower()) or (wb_l[2].lower() in ec_low)
+                    l_v_ok = (wb_l[3].lower() == tg_low)
+                    n_e_ok = (ec_low in wb_n[2].lower()) or (wb_n[2].lower() in ec_low)
+                    n_v_ok = (wb_n[3].lower() == tg_low)
+                    ff_leg_ent_ok += int(l_e_ok); ff_leg_val_ok += int(l_v_ok)
+                    ff_new_ent_ok += int(n_e_ok); ff_new_val_ok += int(n_v_ok)
+                    ps = ff_pat_stats.setdefault(item["pattern"], {"total": 0, "legacy_val_ok": 0, "whitebox_val_ok": 0, "legacy_ent_ok": 0, "whitebox_ent_ok": 0})
+                    ps["total"] += 1
+                    ps["legacy_val_ok"] += int(l_v_ok); ps["whitebox_val_ok"] += int(n_v_ok)
+                    ps["legacy_ent_ok"] += int(l_e_ok); ps["whitebox_ent_ok"] += int(n_e_ok)
+                    row_log.update({"legacy_ent": wb_l[2], "legacy_tgt": wb_l[3], "legacy_val_ok": l_v_ok, "whitebox_ent": wb_n[2], "whitebox_tgt": wb_n[3], "whitebox_val_ok": n_v_ok})
+            ff_turn_logs.append(row_log)
+            ff_parsed.append((item, tr, dec, wb_l, wb_n))
+        if ff_extra_tgts:
+            et_ff = [Qwen4CartridgeTraj(f"utgt|{tt}|{tw}", encode_raw(tok, _tgt_prompt(tt, tw)), record_h_last_layers=rec_h_val) for (tt, tw) in sorted(ff_extra_tgts)]
+            eng.chunk_size = 32; eng.run_batch(et_ff, tag="E18-FFT", verbose=False)
+            for t in et_ff:
+                tgt_h_cache[t.name] = t.h_last_map
+
+        lm_ff_leg = LivingMemoryCartridge("LIVING_MEM_35B_FF_LEGACY", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, decode_decay=sel_decay, use_stream_weights=sel_usw)
+        lm_ff_new = LivingMemoryCartridge("LIVING_MEM_35B_FF_WHITEBOX", [obs_l], sel_layers, D_HIDDEN_Q4, HC_MULT_Q4, sel_stream, sel_span, rel_head, mu_obs, M_obs, C_bg_reg, gpu, mode="supersede", th_ent=th_ent, margin_dom=0.50, th_rel=0.48, th_rel_seq=0.22, theta_conflict=theta_conflict, theta_emb_cos=0.75, theta_reinforce_cos=0.82, decode_decay=sel_decay, use_stream_weights=sel_usw, value_probe=value_probe)
+        for item, tr, dec, wb_l, wb_n in ff_parsed:
+            if dec.accepted and wb_l is not None and wb_n is not None:
+                u_o = F.normalize(tr.u_all_map[obs_l].float().to(gpu), dim=-1, eps=1e-6)
+                tt = REL_TO_TARGET_TYPE[dec.rel_pred]
+                for lm_obj, wbx in ((lm_ff_leg, wb_l), (lm_ff_new, wb_n)):
+                    e0x, e1x, entx, tgtx = wbx
+                    u_sp = u_o[e0x : e1x + 1]
+                    ek = [F.normalize(u_sp.mean(dim=0), dim=-1, eps=1e-6)] if e1x > e0x else []
+                    v_map = build_v_35b(sel_mode, sel_param, tgtx, tt, tgt_h_cache[f"utgt|{tt}|{tgtx}"], neutral_s3, neutral_late, late_norms, neutral_s3_zh=neutral_s3_zh, neutral_late_zh=neutral_late_zh)
+                    lm_obj.write_online(int(item["turn_idx"]), dec.rel_pred, u_o[e1x], u_sp, v_map, salience=dec.sxd_score, extra_ent_keys=ek, entity_embed_l0=l0_emb_q4(tr.ids, e0x, e1x), debug_meta={"fid": item["fid"], "ent": entx, "tgt": tgtx})
+
+        def _eval_ff_35b(lbl: str, lm_obj: LivingMemoryCartridge) -> Dict[str, Any]:
+            bk = CartridgeBank(gpu, HC_MULT_Q4); lm_obj.mount_onto(bk)
+            q_tr = [Qwen4CartridgeTraj(f"{lbl}|{f['fid']}", encode_chat(tok, f["q_direct"]), bank=bk.fork_session()) for f in FREEFORM_FACTS_8]
+            eng.chunk_size = 16
+            rm = {r["name"]: r for r in eng.generate_lockstep(q_tr, max_new_tokens=10, rep_penalty=1.03, tag=f"E18-{lbl}", verbose=False)}
+            tot_ok = st_ok = up_ok = up_ghost = 0
+            per_f = {}
+            for f in FREEFORM_FACTS_8:
+                rr = rm[f"{lbl}|{f['fid']}"]
+                ok = text_matches_any(rr["text"], f["ans_final"])
+                gh = text_matches_any(rr["text"], f["ans_old"]) if f["is_updated"] else False
+                tot_ok += int(ok)
+                if f["is_updated"]:
+                    up_ok += int(ok); up_ghost += int(gh)
+                else:
+                    st_ok += int(ok)
+                per_f[f["fid"]] = {"pattern": f["pattern"], "final": f["final_target"], "old": f["initial_target"], "ok": ok, "old_ghost": gh, "out": rr["text"], "hits": rr["prefill_hits"]}
+            n_up = sum(1 for f in FREEFORM_FACTS_8 if f["is_updated"])
+            n_st = len(FREEFORM_FACTS_8) - n_up
+            return {
+                "active_slots": len(lm_obj.slots),
+                "all_8_zero_ctx": f"{tot_ok}/{len(FREEFORM_FACTS_8)} ({100.0 * tot_ok / len(FREEFORM_FACTS_8):.1f}%)",
+                "stable_4_zero_ctx": f"{st_ok}/{n_st} ({100.0 * st_ok / max(1, n_st):.1f}%)",
+                "updated_4_new_zero_ctx": f"{up_ok}/{n_up} ({100.0 * up_ok / max(1, n_up):.1f}%)",
+                "updated_4_old_ghost": f"{up_ghost}/{n_up} ({100.0 * up_ghost / max(1, n_up):.1f}%)",
+                "per_fact": per_f,
+            }
+
+        ff_n_sig = sum(1 for x in ff_stream if x["is_memory_event"])
+        ff_n_fill = len(ff_stream) - ff_n_sig
+        ff_eval_leg_35 = _eval_ff_35b("FFL", lm_ff_leg)
+        ff_eval_new_35 = _eval_ff_35b("FFN", lm_ff_new)
+        ff_ablation_35b = {
+            "n_turns": len(ff_stream),
+            "sieve_filler_rejected": f"{ff_fill_rej}/{ff_n_fill} ({100.0 * ff_fill_rej / max(1, ff_n_fill):.1f}%)",
+            "sieve_signal_recalled": f"{ff_sig_acc}/{ff_n_sig} ({100.0 * ff_sig_acc / max(1, ff_n_sig):.1f}%)",
+            "extraction_accuracy": {
+                "legacy_words_minus_1_entity": f"{ff_leg_ent_ok}/{ff_n_sig} ({100.0 * ff_leg_ent_ok / max(1, ff_n_sig):.1f}%)",
+                "legacy_words_minus_1_value": f"{ff_leg_val_ok}/{ff_n_sig} ({100.0 * ff_leg_val_ok / max(1, ff_n_sig):.1f}%)",
+                "whitebox_freeform_entity": f"{ff_new_ent_ok}/{ff_n_sig} ({100.0 * ff_new_ent_ok / max(1, ff_n_sig):.1f}%)",
+                "whitebox_freeform_value": f"{ff_new_val_ok}/{ff_n_sig} ({100.0 * ff_new_val_ok / max(1, ff_n_sig):.1f}%)",
+                "by_pattern": ff_pat_stats,
+            },
+            "zero_context_blind_eval": {
+                "legacy_words_minus_1": ff_eval_leg_35,
+                "whitebox_freeform_probe": ff_eval_new_35,
+            },
+            "turn_logs": ff_turn_logs,
+        }
+        del ff_trajs, ff_parsed; gc.collect()
 
         # Native 80-turn KV comparison
         full_msgs = []
@@ -1731,8 +2285,9 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
             "calibration": {
                 "selected_mode": sel_mode, "selected_param": sel_param, "selected_layers": sel_layers,
                 "th_ent": th_ent, "theta_conflict": theta_conflict, "tau_sxd": tau_sxd,
-                "sieve_thresholds": {"tau_rel_comb": 0.65, "tau_rel_seq": 0.35, "tau_assert": 0.50, "lc_tau_rel_comb": 0.60, "lc_tau_rel_seq": 0.30, "lc_tau_assert": 0.45},
+                "sieve_thresholds": {"tau_rel_comb": 0.65, "tau_rel_seq": 0.35, "tau_assert": 0.50, "lc_tau_rel_comb": 0.60, "lc_tau_rel_seq": 0.30, "lc_tau_assert": 0.45, "ff_tau_rel_comb": 0.65, "ff_tau_rel_seq": 0.35, "ff_tau_assert": 0.50, "ff_th_rel": 0.48, "ff_th_rel_seq": 0.22},
                 "cal_candidates": cal_audit, "g_rel_stats": rel_stats, "g_assert_stats": assert_stats,
+                "value_probe_stats": value_probe_stats, "value_probe_weights_only_roundtrip": True,
             },
             "milestone_3_0_online_sieve": sieve_5way,
             "milestone_3_1_slot_management": {
@@ -1774,10 +2329,12 @@ def run_qwen4_35b_suite(model_dir: Path, out_json: Path, save_path: Path) -> Dic
                 "native_80turn_ttft_ms": round(f_tt, 1), "living_cartridge_0ctx_ttft_ms": round(z_tt, 1),
                 "ttft_speedup_x": round(f_tt / max(1e-3, z_tt), 2),
             },
+            "freeform_ablation_v301": ff_ablation_35b,
             "turn_telemetry": turn_logs,
         }
         out_json.parent.mkdir(parents=True, exist_ok=True)
-        out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with out_json.open("w", encoding="utf-8", newline="\n") as fj:
+            fj.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         print(f"[Exp 18 35B] Done in {report['elapsed_sec']}s | PeakVRAM={report['peak_vram_gib']}G -> {out_json}", flush=True)
         return report
     finally:

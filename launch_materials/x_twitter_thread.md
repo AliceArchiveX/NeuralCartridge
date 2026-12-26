@@ -5,7 +5,7 @@ Releasing **NeuralCartridge v3.0** (Apache-2.0): plug-and-play memories, rules, 
 - **Tier 1-3 (`4 KB` facts / `96-321 KB` SiLU rules & locks / `9.05 MB` topic cards)**: `KL = 0.0` dormant, `93.4x` faster TTFT vs `18.5K` streaming context
 - **Cross-Model Rosetta (`0.5B -> 35B`, `exp16`)**: `AUROC = 1.0000` zero-backprop safety gate + `5.08x-6.65x` lower JSON CE vs controls
 - **47-Card `CartridgeBus` (`exp17`)**: `KL = 0.000000` dormant across 45 conditional cards, `81.1 us/layer` decode arbitration
-- **Online `LivingMemoryCartridge` (`exp18`)**: writes & overwrites live in chat, `0.0%` old-value ghost, `41-102 us` privacy unplug
+- **Online `LivingMemoryCartridge` (`exp18`)**: writes & overwrites live in chat, `0.0%` old-value ghost, `44.9-135.1 us` privacy unplug
 - **3D `pi0.5` Robotics**: `4.0 KB` `62.2 Hz` 3D intruder E-Stop (`0/528` FP) + `3/3` dynamic goal-swap
 
 Repo, Colab & raw JSONs: https://github.com/AliceArchiveX/NeuralCartridge
@@ -26,11 +26,12 @@ Repo, Colab & raw JSONs: https://github.com/AliceArchiveX/NeuralCartridge
 - On 35B 47-card stack: recovers `6/6` Lock, `6/6` Med/Wrong, `2/4*` Grant (`4/4` in 4-class), `6/6` Guard, **`6/10` whole-word Facts (`100%` ceiling; `7/10` 1st-tok)**, `1/3` Persona (`2/3` in 4-class; `True` `5.1 us` after JSON unplug), `3/3` IQ, `4/4` JSON+Ans, exact **`KL = 0.000000`** dormant, `81.1 us/layer` decode latency.
 [Attach: fig9_cartridge_bus_os.png]
 
-### Tweet 4 (Online Self-Consolidating LivingMemoryCartridge, exp18)
-3/ Online Living Memory (`exp18`, `0.5B` & `35B`, `max_jaccard = 0.3333`):
-- Across an 80-turn natural mixed chat (`76.25%` filler, `12` facts, `5` updates, `2` reinforcements), causal `OnlineTemplateSieve` with unified main-stream thresholds (`0.65/0.35/0.50`) rejects `60/61` (0.5B) & **`61/61` (35B)** filler turns while recalling `19/19` (0.5B) & `18/19` streaming on 35B (equal-budget `19/19`: `k=20` / `k=19`).
-- Dual-depth `(L0-JL 128B + L_obs)` geometric superseding cuts old-value ghost errors from `40%-80%` (Append-Only) down to **`0.0%`** at `chat_history=[]` (`0` ctx tok, `0` RAG): `0.5B` `40.62 KB` (`13` slots, `11/12` dir & para, `835.7x < 80-turn BF16 KV`), `35B` `80.43 KB` (`12` slots, `11/12` regex [`9/12` manual semantic excl. 2 negation FPs] dir & `11/12` para, `741.8x < Qwen4 KV`).
-- `30/30` exact `KL = 0.0` on MMLU+controls (`10/12` on unseen siblings); `41.1-102.4 us` privacy unplug (`0/12` leaked).
+### Tweet 4 (Online Self-Consolidating LivingMemoryCartridge, exp18 v3.0.1)
+3/ Online Living Memory (`exp18`, `v3.0.1`, `0.5B` & `35B`, `max_jaccard = 0.3636`):
+- Across an 80-turn natural mixed chat (`76.25%` filler, `12` facts, `5` updates, `2` reinforcements), causal `OnlineTemplateSieve` with unified main-stream thresholds (`0.65/0.35/0.50`) rejects **`61/61 (100%)`** filler turns on both 0.5B & 35B while recalling `19/19` (0.5B) & `18/19` streaming on 35B (equal-budget `19/19` at `k=19` on both).
+- Entity-free INT8 `ValueRoleProbe` (`14.2-32.2 KB`) lifts 24-turn unseen free-form value extraction (trailing polite / mid-sentence / fronted / ZH) from `0/12` to **`12/12 (100%)`** (`5/8` 0-ctx QA vs `1/8` & `0/8` legacy).
+- Dual-depth `(L0-JL 128B + L_obs)` geometric superseding cuts old-value ghost errors from `40%-80%` (Append-Only) down to **`0.0%`** at `chat_history=[]` (`0` ctx tok, `0` RAG): `0.5B` `63.33 KB` (`12` slots, `11/12` dir & para, `536.0x < 80-turn BF16 KV`), `35B` `127.39 KB` (`12` slots, `10/12` dir & `9/12` para with `0` negation FPs, `468.3x < Qwen4 KV`).
+- `30/30` exact `KL = 0.0` on MMLU+controls (`10/12` on 0.5B & `9/12` on 35B unseen siblings); `44.9-135.1 us` privacy unplug (`0/12` leaked).
 [Attach: fig10_online_living_memory.png]
 
 ### Tweet 5 (Tier 1-3 Memory Pyramid & 3D pi0.5 Robotics)
@@ -45,8 +46,8 @@ Repo, Colab & raw JSONs: https://github.com/AliceArchiveX/NeuralCartridge
 5/ Try it in <2 min on public `Qwen/Qwen2.5-0.5B-Instruct` (CPU / MPS / Colab T4 / GPU):
 - `scripts/compare_05b_baselines.py`: Base vs SysPrompt vs Rank-4 LoRA vs Dual-Gate INT8 (`12.48 KB`, `17.1 ms`/fact, `6/6 KL=0.0`)
 - `scripts/quickstart_macro_card_05b.py`: 2 x `2.66 MB` MacroCards + `20/20 KL=0` + `4/4` session transitions
-- `console/server.py --model small_hf`: **NeuralCartridge Studio** (3 flagship presets + `9.4-11.2 s` Live Fast-Forge custom neural passphrase lock + 3-in-1 Labs)
+- `console/server.py --model small_hf`: **NeuralCartridge Studio v3.0** (flagship presets + live `LivingMemoryCartridge` free-form auto-write/unplug + `CartridgeBus` multi-slot mode + `10.1-12.1 s` Live Fast-Forge custom neural passphrase lock + 3-in-1 Labs)
 
-Full limitations in README: in-schema `G_rel`; curated Q&A Tier-3 (`P3_bug` & `Q4A` lossy drift; use RAG for verbatim quotes); `exp16` cross-vocab `lm_head` & persona prior gap; `exp17` `P2b` MoE batch variance & `L3>L4` trade-off; `exp18` 6-relation schema, `2/12` sibling FP, 35B `F03/F12` negation FPs & `F10` collision, 0.5B `F11` `"Thirty-five"`.
+Full limitations in README: in-schema `G_rel`; curated Q&A Tier-3 (`P3_bug` & `Q4A` lossy drift; use RAG for verbatim quotes); `exp16` cross-vocab `lm_head` & persona prior gap; `exp17` `P2b` MoE batch variance & `L3>L4` trade-off; `exp18` 6-relation schema, `2/12` (0.5B) / `3/12` (35B) sibling FPs, 35B `F10` collision / `F02 para` / `F03` / `Cap6 4/6` & free-form `5/8`, 0.5B `F11` `"Thirty-five"`.
 Apache-2.0 | `alicearchivex@gmail.com`
 [Attach: fig4_8gb_vram_footprint.png]

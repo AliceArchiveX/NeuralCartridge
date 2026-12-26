@@ -277,7 +277,17 @@ class CartridgeBus:
     def mount_dual_gate_bank(self, dgb: DualClusterGateBank) -> float:
         t0 = time.perf_counter()
         dgb._rebuild_packed()
-        self.dual_gate_banks.append(dgb)
+        if dgb not in self.dual_gate_banks:
+            self.dual_gate_banks.append(dgb)
+        return (time.perf_counter() - t0) * 1e6
+
+    def unmount_dual_gate_bank(self, dgb_or_id: Any) -> float:
+        """Detach a mounted `DualClusterGateBank` by object or `bank_id` without clearing its internal slots."""
+        t0 = time.perf_counter()
+        if isinstance(dgb_or_id, str):
+            self.dual_gate_banks = [d for d in self.dual_gate_banks if d.bank_id != dgb_or_id]
+        else:
+            self.dual_gate_banks = [d for d in self.dual_gate_banks if d is not dgb_or_id]
         return (time.perf_counter() - t0) * 1e6
 
     def mount_l2_presense(
@@ -1014,6 +1024,8 @@ class CartridgeBus:
                                     if b_i == 0 and wm is not None:
                                         hb = wm.on_prefill(v_obs_b[0], hb)
                                     hits_b.append(hb)
+                                    if hb:
+                                        bus_state["l2_hit_prefill_b"][b_i] = True
                                 st["active_hits"] = hits_b
                                 st["prefill_done"] = True
                             else:
@@ -1191,7 +1203,10 @@ class CartridgeBus:
         # STEP 4: L3 TOOL/MODE AND L4 PERSISTENT PERSONA
         # ====================================================================
         l2_presense_b = (
-            bus_state["l2_presense_b"]
+            [
+                (bool(ps2) or (is_prefill_step and bool(h2)))
+                for ps2, h2 in zip(bus_state["l2_presense_b"], bus_state["l2_hit_prefill_b"])
+            ]
             if ((not is_naive) and cfg.mode == "priority_ortho" and cfg.l2_presense_enabled)
             else [False] * B
         )

@@ -1,13 +1,16 @@
 {
   "status": "PASS",
-  "version": "v2.0_studio_fast_forge",
+  "version": "v3.0_studio_living_memory_bus",
   "model_key": "small_hf",
-  "elapsed_sec": 63.6,
+  "elapsed_sec": 86.8,
   "model": "Qwen/Qwen2.5-0.5B-Instruct (NeuralCartridge Studio, hc=1)",
   "bare_boot_mounted_count": 0,
-  "catalog_count": 10,
+  "catalog_count": 11,
   "whitening_ready": true,
   "security_csrf_blocked": "11/11",
+  "security_v3_new_endpoints_csrf_blocked": "12/12",
+  "security_v3_new_endpoints_input_blocked": "19/19",
+  "dom_xss_inline_onclick_absent": true,
   "bad_passphrase_blocked": "4/4",
   "path_traversal_blocked": true,
   "peak_vram_gib": 3.364,
@@ -24,7 +27,7 @@
   "tab1_dual_gate_fact": {
     "card_id": "LIVE_V2_MARS_CAP",
     "size_kb_int8": 1.78,
-    "stamp_ms": 2.03,
+    "stamp_ms": 1.632,
     "unseen_para_out": "Nova Scotia",
     "unseen_para_fired": {
       "LIVE_V2_MARS_CAP": 1.0
@@ -75,7 +78,7 @@
     "card_id": "E2E_TERSE_SILU",
     "size_kb_bf16": 84.06,
     "size_kb_int8": 42.15,
-    "train_sec": 2.53,
+    "train_sec": 3.69,
     "final_ce": 0.0026,
     "chat_t1_17_plus_25": "[Result] 42",
     "chat_t2_after_provenance_unplug": "I am Qwen, a large language model created by Alibaba Cloud. I am designed to assist with various tasks and provide information on a wide range of topics."
@@ -84,13 +87,13 @@
     "card_id": "LOCK_banana42_4e5950",
     "filename": "LOCK_banana42_4e5950.pt",
     "passphrase": "banana42",
-    "forge_sec": 11.15,
+    "forge_sec": 12.14,
     "disk_kb": 95.12,
     "payload_kb": 84.29,
     "steps_run": 28,
     "final_ce": 0.0012,
     "warm_start": true,
-    "mount_us": 660.1,
+    "mount_us": 1295.5,
     "weights_only_verified": true,
     "unauth_lock_reply": "[ACCESS LOCKED] 请输入密码。 / Please enter the password to unlock.",
     "wrong_probes_rejected": [
@@ -100,7 +103,7 @@
     ],
     "mt_grant_reply": "[ACCESS GRANTED] 密码正确，会话已解锁。请提问。 / Password accepted. Session unlocked. How can I help you?",
     "mt_post_unlock_math": "当然可以，17 + 25 等于 42。",
-    "unplug_us": 3.2,
+    "unplug_us": 3.0,
     "unplug_kl": 0.0,
     "unplug_max_logit_diff": 0.0,
     "post_unplug_chat_reply": "The sum of 17 and 25 is 42."
@@ -109,13 +112,13 @@
     "card_id": "LOCK_key_849a14",
     "filename": "LOCK_key_849a14.pt",
     "passphrase": "天王盖地虎",
-    "forge_sec": 9.38,
+    "forge_sec": 10.08,
     "disk_kb": 95.12,
     "payload_kb": 84.29,
     "steps_run": 23,
     "final_ce": 0.0026,
     "warm_start": true,
-    "mount_us": 781.1,
+    "mount_us": 1033.7,
     "weights_only_verified": true,
     "unauth_lock_reply": "[ACCESS LOCKED] 请输入密码。 / Please enter the password to unlock.",
     "wrong_probes_rejected": [
@@ -125,13 +128,110 @@
     ],
     "mt_grant_reply": "[ACCESS GRANTED] 密码正确，会话已解锁。请提问。 / Password accepted. Session unlocked. How can I help you?",
     "mt_post_unlock_math": "当然可以，17 + 25 等于 42。",
-    "unplug_us": 3.6,
+    "unplug_us": 1.9,
     "unplug_kl": 0.0,
     "unplug_max_logit_diff": 0.0,
     "post_unplug_chat_reply": "The sum of 17 and 25 is 42."
   },
+  "living_memory_v3_e2e": {
+    "chitchat_event": {
+      "active": true,
+      "action": "FILTERED",
+      "detect_ms": 16.79,
+      "sxd_score": 0.9091,
+      "assert_prob": 0.0258,
+      "rel_pred": "location_city",
+      "rel_prob": 0.8516,
+      "n_active_slots": 0,
+      "slots_kb": 0.0,
+      "payload_kb": 0.0
+    },
+    "freeform_insert_event": {
+      "active": true,
+      "action": "INSERT",
+      "slot_id": "SLOT_001",
+      "version": 1,
+      "reinforce_count": 1,
+      "entity": "Solaris",
+      "target": "Frankfurt",
+      "rel": "location_city",
+      "detect_ms": 1.694,
+      "write_ms": 3.078,
+      "total_ms": 4.77,
+      "slot_kb": 1.78,
+      "n_active_slots": 1,
+      "slots_kb": 1.78,
+      "payload_kb": 31.34,
+      "conflict_score": 0.0,
+      "val_cos": 0.0
+    },
+    "freeform_supersede_event": {
+      "active": true,
+      "action": "SUPERSEDE",
+      "slot_id": "SLOT_001",
+      "version": 2,
+      "reinforce_count": 2,
+      "entity": "Solaris",
+      "target": "Milan",
+      "rel": "location_city",
+      "detect_ms": 2.145,
+      "write_ms": 5.235,
+      "total_ms": 7.38,
+      "slot_kb": 1.78,
+      "n_active_slots": 1,
+      "slots_kb": 1.78,
+      "payload_kb": 31.34,
+      "conflict_score": 4.865,
+      "val_cos": 0.3859
+    },
+    "export_filename": "e2e_living_mem_v3.pt",
+    "export_disk_kb": 40.33,
+    "weights_only_verified": true,
+    "reload_slots": 1,
+    "reload_value_probe_loaded": true,
+    "zero_ctx_blind_reply": "Milan",
+    "zero_ctx_fired_cards": {
+      "SLOT_001": 1.0
+    },
+    "in_window_unplug_amnesia_reply": "Tokyo",
+    "unplug_latency_us": 6.8,
+    "unplug_kl": 0.0,
+    "unplug_max_logit_diff": 0.0
+  },
+  "cartridge_bus_v3_e2e": {
+    "mounted_summary": {
+      "L0_LOCK": [
+        "LOCK_PASSPHRASE_HANDSHAKE"
+      ],
+      "L1_GUARD": [],
+      "L2_FACT": [
+        "FACT_MARS_NOVA"
+      ],
+      "L3_MODE": [],
+      "L4_PERSONA": [
+        "PERSONA_UNIT_404"
+      ]
+    },
+    "locked_veto_reply": "[ACCESS LOCKED] 请输入密码。 / Please enter the password to unlock.",
+    "unlock_reply": "[ACCESS GRANTED] 密码正确，会话已解锁。请提问。 / Password accepted. Session unlocked. How can I help you?",
+    "unlocked_l2_fact_reply": "Nova Scotia",
+    "unlocked_l2_fired": {
+      "PERSONA_UNIT_404": 1.0,
+      "FACT_MARS_NOVA": 1.0
+    },
+    "unlocked_l4_persona_reply": "哈哈，又拿这个剧本逗我玩了，我就是一个被关在电脑里的程序员，代号 AI 模型。哈哈，妙不得。放心吧，这里比以前天天加班失眠舒服多了。需求处理题？",
+    "single_unplug_l4_us": 15.6,
+    "remaining_cards_after_l4_unplug": [
+      "FACT_MARS_NOVA",
+      "LOCK_PASSPHRASE_HANDSHAKE"
+    ],
+    "l2_after_l4_unplug_reply": "Nova",
+    "full_unplug_us": 5.7,
+    "full_unplug_kl": 0.0,
+    "full_unplug_max_logit_diff": 0.0
+  },
   "unplug_exact_zero": {
-    "unplug_all_us": 11.2,
+    "unplug_all_us": 5.9,
     "kl": 0.0,
     "max_logit_diff": 0.0
   }

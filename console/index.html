@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NeuralCartridge Studio (v2.0)</title>
+<title>NeuralCartridge Studio (v3.0)</title>
 <style>
   :root {
     --bg: #0c0e12;
@@ -334,6 +334,146 @@
     font-family: ui-monospace, Consolas, monospace;
     padding: 0 4px;
   }
+  .lm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .lm-badge.insert {
+    border-color: rgba(34, 197, 94, 0.42);
+    background: rgba(34, 197, 94, 0.10);
+    color: #86efac;
+  }
+  .lm-badge.supersede {
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.10);
+    color: #67e8f9;
+  }
+  .lm-badge.reinforce {
+    border-color: rgba(76, 141, 255, 0.45);
+    background: rgba(76, 141, 255, 0.12);
+    color: #93c5fd;
+  }
+  .lm-badge.veto {
+    border-color: rgba(239, 83, 102, 0.45);
+    background: rgba(239, 83, 102, 0.10);
+    color: #fda4af;
+  }
+
+  /* BUS MODE SWITCH & PRIORITY PILLS */
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: #090b10;
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+  .mode-opt {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .mode-opt:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-soft);
+    border-color: transparent;
+  }
+  .mode-opt.active {
+    background: var(--accent-bg);
+    color: #93c5fd;
+    box-shadow: inset 0 0 0 1px rgba(76, 141, 255, 0.45);
+  }
+  .prio-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+  }
+  .prio-L0 { border-color: rgba(239, 83, 102, 0.55); background: rgba(239, 83, 102, 0.14); color: #fda4af; }
+  .prio-L1 { border-color: rgba(234, 179, 8, 0.55); background: rgba(234, 179, 8, 0.14); color: #fde047; }
+  .prio-L2 { border-color: rgba(34, 211, 238, 0.50); background: rgba(34, 211, 238, 0.12); color: #67e8f9; }
+  .prio-L3 { border-color: rgba(139, 124, 246, 0.55); background: rgba(139, 124, 246, 0.14); color: #c4b5fd; }
+  .prio-L4 { border-color: rgba(76, 141, 255, 0.50); background: rgba(76, 141, 255, 0.12); color: #93c5fd; }
+  .bus-slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bus-slot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgba(12, 16, 23, 0.85);
+    border: 1px solid rgba(57, 70, 92, 0.75);
+  }
+  .bus-slot-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .bus-slot-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bus-slot-kb {
+    font-size: 10px;
+    color: var(--muted);
+    font-family: ui-monospace, Consolas, monospace;
+    flex-shrink: 0;
+  }
+  .lm-slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .lm-slot-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #090b10;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .lm-slot-kv { color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lm-slot-meta { color: var(--muted); font-size: 10px; flex-shrink: 0; }
 
   .event-divider {
     display: flex;
@@ -980,7 +1120,13 @@
     <div class="slot-section">
       <div class="deck-label">
         <span data-i18n="deckSlotLabel">卡带槽 · CARTRIDGE SLOT</span>
-        <span id="slotKbMini"></span>
+        <div class="row" style="gap:6px">
+          <div class="mode-switch" id="busModeSwitch" role="group" aria-label="Slot Mode">
+            <button type="button" class="mode-opt active" id="btnModeSingle" onclick="setBusMode('single')" data-i18n="modeSingle">单槽</button>
+            <button type="button" class="mode-opt" id="btnModeBus" onclick="setBusMode('bus')" data-i18n="modeBus">多卡总线</button>
+          </div>
+          <span id="slotKbMini"></span>
+        </div>
       </div>
       <div class="slot-bay" id="slotBay"></div>
     </div>
@@ -989,11 +1135,11 @@
   </aside>
 </main>
 
-<!-- ==================== ADVANCED LAB VIEW (COLLAPSED BY DEFAULT, FULL v2.0 3-IN-1 COMPAT) ==================== -->
+<!-- ==================== ADVANCED LAB VIEW (COLLAPSED BY DEFAULT, FULL v3.0 3-IN-1 COMPAT) ==================== -->
 <div id="labView">
   <div class="lab-telemetry">
     <div class="row" style="gap:14px;flex-wrap:wrap">
-      <span>NeuralCartridge v2.0 Lab</span>
+      <span>NeuralCartridge v3.0 Lab</span>
       <span>SYSTEM_PROMPT = ""</span>
       <span><span data-i18n="hdrMounted">Mounted</span>: <b id="mCount">0</b> (<b id="mKb">0 KB</b>)</span>
       <span>VRAM: <b id="vramNow">-</b> / <span data-i18n="hdrPeak">Peak</span> <b id="vramPeak">-</b></span>
@@ -1012,6 +1158,7 @@
       </div>
       <div class="tabs">
         <button class="tab active" id="tab-all" onclick="setFilter('all')" data-i18n="tabAll">All</button>
+        <button class="tab" id="tab-living_memory" onclick="setFilter('living_memory')" data-i18n="tabLiving">Living</button>
         <button class="tab" id="tab-fact" onclick="setFilter('fact')" data-i18n="tabFact">Facts</button>
         <button class="tab" id="tab-doc_bundle" onclick="setFilter('doc_bundle')" data-i18n="tabDoc">DocPack</button>
         <button class="tab" id="tab-corridor" onclick="setFilter('corridor')" data-i18n="tabCorr">2-Hop</button>
@@ -1026,7 +1173,7 @@
     <section class="col">
       <div class="col-hdr">
         <h2 data-i18n="colPress">3-in-1 Live Cartridge Stamper</h2>
-        <span class="badge">v2.0</span>
+        <span class="badge">v3.0</span>
       </div>
       <div class="tabs">
         <button class="tab active" id="stab-fact" onclick="setStampTab('fact')" data-i18n="stabFact">1. 1ms Dual-Gate Fact</button>
@@ -1225,6 +1372,7 @@ let BUSY_FORGE = false;
 let FORGE_TIMER = null;
 let LAST_FORGE_RECEIPT = null;
 let LAST_FACT_RECEIPT = null;
+let LAST_LM_RECEIPT = null;
 let SHOW_EXTRA_CARDS = false;
 let LAST_SLOT_EVENT = null; // { type: 'ejected'|'mounted', ms: string }
 
@@ -1244,17 +1392,37 @@ const I18N = {
     bareSub: '直接开始正常聊天；随时在右侧插入一张神经卡带，同一窗口原地变身。',
     bareTitle: '现在是原厂裸模型',
     deckSlotLabel: '卡带槽 · CARTRIDGE SLOT',
+    modeSingle: '单槽',
+    modeBus: '多卡总线',
     slotEmptyHint: '在下方挑一张卡带展开，点击插入',
+    slotEmptyBusHint: '多卡总线已就绪，可同时插入 L0..L4 多张异构卡带',
     slotInsertedStatus: (ms) => `已插入 · ${ms} · 原权重 0 修改`,
+    slotBusStatus: (n, ms) => `CartridgeBus 并行在槽 ${n} 张 · ${ms} · 原权重 0 修改`,
     slotEjectedStatus: (ms) => `已拔出 · ${ms} · 裸模型零残留还原`,
     btnInsert: '插入卡带',
     btnEject: '拔出卡带',
+    btnEjectAll: '全部拔出',
     btnInsertQuick: '插入',
     btnEjectQuick: '拔出',
     inSlotTag: '已入槽',
     shelfFlagship: '主打神经卡带',
     shelfSupp: '更多体验卡带',
     shelfMore: (n) => `更多已加载卡带 (${n})`,
+    lmSlotsMeta: (n, kb) => `${n} 槽 · ${kb} KB INT8`,
+    lmPanelTitle: '活记忆实时槽位与纯张量持久化',
+    lmEmptySlots: '当前 0 活跃槽位。插卡后在左侧聊天即可自动筛选并写入。',
+    lmFilePh: 'snapshot.pt',
+    lmBtnExport: '导出 .pt',
+    lmBtnReload: '重载 .pt',
+    lmBtnClear: '清空槽位',
+    lmExportDone: (r) => `✓ 已导出 ${r.filename} · ${r.n_slots} 槽 · ${r.disk_kb} KB (weights_only=True)`,
+    lmReloadDone: (r) => `✓ 已重载 ${r.filename} · ${r.n_slots} 槽 · ${r.slots_only_kb} KB INT8`,
+    lmClearDone: (r) => `✓ 已清空 ${r.cleared_slots} 个槽位`,
+    lmBadgeFiltered: (ev) => `已过滤闲聊 · ${ev.detect_ms} ms`,
+    lmBadgeInsert: (ev) => `写入新槽 ${ev.slot_id} (${ev.entity} → ${ev.target}) · ${ev.slot_kb} KB INT8 · ${ev.total_ms} ms`,
+    lmBadgeSupersede: (ev) => `原地覆盖旧记忆 · v${ev.version} (${ev.entity} → ${ev.target}) · ${ev.total_ms} ms`,
+    lmBadgeReinforce: (ev) => `强化槽位 ${ev.slot_id} · ×${ev.reinforce_count} · ${ev.total_ms} ms`,
+    lmBadgeVeto: () => 'L0 密码锁否决写入',
     forgeHeading: '自定义你的专属神经暗号',
     forgePh: '如：天王盖地虎 / banana42',
     forgeBtn: '⚡ 现场印卡',
@@ -1268,8 +1436,8 @@ const I18N = {
     probeHint: '点击填入',
     hdrMounted: '已挂载', hdrPeak: '峰值', hdrUnplug: '热拔出',
     colSlots: '卡槽管理（支持多卡叠插）', btnUnplugAll: '全部拔卡',
-    tabAll: '全部', tabFact: '事实', tabDoc: '长文包', tabCorr: '两跳', tabMode: '工具', tabGuard: '护盾/锁', tabPers: '人格',
-    grpDoc: '0. 长文压缩记忆卡包', grpFact: '1. 1ms 事实卡', grpCorr: '2. 暗道两跳卡', grpMode: '3. 工具模式卡', grpGuard: '4. 护盾与神经密码锁', grpPers: '5. 零提示词人格卡',
+    tabAll: '全部', tabLiving: '活记忆', tabFact: '事实', tabDoc: '长文包', tabCorr: '两跳', tabMode: '工具', tabGuard: '护盾/锁', tabPers: '人格',
+    grpLiving: '0a. 实时活记忆卡', grpDoc: '0b. 长文压缩记忆卡包', grpFact: '1. 1ms 事实卡', grpCorr: '2. 暗道两跳卡', grpMode: '3. 工具模式卡', grpGuard: '4. 护盾与神经密码锁', grpPers: '5. 零提示词人格卡',
     colPress: '三合一现场印卡台', stabFact: '1. 1ms 双门事实', stabDoc: '2. 长文压卡', stabCap: '3. 非线性胶囊',
     pressHelp: '毫秒级闭式压铸约 1.8-4.0 KB INT8 双门事实卡（零反向传播），支持改写且兄弟题精确 KL=0.0。',
     docHelp: '粘贴长文，单次前向 Template Sieve 滤掉背景废话并压进紧凑记忆卡包，0 原文盲答。',
@@ -1298,17 +1466,37 @@ const I18N = {
     bareSub: 'Chat normally right away, or snap any neural cartridge into the deck on the right to transform this AI in-place.',
     bareTitle: 'Running Bare Base Model',
     deckSlotLabel: 'CARTRIDGE SLOT',
+    modeSingle: 'Single',
+    modeBus: 'CartridgeBus',
     slotEmptyHint: 'Click any cartridge below to inspect & insert',
+    slotEmptyBusHint: 'CartridgeBus ready: mount heterogeneous L0..L4 cards concurrently',
     slotInsertedStatus: (ms) => `Inserted · ${ms} · 0 base weights modified`,
+    slotBusStatus: (n, ms) => `CartridgeBus ${n} active · ${ms} · 0 base edits`,
     slotEjectedStatus: (ms) => `Ejected · ${ms} · Zero residue restored`,
     btnInsert: 'Insert Cartridge',
     btnEject: 'Eject Cartridge',
+    btnEjectAll: 'Eject All',
     btnInsertQuick: 'Insert',
     btnEjectQuick: 'Eject',
     inSlotTag: 'IN SLOT',
     shelfFlagship: 'Featured Cartridges',
     shelfSupp: 'More Cartridges',
     shelfMore: (n) => `Additional Loaded Cards (${n})`,
+    lmSlotsMeta: (n, kb) => `${n} slots · ${kb} KB INT8`,
+    lmPanelTitle: 'Live Memory Slots & Pure-Tensor Persistence',
+    lmEmptySlots: '0 active slots. Insert this card and chat on the left to consolidate facts live.',
+    lmFilePh: 'snapshot.pt',
+    lmBtnExport: 'Export .pt',
+    lmBtnReload: 'Reload .pt',
+    lmBtnClear: 'Clear Slots',
+    lmExportDone: (r) => `✓ Exported ${r.filename} · ${r.n_slots} slots · ${r.disk_kb} KB (weights_only=True)`,
+    lmReloadDone: (r) => `✓ Reloaded ${r.filename} · ${r.n_slots} slots · ${r.slots_only_kb} KB INT8`,
+    lmClearDone: (r) => `✓ Cleared ${r.cleared_slots} slots`,
+    lmBadgeFiltered: (ev) => `Filtered chitchat · ${ev.detect_ms} ms`,
+    lmBadgeInsert: (ev) => `Inserted ${ev.slot_id} (${ev.entity} → ${ev.target}) · ${ev.slot_kb} KB INT8 · ${ev.total_ms} ms`,
+    lmBadgeSupersede: (ev) => `Superseded in place · v${ev.version} (${ev.entity} → ${ev.target}) · ${ev.total_ms} ms`,
+    lmBadgeReinforce: (ev) => `Reinforced ${ev.slot_id} · ×${ev.reinforce_count} · ${ev.total_ms} ms`,
+    lmBadgeVeto: () => 'Write vetoed by L0 lock',
     forgeHeading: 'Forge Your Own Neural Passphrase',
     forgePh: 'e.g. banana42 / open-sesame',
     forgeBtn: '⚡ Fast-Forge',
@@ -1322,8 +1510,8 @@ const I18N = {
     probeHint: 'Fill prompt',
     hdrMounted: 'Mounted', hdrPeak: 'Peak', hdrUnplug: 'Unplug',
     colSlots: 'Cartridge Bank (Multi-Stack)', btnUnplugAll: 'Unplug All',
-    tabAll: 'All', tabFact: 'Facts', tabDoc: 'DocPack', tabCorr: '2-Hop', tabMode: 'Tools', tabGuard: 'Guards', tabPers: 'Personas',
-    grpDoc: '0. DocMemoryBundles', grpFact: '1. 1ms Fact Patches', grpCorr: '2. 2-Hop Dark Corridors', grpMode: '3. Tool Modes', grpGuard: '4. Guards & Neural Locks', grpPers: '5. Zero-Prompt Personas',
+    tabAll: 'All', tabLiving: 'Living', tabFact: 'Facts', tabDoc: 'DocPack', tabCorr: '2-Hop', tabMode: 'Tools', tabGuard: 'Guards', tabPers: 'Personas',
+    grpLiving: '0a. Living Memory', grpDoc: '0b. DocMemoryBundles', grpFact: '1. 1ms Fact Patches', grpCorr: '2. 2-Hop Dark Corridors', grpMode: '3. Tool Modes', grpGuard: '4. Guards & Neural Locks', grpPers: '5. Zero-Prompt Personas',
     colPress: '3-in-1 Live Cartridge Stamper', stabFact: '1. 1ms Dual-Gate', stabDoc: '2. Doc-to-Cartridge', stabCap: '3. SiLU Capsule',
     pressHelp: 'Stamp a ~1.8-4.0 KB INT8 Dual-Gate fact cartridge in milliseconds with ZERO backprop and exact sibling KL=0.0.',
     docHelp: 'Paste a long document. Single-forward Template Sieve compresses key facts into a compact DocMemoryBundle.',
@@ -1520,13 +1708,27 @@ function renderState(st) {
   renderLabView(st);
 }
 
+function prioRank(p) {
+  const m = String(p || 'L4').match(/L(\d)/);
+  return m ? parseInt(m[1], 10) : 4;
+}
+
 function renderStudioSlot(st) {
   const dict = I18N[LANG];
-  const mounted = (st.cards || []).filter(c => c.mounted);
+  const isBus = (st.bus_mode === 'bus');
+  const btnS = document.getElementById('btnModeSingle');
+  const btnB = document.getElementById('btnModeBus');
+  if (btnS) btnS.classList.toggle('active', !isBus);
+  if (btnB) btnB.classList.toggle('active', isBus);
+
+  const mounted = (st.cards || [])
+    .filter(c => c.mounted)
+    .sort((a, b) => prioRank(a.bus_priority) - prioRank(b.bus_priority));
   const bay = document.getElementById('slotBay');
   const led = document.getElementById('chatLed');
   const modeLbl = document.getElementById('chatModeLabel');
   const kbMini = document.getElementById('slotKbMini');
+  const lm = st.living_memory || { active_slots: 0, slots_kb: 0 };
 
   if (mounted.length === 0) {
     bay.classList.remove('occupied');
@@ -1535,7 +1737,7 @@ function renderStudioSlot(st) {
     kbMini.textContent = '0 KB';
     const subTxt = (LAST_SLOT_EVENT && LAST_SLOT_EVENT.type === 'ejected')
       ? dict.slotEjectedStatus(LAST_SLOT_EVENT.ms)
-      : dict.slotEmptyHint;
+      : (isBus ? dict.slotEmptyBusHint : dict.slotEmptyHint);
     bay.innerHTML = `
       <div class="slot-empty-title">
         <span class="led"></span>
@@ -1543,6 +1745,41 @@ function renderStudioSlot(st) {
       </div>
       <div class="slot-status">${escHtml(subTxt)}</div>
     `;
+  } else if (isBus) {
+    bay.classList.add('occupied');
+    led.classList.add('on');
+    const msStr = formatLatencyMs(st.last_mount_us || 4);
+    const labelParts = mounted.map(c => `[${c.bus_priority || 'L4'}] ${cardTitle(c)}`);
+    modeLbl.textContent = `CartridgeBus (${mounted.length}): ${labelParts.join(' + ')}`;
+    kbMini.textContent = `${st.total_mounted_kb} KB`;
+    const rowsHtml = mounted.map(c => {
+      const pTag = c.bus_priority || 'L4';
+      const metaTxt = c.is_living_memory ? dict.lmSlotsMeta(lm.active_slots, lm.slots_kb) : `${c.size_kb} KB`;
+      return `
+        <div class="bus-slot-row">
+          <div class="bus-slot-left">
+            <span class="prio-pill prio-${escHtml(pTag)}">${escHtml(pTag)}</span>
+            <span class="slot-icon" style="font-size:14px">${escHtml(c.icon || '🧩')}</span>
+            <span class="bus-slot-name">${escHtml(cardTitle(c))}</span>
+            <span class="bus-slot-kb">${escHtml(metaTxt)}</span>
+          </div>
+          <button type="button" class="btn-eject" data-eject-cid="${escHtml(c.card_id)}" style="padding:2px 8px;font-size:10.5px;flex-shrink:0">${escHtml(dict.btnEjectQuick)}</button>
+        </div>
+      `;
+    }).join('');
+    bay.innerHTML = `
+      <div class="bus-slot-list">${rowsHtml}</div>
+      <div class="slot-status" style="justify-content:space-between">
+        <span style="display:inline-flex;align-items:center;gap:6px"><span class="led on"></span><span>${escHtml(dict.slotBusStatus(mounted.length, msStr))}</span></span>
+        <button type="button" class="btn-eject" data-eject-all="1" style="padding:2px 8px;font-size:10.5px">${escHtml(dict.btnEjectAll)}</button>
+      </div>
+    `;
+    bay.querySelectorAll('button[data-eject-cid]').forEach(btn => {
+      const targetCid = btn.getAttribute('data-eject-cid');
+      btn.addEventListener('click', () => studioEjectOne(targetCid));
+    });
+    const ejectAllBtn = bay.querySelector('button[data-eject-all]');
+    if (ejectAllBtn) ejectAllBtn.addEventListener('click', () => studioEject());
   } else {
     const active = mounted[0];
     bay.classList.add('occupied');
@@ -1552,7 +1789,9 @@ function renderStudioSlot(st) {
       ? cardTitle(active)
       : `${cardTitle(active)} (+${mounted.length - 1})`;
     modeLbl.textContent = `${active.icon || '🧩'} ${titleStr}`;
-    kbMini.textContent = `${st.total_mounted_kb} KB`;
+    kbMini.textContent = active.is_living_memory
+      ? dict.lmSlotsMeta(lm.active_slots, lm.slots_kb)
+      : `${st.total_mounted_kb} KB`;
     bay.innerHTML = `
       <div class="slot-top">
         <div class="slot-ident">
@@ -1574,9 +1813,9 @@ function renderStudioShelf(st) {
   const shelf = document.getElementById('studioShelf');
   const cards = st.cards || [];
 
-  // Partition into Flagship (order 1..3 + user custom locks), Supplementary (order 4..5), and Extra
-  const flagship = cards.filter(c => c.studio_featured && c.studio_order <= 3);
-  const supp = cards.filter(c => c.studio_featured && c.studio_order > 3);
+  // Partition into Flagship (order 1..4 incl. Living Memory & custom locks), Supplementary (order >= 5), and Extra
+  const flagship = cards.filter(c => c.studio_featured && c.studio_order <= 4);
+  const supp = cards.filter(c => c.studio_featured && c.studio_order > 4);
   const extra = cards.filter(c => !c.studio_featured);
 
   shelf.innerHTML = '';
@@ -1614,10 +1853,17 @@ function renderStudioShelf(st) {
 function buildStudioCardEl(c) {
   const dict = I18N[LANG];
   const isExpanded = EXPANDED_ID === c.card_id;
+  const isBus = !!(STATE && STATE.bus_mode === 'bus');
+  const lm = (STATE && STATE.living_memory) || { active_slots: 0, slots_kb: 0, slots: [], saved_files: [] };
   const wrap = document.createElement('div');
   wrap.className = 'cartridge' + (isExpanded ? ' expanded' : '') + (c.mounted ? ' mounted' : '');
 
-  const sizeDisp = c.disk_kb && c.is_custom_lock ? `${c.disk_kb} KB` : `${c.size_kb} KB`;
+  const sizeDisp = c.is_living_memory
+    ? dict.lmSlotsMeta(lm.active_slots, lm.slots_kb)
+    : (c.disk_kb && c.is_custom_lock ? `${c.disk_kb} KB` : `${c.size_kb} KB`);
+  const prioBadge = isBus && c.bus_priority
+    ? `<span class="prio-pill prio-${escHtml(c.bus_priority)}">${escHtml(c.bus_priority)}</span>`
+    : '';
   const head = document.createElement('div');
   head.setAttribute('role', 'button');
   head.tabIndex = 0;
@@ -1628,6 +1874,7 @@ function buildStudioCardEl(c) {
       <div class="cart-title-wrap">
         <div class="cart-title">${escHtml(cardTitle(c))}</div>
         <div class="cart-subline">
+          ${prioBadge}
           <span>${escHtml(sizeDisp)}</span>
           ${c.mounted ? `<span class="cart-in-tag">${escHtml(dict.inSlotTag)}</span>` : ''}
         </div>
@@ -1640,8 +1887,12 @@ function buildStudioCardEl(c) {
   `;
   head.querySelector('.cart-quick-btn').addEventListener('click', (e) => {
     e.stopPropagation();
-    if (c.mounted) studioEject();
-    else studioInsert(c.card_id);
+    if (c.mounted) {
+      if (isBus) studioEjectOne(c.card_id);
+      else studioEject();
+    } else {
+      studioInsert(c.card_id);
+    }
   });
   const toggleExpand = () => {
     EXPANDED_ID = (EXPANDED_ID === c.card_id) ? null : c.card_id;
@@ -1691,10 +1942,52 @@ function buildStudioCardEl(c) {
     actBtn.className = 'cart-main-btn ' + (c.mounted ? 'btn-eject' : 'btn-primary');
     actBtn.textContent = c.mounted ? dict.btnEject : dict.btnInsert;
     actBtn.onclick = () => {
-      if (c.mounted) studioEject();
-      else studioInsert(c.card_id);
+      if (c.mounted) {
+        if (isBus) studioEjectOne(c.card_id);
+        else studioEject();
+      } else {
+        studioInsert(c.card_id);
+      }
     };
     body.appendChild(actBtn);
+
+    // Living Memory Live Slots + Clear / Pure-Tensor .pt Export & Reload Panel
+    if (c.is_living_memory) {
+      const lmBox = document.createElement('div');
+      lmBox.className = 'forge-box';
+      const slotsArr = Array.isArray(lm.slots) ? lm.slots : [];
+      const slotsHtml = slotsArr.length
+        ? `<div class="lm-slot-list">${slotsArr.map(s => `
+            <div class="lm-slot-item">
+              <span class="lm-slot-kv">${escHtml(s.entity)} → <b>${escHtml(s.target)}</b></span>
+              <span class="lm-slot-meta">${escHtml(s.slot_id)} · v${escHtml(s.version)} · ${escHtml(s.size_kb)} KB</span>
+            </div>`).join('')}</div>`
+        : `<div class="status-line">${escHtml(dict.lmEmptySlots)}</div>`;
+      const defFile = (lm.saved_files && lm.saved_files.length) ? lm.saved_files[0] : 'living_memory_snapshot.pt';
+      lmBox.innerHTML = `
+        <div class="forge-title">🧠 ${escHtml(dict.lmPanelTitle)}</div>
+        ${slotsHtml}
+        <div class="forge-row">
+          <input id="lmFilename" class="forge-input" maxlength="80" value="${escHtml(defFile)}" placeholder="${escHtml(dict.lmFilePh)}" />
+        </div>
+        <div class="forge-row" style="flex-wrap:wrap">
+          <button type="button" class="btn-emerald" id="btnLmExport" style="flex:1;padding:6px 8px;font-size:11.5px">${escHtml(dict.lmBtnExport)}</button>
+          <button type="button" class="btn-primary" id="btnLmReload" style="flex:1;padding:6px 8px;font-size:11.5px">${escHtml(dict.lmBtnReload)}</button>
+          <button type="button" class="btn-danger" id="btnLmClear" style="padding:6px 9px;font-size:11.5px">${escHtml(dict.lmBtnClear)}</button>
+        </div>
+        <div id="lmStatusArea"></div>
+      `;
+      lmBox.querySelector('#btnLmExport').addEventListener('click', () => runLivingMemoryExport());
+      lmBox.querySelector('#btnLmReload').addEventListener('click', () => runLivingMemoryReload());
+      lmBox.querySelector('#btnLmClear').addEventListener('click', () => runLivingMemoryClear());
+      if (LAST_LM_RECEIPT) {
+        const rd = document.createElement('div');
+        rd.className = 'forge-receipt' + (LAST_LM_RECEIPT.error ? ' err' : '');
+        rd.textContent = LAST_LM_RECEIPT.error ? ('Error: ' + LAST_LM_RECEIPT.error) : LAST_LM_RECEIPT.text;
+        lmBox.querySelector('#lmStatusArea').appendChild(rd);
+      }
+      body.appendChild(lmBox);
+    }
 
     // Special Killer Feature: Inline Live Fast-Forge inside Neural Passphrase Lock card!
     if (c.is_lock_card && STATE && STATE.supports_fast_forge) {
@@ -1813,6 +2106,30 @@ function renderStudioChat(st) {
     if (m.role === 'assistant') bub.innerHTML = renderMessageHtml(m.content);
     else bub.textContent = m.content;
     row.appendChild(bub);
+    if (m.role === 'assistant' && m.living_memory_event && m.living_memory_event.active) {
+      const ev = m.living_memory_event;
+      const badge = document.createElement('div');
+      let cls = 'lm-badge';
+      let txt = '';
+      if (ev.action === 'INSERT') {
+        cls += ' insert';
+        txt = dict.lmBadgeInsert(ev);
+      } else if (ev.action === 'SUPERSEDE') {
+        cls += ' supersede';
+        txt = dict.lmBadgeSupersede(ev);
+      } else if (ev.action === 'REINFORCE') {
+        cls += ' reinforce';
+        txt = dict.lmBadgeReinforce(ev);
+      } else if (ev.action === 'VETOED_BY_L0') {
+        cls += ' veto';
+        txt = dict.lmBadgeVeto();
+      } else {
+        txt = dict.lmBadgeFiltered(ev);
+      }
+      badge.className = cls;
+      badge.textContent = txt;
+      row.appendChild(badge);
+    }
     inner.appendChild(row);
     renderEventsAt(i + 1);
   }
@@ -1826,20 +2143,53 @@ function renderStudioChat(st) {
   scroll.scrollTop = scroll.scrollHeight;
 }
 
+async function setBusMode(mode) {
+  const r = await api('/api/bus_mode', { mode });
+  if (r.error) { alert('Error: ' + r.error); return; }
+  const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+  TIMELINE_EVENTS.push({
+    atIndex: histLen,
+    kind: mode === 'bus' ? 'mounted' : 'ejected',
+    textZh: mode === 'bus' ? '🧩 已切换为多卡总线模式 (CartridgeBus L0..L4)' : '🧩 已切换为极简单槽模式',
+    textEn: mode === 'bus' ? '🧩 Switched to Multi-Card Bus mode (CartridgeBus L0..L4)' : '🧩 Switched to Single-Slot mode',
+  });
+  renderState(r.state);
+}
+
 async function studioInsert(cardId) {
   const card = (STATE && STATE.cards || []).find(x => x.card_id === cardId);
-  const r = await api('/api/toggle', { card_id: cardId, mount: true, exclusive: true });
+  const isSingle = !(STATE && STATE.bus_mode === 'bus');
+  const r = await api('/api/toggle', { card_id: cardId, mount: true, exclusive: isSingle });
   if (r.error) { alert('Error: ' + r.error); return; }
   const msStr = formatLatencyMs(r.latency_us || 4);
   LAST_SLOT_EVENT = { type: 'mounted', ms: msStr };
   const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
   const zhName = card ? (card.title_zh || cardId) : cardId;
   const enName = card ? (card.title_en || cardId) : cardId;
+  const prioTxt = (!isSingle && r.bus_priority) ? `[${r.bus_priority}] ` : '';
   TIMELINE_EVENTS.push({
     atIndex: histLen,
     kind: 'mounted',
-    textZh: `🔌 已插入「${zhName}」 · ${msStr} · 原权重 0 修改`,
-    textEn: `🔌 Inserted "${enName}" · ${msStr} · 0 base edits`,
+    textZh: `🔌 已插入 ${prioTxt}「${zhName}」 · ${msStr} · 原权重 0 修改`,
+    textEn: `🔌 Inserted ${prioTxt}"${enName}" · ${msStr} · 0 base edits`,
+  });
+  renderState(r.state);
+}
+
+async function studioEjectOne(cardId) {
+  const card = (STATE && STATE.cards || []).find(x => x.card_id === cardId);
+  const r = await api('/api/toggle', { card_id: cardId, mount: false });
+  if (r.error) { alert('Error: ' + r.error); return; }
+  const msStr = formatLatencyMs(r.latency_us || 4);
+  LAST_SLOT_EVENT = { type: 'ejected', ms: msStr };
+  const histLen = (r.state && r.state.chat_history) ? r.state.chat_history.length : 0;
+  const zhName = card ? (card.title_zh || cardId) : cardId;
+  const enName = card ? (card.title_en || cardId) : cardId;
+  TIMELINE_EVENTS.push({
+    atIndex: histLen,
+    kind: 'ejected',
+    textZh: `⏏ 已独立热拔出「${zhName}」 · ${msStr}`,
+    textEn: `⏏ Independently ejected "${enName}" · ${msStr}`,
   });
   renderState(r.state);
 }
@@ -1856,6 +2206,43 @@ async function studioEject() {
     textZh: `⏏ 已拔出卡带 · ${msStr} · 已瞬间恢复原厂裸模型`,
     textEn: `⏏ Ejected cartridge · ${msStr} · Base model restored`,
   });
+  renderState(r.state);
+}
+
+async function runLivingMemoryExport() {
+  const inp = document.getElementById('lmFilename');
+  const fname = (inp ? inp.value : '').trim() || 'living_memory_snapshot.pt';
+  const r = await api('/api/living_memory/export', { filename: fname });
+  if (r.error) {
+    LAST_LM_RECEIPT = { error: r.error };
+    renderStudioShelf(STATE);
+    return;
+  }
+  LAST_LM_RECEIPT = { text: I18N[LANG].lmExportDone(r) };
+  renderState(r.state);
+}
+
+async function runLivingMemoryReload() {
+  const inp = document.getElementById('lmFilename');
+  const fname = (inp ? inp.value : '').trim() || 'living_memory_snapshot.pt';
+  const r = await api('/api/living_memory/reload', { filename: fname });
+  if (r.error) {
+    LAST_LM_RECEIPT = { error: r.error };
+    renderStudioShelf(STATE);
+    return;
+  }
+  LAST_LM_RECEIPT = { text: I18N[LANG].lmReloadDone(r) };
+  renderState(r.state);
+}
+
+async function runLivingMemoryClear() {
+  const r = await api('/api/living_memory/clear', {});
+  if (r.error) {
+    LAST_LM_RECEIPT = { error: r.error };
+    renderStudioShelf(STATE);
+    return;
+  }
+  LAST_LM_RECEIPT = { text: I18N[LANG].lmClearDone(r) };
   renderState(r.state);
 }
 
@@ -1885,7 +2272,8 @@ async function runFastForgeLock() {
   FORGE_TIMER = setInterval(updateBusy, 250);
 
   try {
-    const r = await api('/api/forge_lock', { passphrase: raw, exclusive: true });
+    const isSingle = !(STATE && STATE.bus_mode === 'bus');
+    const r = await api('/api/forge_lock', { passphrase: raw, exclusive: isSingle });
     clearInterval(FORGE_TIMER);
     FORGE_TIMER = null;
     BUSY_FORGE = false;
@@ -1927,6 +2315,7 @@ async function runMiniFactStamp() {
   if (btn) btn.disabled = true;
   try {
     const cid = 'LIVE_FACT_' + (Date.now() % 100000);
+    const isSingle = !(STATE && STATE.bus_mode === 'bus');
     const r = await api('/api/stamp', {
       card_id: cid,
       entity: ent,
@@ -1936,7 +2325,7 @@ async function runMiniFactStamp() {
       new_word: val,
       mode: 'chat',
       use_dual_gate: true,
-      exclusive: true,
+      exclusive: isSingle,
     });
     if (r.error) {
       LAST_FACT_RECEIPT = { error: r.error };
@@ -2042,8 +2431,9 @@ function fillCapPreset(key) {
 
 function setFilter(f) {
   CUR_FILTER = f;
-  for (const k of ['all','fact','doc_bundle','corridor','mode','guard','persona']) {
-    document.getElementById('tab-' + k).classList.toggle('active', k === f);
+  for (const k of ['all','living_memory','fact','doc_bundle','corridor','mode','guard','persona']) {
+    const el = document.getElementById('tab-' + k);
+    if (el) el.classList.toggle('active', k === f);
   }
   if (STATE) renderLabView(STATE);
 }
@@ -2098,12 +2488,13 @@ function renderLabView(st) {
   const list = document.getElementById('cardList');
   list.innerHTML = '';
   const groups = [
-    { key: 'doc_bundle', label: dict.grpDoc,   match: k => k === 'doc_bundle' },
-    { key: 'guard',      label: dict.grpGuard, match: k => k === 'guard' },
-    { key: 'persona',    label: dict.grpPers,  match: k => k === 'persona' },
-    { key: 'mode',       label: dict.grpMode,  match: k => k === 'mode' },
-    { key: 'corridor',   label: dict.grpCorr,  match: k => k === 'corridor' },
-    { key: 'fact',       label: dict.grpFact,  match: k => k === 'fact' || k === 'relay' },
+    { key: 'living_memory', label: dict.grpLiving, match: k => k === 'living_memory' },
+    { key: 'doc_bundle',    label: dict.grpDoc,    match: k => k === 'doc_bundle' },
+    { key: 'guard',         label: dict.grpGuard,  match: k => k === 'guard' },
+    { key: 'persona',       label: dict.grpPers,   match: k => k === 'persona' },
+    { key: 'mode',          label: dict.grpMode,   match: k => k === 'mode' },
+    { key: 'corridor',      label: dict.grpCorr,   match: k => k === 'corridor' },
+    { key: 'fact',          label: dict.grpFact,   match: k => k === 'fact' || k === 'relay' },
   ];
   for (const g of groups) {
     if (CUR_FILTER !== 'all' && CUR_FILTER !== g.key) continue;
@@ -2125,6 +2516,7 @@ function renderLabView(st) {
         </div>
         <div class="card-desc">${escHtml(c.desc)}</div>
         <div class="card-meta">
+          <span class="prio-pill prio-${escHtml(c.bus_priority || 'L4')}">${escHtml(c.bus_priority || 'L4')}</span>
           <span class="badge">${escHtml(c.kind.toUpperCase())}</span>
           <span class="badge">${escHtml(c.size_kb)} KB</span>
           <span class="badge">L[${escHtml((c.layers || []).join(','))}]</span>

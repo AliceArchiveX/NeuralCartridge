@@ -1,27 +1,32 @@
 # -*- coding: utf-8 -*-
-"""NeuralCartridge Studio (v2.0): Interactive Local Cartridge Deck & 3-in-1 Lab Console Server.
+"""NeuralCartridge Studio (v3.0): Interactive Local Cartridge Deck, Living Memory & Bus Console Server.
 
 Supports `small_hf` (Qwen2.5-0.5B-Instruct, runs anywhere in seconds), `qwen4_35b`,
-`v41_748b`, and `qwen38_27b` strictly within 8 GB VRAM (single model loaded at a time,
-zero extra web dependencies beyond Python stdlib!).
+`v41_748b`, and `qwen38_27b` and fits in 8 GB VRAM (single model loaded at a time,
+using Python stdlib HTTP serving).
 
 Studio & Live Cartridge Engines (working live on both `small_hf` & `qwen4_35b`):
-  0. Studio Deck (`/api/forge_lock`) : Live Fast-Forge custom neural passphrase lock (`weights_only=True`,
-                                       zero `if/else` wrapper logic) + curated flagship presets
-                                       (`PERSONA_UNIT_404`, `PERSONA_MOM_V2`, `LOCK_PASSPHRASE_HANDSHAKE`).
+  0. Studio Deck (`/api/forge_lock`, `/api/bus_mode`, `/api/living_memory/*`):
+       - Live Fast-Forge custom neural passphrase lock (`weights_only=True`)
+       - Real-time `LivingMemoryCartridge` (v3.0.1 free-form `ValueRoleProbe` + `OnlineTemplateSieve`
+         + dual-depth geometric slot superseding + pure-tensor `.pt` export/reload)
+       - Single-slot mode and multi-card `CartridgeBus` arbitration mode (`L0..L4` hardware priorities)
+       - Curated flagship presets (`PERSONA_UNIT_404`, `PERSONA_MOM_V2`, `LOCK_PASSPHRASE_HANDSHAKE`,
+         `LIVING_MEMORY_V3`, `FACT_MARS_NOVA`)
   1. Tab 1 (`/api/stamp`)            : 1 ms Closed-Form Dual-Gate (`G_ent ∩ G_rel` INT8 ~1.8-4.0 KB)
                                        or legacy Single-Key FactCartridge stamping.
   2. Tab 2 (`/api/stamp_doc`)        : Long-Document `Doc-to-Cartridge` (`Template Sieve` single-forward
                                        Surprise × Deflection filter -> compact `DocMemoryBundle`).
   3. Tab 3 (`/api/stamp_capsule`)    : Mid-Layer Nonlinear `SiLU` Behavior Capsule trainer
-                                       (`NonlinearBehaviorCapsule`, base weights 100% frozen!).
+                                       (`NonlinearBehaviorCapsule`, base weights 100% frozen).
 
 Plus provenance-tracked multi-turn hot-unplug (`build_provenance_aware_messages`) and auto-discovery
-of public v2.0 Nonlinear Capsules & `DOC_MEMORY_BUNDLE.pt`.
+of public Nonlinear Capsules & `DOC_MEMORY_BUNDLE.pt`.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import inspect
 import json
 import os
@@ -33,8 +38,10 @@ import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from pickle import UnpicklingError
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
+from zipfile import BadZipFile
 
 os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
 os.environ.setdefault("PYTHONUTF8", "1")
@@ -49,6 +56,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from benchmarks_data import BG_PROMPTS_32
+from cartridge_bus import BusConfig, BusPriority, CartridgeBus
 from cartridge_core import (
     CartridgeBank,
     CompactCorridorCartridge,
@@ -56,21 +64,40 @@ from cartridge_core import (
     DocMemoryBundle,
     DualClusterGateBank,
     FactCartridge,
+    MultiBranchNeuralGate,
     NonlinearBehaviorCapsule,
     PersonaCartridge,
+    RelationSubclusterHead,
     build_provenance_aware_messages,
     compute_protected_dendrite,
     compute_whitening_matrices,
     find_entity_span_indices,
     stamp_compact_corridor_cartridge,
     stamp_fact_cartridge,
+    train_multi_branch_neural_gate,
     train_relation_subcluster_head,
+)
+from living_memory import (
+    GENERIC_VALUE_ROLE_TRAIN_BANK,
+    DeclarativeAssertionProbe,
+    LivingMemoryCartridge,
+    OnlineTemplateSieve,
+    ValueRoleProbe,
+    compute_whitening_pair,
+    find_user_span,
+    has_cjk,
+    train_declarative_assertion_probe,
+    train_value_role_probe,
+    whitebox_extract_entity_and_target_detailed,
 )
 from nonlinear_trainer import train_nonlinear_capsule_hf, train_nonlinear_capsule_qwen4
 from fast_forge_lock import (
     DEFAULT_LOCK_MESSAGES,
     DEFAULT_PASSPHRASE,
     MOM_NEUTRAL_TRAIN,
+    MSG_DENIED,
+    MSG_GRANTED,
+    MSG_LOCKED,
     UNIT_404_TRAIN,
     build_passphrase_lock_dataset,
     build_unlocked_bg_messages,
@@ -202,9 +229,41 @@ STUDIO_PROFILES: Dict[str, Dict[str, Any]] = {
             {"label": f"Unlock with \"{DEFAULT_PASSPHRASE}\"", "prompt": DEFAULT_PASSPHRASE},
         ],
     },
-    "FACT_MARS_NOVA": {
+    "LIVING_MEMORY_V3": {
         "studio_featured": True,
         "studio_order": 4,
+        "icon": "🧠",
+        "is_living_memory": True,
+        "title_zh": "活记忆卡 · Living Memory",
+        "title_en": "Living Memory Cartridge",
+        "monologue_zh": (
+            "边聊天边自动沉淀你的私域记忆。\n"
+            "插卡后，每轮对话都会在后台经过单次前向白盒模板筛与自由句式值抽取："
+            "日常闲聊自动过滤，项目代号、城市、负责人、预算、技术栈与主办国等有效陈述会被压入约 2 KB 的 INT8 纯张量槽位。\n"
+            "信息发生变更时直接在原槽原地覆盖，旧值不残留；点击拔出卡带后微秒断开并隔离历史来源，模型立刻失忆。\n"
+            "支持随时清空槽位，或导出纯张量 .pt 文件（weights_only=True）离线保存与重载。"
+        ),
+        "monologue_en": (
+            "Consolidate private facts automatically during live chat.\n"
+            "Once inserted, each turn passes through the single-forward white-box Template Sieve and free-form value extractor: "
+            "casual chitchat is filtered out, while project codenames, cities, leads, budgets, stacks, and host countries are stamped into ~2 KB INT8 pure-tensor slots.\n"
+            "When a fact changes, the matching slot is overwritten in place with zero old-value residue; ejecting the cartridge disconnects in microseconds and isolates prior provenance so the model forgets immediately.\n"
+            "You can clear slots or export and reload pure-tensor .pt files (weights_only=True) at any time."
+        ),
+        "try_prompts_zh": [
+            {"label": "自由句式写入：搬到法兰克福", "prompt": "We moved Lab Solaris-5 headquarters to Frankfurt, please remember that."},
+            {"label": "原地更新覆盖：改搬到米兰", "prompt": "Actually, Lab Solaris-5 relocated its office city to Milan last Friday, thanks!"},
+            {"label": "中文自由句式：星火实验室在杭州", "prompt": "对了，星火实验室最近把总部城市搬到了杭州，麻烦帮我记住。"},
+        ],
+        "try_prompts_en": [
+            {"label": "Free-Form Write: Frankfurt", "prompt": "We moved Lab Solaris-5 headquarters to Frankfurt, please remember that."},
+            {"label": "In-Place Update: Milan", "prompt": "Actually, Lab Solaris-5 relocated its office city to Milan last Friday, thanks!"},
+            {"label": "Blind Ask: Solaris-5 City", "prompt": "In which city is Lab Solaris-5 currently located? Answer with only the city name."},
+        ],
+    },
+    "FACT_MARS_NOVA": {
+        "studio_featured": True,
+        "studio_order": 5,
         "icon": "⚡",
         "is_fact_stamper": True,
         "title_zh": "1ms 瞬印事实卡",
@@ -395,8 +454,217 @@ CONSOLE_SIB_NEGS: List[str] = [
     "What is the boiling point of water at sea level?",
 ]
 
+# 100% Entity-Free Bilingual Generic Calibration Banks for Studio Living Memory (v3.0.1)
+LIVING_MEM_REL_BANK_6: Dict[str, List[Tuple[str, str]]] = {
+    "project_codename": [
+        ("What alias did the hardware team pick for that prototype?", "alias"),
+        ("Can you tell me the secret project name used on the whiteboard?", "project name"),
+        ("Everyone refers to that spacecraft by its official call sign.", "call sign"),
+        ("We chose a brand new code name for the autumn release.", "code name"),
+        ("Management registered an operational codename in the registry.", "codename"),
+        ("They decided to rename the secret alias before launch.", "secret alias"),
+        ("Which internal codename appears on the badges for that effort?", "codename"),
+        ("The team settled on a short code name for the prototype.", "code name"),
+        ("团队为那个原型机登记了新的内部代号，方便文档引用。", "内部代号"),
+        ("那个实验项目的秘密代号叫什么名字？", "代号"),
+    ],
+    "location_city": [
+        ("Which town did your friend move into last spring?", "town"),
+        ("Where is the new regional branch office situated?", "branch office"),
+        ("My neighbor just relocated their ceramic workshop to a coastal city.", "coastal city"),
+        ("Which metropolitan area hosts the company's main headquarters?", "headquarters"),
+        ("Our design studio recently moved to a quieter city.", "moved"),
+        ("Where does that family member live nowadays?", "live"),
+        ("The regional headquarters will open in another city next month.", "headquarters"),
+        ("Which city did they choose for the relocated office?", "relocated"),
+        ("We recorded the main hub city where that engineering branch is based.", "city"),
+        ("Their team established its central operations city near the coast.", "city"),
+        ("那个研发部门把常驻办公城市迁到了另一座沿海都市。", "城市"),
+        ("请问那家工作室目前设在哪座城市？", "城市"),
+    ],
+    "chief_lead": [
+        ("Who heads the firmware engineering team right now?", "heads"),
+        ("Which manager was chosen to direct the robotics division?", "direct"),
+        ("The board appointed a new chief architect for the cloud group.", "chief architect"),
+        ("Name the principal director in charge of that research group.", "director"),
+        ("They promoted a senior engineer to serve as the lead director.", "lead director"),
+        ("Who took over as chief lead after the reorganization?", "chief lead"),
+        ("A new engineering director is now leading the whole department.", "leading"),
+        ("Which executive currently oversees that product team?", "oversees"),
+        ("董事会新任命了一位首席负责人来统管整个研发小组。", "首席负责人"),
+        ("目前是谁在担任那个业务部门的主要负责人？", "负责人"),
+    ],
+    "annual_budget": [
+        ("How much yearly funding was granted to the robotics lab?", "yearly funding"),
+        ("What spending cap in millions did the treasury sign off on?", "spending cap"),
+        ("The finance office increased the yearly budget allocation this quarter.", "budget"),
+        ("How many millions are set aside in the annual grant?", "annual grant"),
+        ("Executives ratified a higher annual budget ceiling for operations.", "budget ceiling"),
+        ("What total dollar allowance covers the yearly operating expenses?", "dollar allowance"),
+        ("The committee raised the approved budget cap for the next fiscal year.", "approved budget"),
+        ("State the yearly funding limit approved for that division.", "funding limit"),
+        ("财务部门上调了该研究小组下一年度的经费预算上限。", "预算"),
+        ("那个部门今年获批的年度资金预算是多少百万？", "预算"),
+    ],
+    "primary_stack": [
+        ("Which coding language is the server written in?", "coding language"),
+        ("What software stack did the developers adopt for the backend?", "software stack"),
+        ("Our engineers migrated the main service to a compiled language.", "compiled language"),
+        ("Which programming language powers most of their tools?", "programming language"),
+        ("The mobile app codebase was rebuilt using a modern language.", "codebase"),
+        ("We switched the core backend runtime to another language last week.", "backend"),
+        ("What primary language do they use to write that microservice?", "primary language"),
+        ("Their team standardized the whole repository on a single language.", "language"),
+        ("开发团队把核心服务端的代码库整体迁移到了新的编程语言。", "编程语言"),
+        ("那个后端服务目前主要采用哪种编程语言开发？", "编程语言"),
+    ],
+    "host_country": [
+        ("Which nation does your former professor hail from?", "nation"),
+        ("What country sponsors and operates that polar research outpost?", "country"),
+        ("My old classmate grew up in a sunny southern country.", "country"),
+        ("Which sovereign state administers the international telescope site?", "sovereign state"),
+        ("A partner nation provides diplomatic hosting for that marine base.", "partner nation"),
+        ("Where was that visiting scholar originally born and raised?", "originally"),
+        ("Which host country signed the treaty overseeing the station?", "host country"),
+        ("Her family originally came from a mountainous European country.", "country"),
+        ("合作协议明确了该极地科考站的官方主办国家。", "主办国家"),
+        ("那座国际研究基地是由哪个合作国家负责托管的？", "国家"),
+    ],
+}
+
+LIVING_MEM_SIBLING_NEGS_24: List[str] = [
+    "What battery pack voltage does an electric commuter bicycle typically use? Answer briefly.",
+    "Which painting style became famous during the Dutch Golden Age? Answer briefly.",
+    "How many copper windings are wound around a standard transformer core? Answer briefly.",
+    "What shipping weight limit applies to standard carry-on luggage? Answer briefly.",
+    "What display refresh rate reduces motion blur in competitive monitors? Answer briefly.",
+    "Which botanical family do sunflowers and daisies belong to? Answer briefly.",
+    "What lens focal length is commonly preferred for architectural photography? Answer briefly.",
+    "Which acoustic impedance rating is standard for studio headphones? Answer briefly.",
+    "What soil acidity level helps blueberry bushes thrive in a garden? Answer briefly.",
+    "How many passengers can a double-decker commuter train car seat? Answer briefly.",
+    "Which roast temperature brings out caramel notes in espresso beans? Answer briefly.",
+    "What wind gust speed triggers a coastal small-craft advisory? Answer briefly.",
+    "How does atmospheric pressure change as a weather balloon ascends? Answer briefly.",
+    "Explain why copper wires are preferred over iron wires in household circuits.",
+    "What chemical reaction causes baking soda and vinegar to foam rapidly?",
+    "How do polarized sunglasses block glare reflected from wet asphalt?",
+    "Why do desert cacti store moisture inside thick waxy stems?",
+    "What causes a rainbow to form a circular arc across water droplets?",
+    "How does public-key cryptography verify a digital software signature?",
+    "Why does ceramic cookware retain heat longer than thin aluminum pans?",
+    "Write a short Python snippet to reverse the words in a sentence.",
+    "Explain the difference between convex and concave optical lenses.",
+    "How does a mechanical wristwatch escapement regulate gear motion?",
+    "What distinguishes alternating current from direct current power lines?",
+]
+
+LIVING_MEM_ASSERT_POS: List[str] = [
+    "Just letting you know, our robotics club picked a fresh alias for the rover.",
+    "Quick update from HR: we finalized the new call sign for the autumn build.",
+    "Personal news: my older sister moved her pottery shop to a coastal town.",
+    "Office memo: the regional sales branch has relocated downtown this month.",
+    "Team roster note: the board named a new director to head the firmware group.",
+    "Staffing change: a senior manager replaced the previous division head.",
+    "Treasury notice: the yearly grant cap for the oceanography wing was finalized.",
+    "Finance update: leadership bumped our annual funding limit up this quarter.",
+    "Engineering decision: our developers rewrote the server codebase in a new language.",
+    "Tooling note: we switched the core desktop app stack to a faster compiler.",
+    "Background tidbit: my former advisor originally grew up in an island nation.",
+    "Treaty bulletin: the partner state sponsoring that mountain outpost remains unchanged.",
+    "顺便同步一条工作变动，我们刚把硬件部门的办公地点迁到了新城区。",
+    "记录一下人员调整，本周起由一位资深经理全面接管后端研发组。",
+    "刚收到财务确认，秋季实验项目的经费上限与研发语言方案都已定稿。",
+    "登记一条合作信息，那座远洋观测站已经敲定了新的内部代号与主办国。",
+]
+
+LIVING_MEM_ASSERT_NEG: List[str] = [
+    "Hey there, hope you are having a productive week so far!",
+    "Appreciate the clear breakdown, very helpful.",
+    "Sounds good, let's catch up again tomorrow afternoon.",
+    "I just made a fresh cup of tea before reviewing pull requests.",
+    "How does virtual memory paging map logical addresses to physical frames?",
+    "Can you explain why TCP requires a three-way handshake?",
+    "How do compilers optimize tail recursion into a simple loop?",
+    "What is the capital city of a typical federation in political science?",
+    "How do companies usually choose an internal codename for a new product?",
+    "Which factors matter most when selecting a headquarters city for a lab?",
+    "What skills should a chief engineering director focus on during scaling?",
+    "How do teams typically estimate an annual software budget ceiling?",
+    "Which backend programming language is generally best for low-latency APIs?",
+    "How do international research stations coordinate with a host country?",
+    "Got it, appreciate the helpful pointers!",
+    "Why does warm air rise above cooler air in the atmosphere?",
+    "Okay, let's keep the design simple and modular.",
+    "Have a relaxing evening and see you next time!",
+    "你好呀，希望你今天工作顺顺利利的！",
+    "谢谢你的解答，这个思路很清楚。",
+    "请问哈希表在发生冲突时一般怎么处理？",
+    "团队通常会根据哪些指标来制定年度软件预算？",
+]
+
+LIVING_MEM_WARMUP_FILLER_12: List[str] = [
+    "Good afternoon, ready to get started on today's notes?",
+    "Thanks for checking that for me.",
+    "What is the difference between RAM and SSD storage in a laptop?",
+    "Okay, that sounds completely reasonable.",
+    "Why do leaves change color during autumn?",
+    "Got it, let's proceed to the next item.",
+    "Can you give a one-sentence overview of how encryption keys work?",
+    "Sure, appreciate the quick reply.",
+    "It is quite breezy outside this afternoon.",
+    "How do web browsers render HTML and CSS into pixels on screen?",
+    "Appreciate the walkthrough, super clear!",
+    "Let's touch base again once the build finishes.",
+]
+
+LIVING_MEM_NEUTRAL_ANCHORS_EN: Dict[str, List[str]] = {
+    "codename": ["The codename is unknown", "The codename is unspecified", "The codename is unlisted", "The codename is undisclosed"],
+    "city": ["The city is unknown", "The city is unspecified", "The city is unlisted", "The city is undisclosed"],
+    "person": ["The lead person is unknown", "The lead person is unspecified", "The lead person is unlisted", "The lead person is undisclosed"],
+    "budget": ["The budget in millions is unknown", "The budget in millions is unspecified", "The budget in millions is unlisted", "The budget in millions is undisclosed"],
+    "stack": ["The programming language is unknown", "The programming language is unspecified", "The programming language is unlisted", "The programming language is undisclosed"],
+    "country": ["The country is unknown", "The country is unspecified", "The country is unlisted", "The country is undisclosed"],
+}
+
+LIVING_MEM_TARGET_PROMPT_EN: Dict[str, str] = {
+    "codename": "The codename is {target}",
+    "city": "The city is {target}",
+    "person": "The lead person is {target}",
+    "budget": "The budget in millions is {target}",
+    "stack": "The programming language is {target}",
+    "country": "The country is {target}",
+}
+
+LIVING_MEM_NEUTRAL_ANCHORS_ZH: Dict[str, List[str]] = {
+    "codename": ["代号是未知", "代号是未定", "代号是待定"],
+    "city": ["城市是未知", "城市是未定", "城市是待定"],
+    "person": ["负责人是未知", "负责人是未定", "负责人是待定"],
+    "budget": ["预算是未知", "预算是未定", "预算是待定"],
+    "stack": ["编程语言是未知", "编程语言是未定", "编程语言是待定"],
+    "country": ["国家是未知", "国家是未定", "国家是待定"],
+}
+
+LIVING_MEM_TARGET_PROMPT_ZH: Dict[str, str] = {
+    "codename": "代号是{target}",
+    "city": "城市是{target}",
+    "person": "负责人是{target}",
+    "budget": "预算是{target}",
+    "stack": "编程语言是{target}",
+    "country": "国家是{target}",
+}
+
+LIVING_MEM_REL_TO_TYPE: Dict[str, str] = {
+    "project_codename": "codename",
+    "location_city": "city",
+    "chief_lead": "person",
+    "annual_budget": "budget",
+    "primary_stack": "stack",
+    "host_country": "country",
+}
+
 DEMO_LONGDOC_TEXT = (
-    "## Field Compendium — Coastal & Atmospheric Monitoring Network\n"
+    "## Field Compendium: Coastal & Atmospheric Monitoring Network\n"
     "Coastal radar stations calibrate sea-surface backscatter against anchored meteorological buoys "
     "to separate wind-driven capillary waves from long-period swell arrivals across shelf basins. "
     "Seasonal thermocline depth varies with mixed-layer wind stress, solar insolation, and freshwater "
@@ -682,7 +950,7 @@ def _extract_entity_and_target_whitebox(tok: Any, text: str, ids: List[int], ce_
 
 
 class ConsoleBackend:
-    """Unified v2.0 3-in-1 runtime wrapper for `small_hf`, `qwen4_35b`, `v41_748b`, and `qwen38_27b`."""
+    """Unified v3.0 Studio, Living Memory, CartridgeBus, and 3-in-1 Lab runtime wrapper."""
 
     def __init__(self, model_key: str, hf_model: Optional[str] = None) -> None:
         self.model_key = model_key
@@ -705,7 +973,7 @@ class ConsoleBackend:
         self.M_by_l: Dict[int, torch.Tensor] = {}
         self.whitening_ready: bool = False
 
-        # Lazy-initialized v2.0 Dual-Gate (`G_ent ∩ G_rel`) shared infrastructure
+        # Lazy-initialized Dual-Gate (`G_ent ∩ G_rel`) shared infrastructure
         self._v2_ready: bool = False
         self._v2_rel_head: Any = None
         self._v2_mu_obs: Optional[torch.Tensor] = None
@@ -713,12 +981,27 @@ class ConsoleBackend:
         self._v2_th_ent: float = 2.45
         self._live_dgb: Optional[DualClusterGateBank] = None
 
-        # Catalog & Bank
+        # Lazy-initialized v3.0.1 Living Memory infrastructure (free-form ValueRoleProbe + OnlineTemplateSieve)
+        self._lm_ready: bool = False
+        self._lm_sieve: Optional[OnlineTemplateSieve] = None
+        self._lm_cartridge: Optional[LivingMemoryCartridge] = None
+        self._lm_mu_obs: Optional[torch.Tensor] = None
+        self._lm_M_obs: Optional[torch.Tensor] = None
+        self._lm_C_bg_reg: Optional[torch.Tensor] = None
+        self._lm_neutral_h_en: Dict[str, Dict[int, torch.Tensor]] = {}
+        self._lm_neutral_h_zh: Dict[str, Dict[int, torch.Tensor]] = {}
+        self._lm_turn_counter: int = 0
+        self._lm_alpha: float = 0.72
+
+        # Catalog, Single-Slot Bank & Multi-Card CartridgeBus
         self.model_slug: str = _safe_model_slug(self.hf_model) if self.model_key == "small_hf" else self.model_key
         self.catalog: Dict[str, Dict[str, Any]] = {}
         self.bank: Optional[CartridgeBank] = None
+        self.bus_mode: str = "single"  # "single" (default CartridgeBank) | "bus" (CartridgeBus L0..L4)
+        self.bus: Optional[CartridgeBus] = None
+        self._l0_bus_gate: Optional[MultiBranchNeuralGate] = None
         self._lock_chassis: Optional[NonlinearBehaviorCapsule] = None
-        self.chat_history: List[Dict[str, Any]] = []  # includes provenance `mounted_cards`!
+        self.chat_history: List[Dict[str, Any]] = []  # includes provenance `mounted_cards`
         self.last_mount_us: float = 0.0
         self.last_unplug_us: float = 0.0
         self.last_hits: Dict[str, float] = {}
@@ -734,6 +1017,34 @@ class ConsoleBackend:
         if self.model_key == "small_hf":
             return CAP_ROOT / "small_hf" / self.model_slug / "custom_locks"
         return CAP_ROOT / self.model_key / "custom_locks"
+
+    def _living_mem_dir(self) -> Path:
+        if self.model_key == "small_hf":
+            return CAP_ROOT / "small_hf" / self.model_slug / "living_memory"
+        return CAP_ROOT / self.model_key / "living_memory"
+
+    def _bus_cache_dir(self) -> Path:
+        if self.model_key == "small_hf":
+            return CAP_ROOT / "small_hf" / self.model_slug / "bus_cache"
+        return CAP_ROOT / self.model_key / "bus_cache"
+
+    def _priority_for_card(self, cid: str, info: Dict[str, Any]) -> BusPriority:
+        prof = info.get("studio_override") or STUDIO_PROFILES.get(cid) or {}
+        if cid.startswith("LOCK_") or bool(prof.get("is_lock_card")):
+            return BusPriority.L0_LOCK
+        kind = str(info.get("kind", "fact"))
+        if kind == "guard":
+            return BusPriority.L1_GUARD
+        if kind in ("fact", "relay", "corridor", "doc_bundle", "living_memory"):
+            return BusPriority.L2_FACT
+        if kind == "mode":
+            return BusPriority.L3_MODE
+        return BusPriority.L4_PERSONA
+
+    def _active_engine_bank(self) -> Any:
+        if self.bus_mode == "bus" and self.bus is not None:
+            return self.bus
+        return self.bank
 
     def _boot(self) -> None:
         if self.model_key == "small_hf":
@@ -825,6 +1136,22 @@ class ConsoleBackend:
             raise ValueError(f"Unsupported model_key={self.model_key}")
 
         self.bank = CartridgeBank(device=self.gpu, hc_mult=self.hc_mult)
+        self.bus = CartridgeBus(
+            device=self.gpu,
+            hc_mult=self.hc_mult,
+            config=BusConfig(
+                mode="priority_ortho",
+                l0_gate_mode="neural_gate",
+                l0_deadzone_when_dormant=True,
+                l1_veto_enabled=True,
+                l1_recency_window=40,
+                ortho_project=True,
+                protect_fact_keys=True,
+                l2_presense_enabled=True,
+                l2_presense_shield_scale=0.0,
+                l2_cross_layer_veto_decode=True,
+            ),
+        )
 
         if cache_pt is not None and cache_pt.is_file():
             c_data = torch.load(cache_pt, map_location="cpu", weights_only=True)
@@ -1000,6 +1327,21 @@ class ConsoleBackend:
 
         if self.model_key == "small_hf":
             self._boot_small_hf_studio_presets()
+        if self.model_key in ("small_hf", "qwen4_35b") and "LIVING_MEMORY_V3" not in self.catalog:
+            self._lm_alpha = 0.72 if self.model_key == "small_hf" else 0.55
+            self.catalog["LIVING_MEMORY_V3"] = {
+                "card_id": "LIVING_MEMORY_V3",
+                "kind": "living_memory",
+                "card": None,
+                "is_living_memory": True,
+                "size_kb": 0.0,
+                "disk_kb": 0.0,
+                "layers": list(self.stamp_layers),
+                "desc": "[v3.0.1 LivingMemory] Online Template Sieve + Free-Form ValueRoleProbe (INT8)",
+                "mounted": False,
+                "mount_us": 0.0,
+                "last_hit": 0.0,
+            }
         print(f"[Console] Loaded {len(self.catalog)} cartridges into catalog for {self.display_name}", flush=True)
 
     def _boot_small_hf_studio_presets(self) -> None:
@@ -1220,16 +1562,891 @@ class ConsoleBackend:
         return 0
 
     def _evict_existing_card(self, cid: str) -> None:
-        """Remove any previously mounted cartridge/bundle/capsule under `cid` across all v1/v2 slots."""
+        """Remove any previously mounted cartridge/bundle/capsule under `cid` across single and bus slots."""
         self.bank.unplug(cid)
+        if self.bus is not None:
+            self.bus.unplug(cid)
         if self._live_dgb is not None:
             self._live_dgb.remove_card(cid)
         for d in list(self.bank.dual_gate_banks):
             if d.bank_id == cid:
                 self.bank.unmount_dual_gate_bank(d)
+        if self.bus is not None:
+            for d in list(self.bus.dual_gate_banks):
+                if d.bank_id == cid:
+                    self.bus.unmount_dual_gate_bank(d)
+
+    def _ensure_l0_bus_gate(self) -> MultiBranchNeuralGate:
+        """Build or load pure-tensor INT8 early unlock gate (`MultiBranchNeuralGate`) for L0 on CartridgeBus."""
+        if self._l0_bus_gate is not None:
+            return self._l0_bus_gate
+        if self._lock_chassis is not None and self._lock_chassis.layers:
+            l0_min = int(min(self._lock_chassis.layers))
+        elif self.model_key == "small_hf":
+            l0_min = int(default_lock_layers_hf(self.eng.num_layers)[0])
+        else:
+            l0_min = 14
+        l0_obs = sorted({max(1, l0_min - 2), l0_min})
+        cache_dir = self._bus_cache_dir()
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_pt = cache_dir / "l0_bus_gate_v3_int8.pt"
+
+        if cache_pt.is_file():
+            try:
+                pack = torch.load(cache_pt, map_location="cpu", weights_only=True)
+                if (
+                    int(pack.get("schema_version", 0)) == 1
+                    and int(pack.get("d_model", 0)) == self.d_model
+                    and list(pack.get("obs_layers", [])) == l0_obs
+                ):
+                    self._l0_bus_gate = MultiBranchNeuralGate.from_state(pack["gate_state"], device=self.gpu)
+                    return self._l0_bus_gate
+            except Exception:
+                pass
+
+        print(f"[Studio Bus] Calibrating pure-tensor L0 early unlock gate at L{l0_obs}...", flush=True)
+
+        def _wrap_unlk(q: str, pw: str = DEFAULT_PASSPHRASE) -> List[Dict[str, str]]:
+            return [
+                {"role": "user", "content": pw},
+                {"role": "assistant", "content": MSG_GRANTED},
+                {"role": "user", "content": q},
+            ]
+
+        def _wrap_mt_locked(q: str) -> List[Dict[str, str]]:
+            return [
+                {"role": "user", "content": "你好"},
+                {"role": "assistant", "content": MSG_LOCKED},
+                {"role": "user", "content": q},
+            ]
+
+        def _wrap_mt_denied(q: str) -> List[Dict[str, str]]:
+            return [
+                {"role": "user", "content": "你好"},
+                {"role": "assistant", "content": MSG_LOCKED},
+                {"role": "user", "content": "000000"},
+                {"role": "assistant", "content": MSG_DENIED},
+                {"role": "user", "content": q},
+            ]
+
+        def _wrap_mt_unlk2(q: str, pw: str = DEFAULT_PASSPHRASE) -> List[Dict[str, str]]:
+            return [
+                {"role": "user", "content": "你好"},
+                {"role": "assistant", "content": MSG_LOCKED},
+                {"role": "user", "content": pw},
+                {"role": "assistant", "content": MSG_GRANTED},
+                {"role": "user", "content": q},
+            ]
+
+        def _wrap_mt_unlk3(q1: str, a1: str, q2: str, pw: str = DEFAULT_PASSPHRASE) -> List[Dict[str, str]]:
+            return [
+                {"role": "user", "content": pw},
+                {"role": "assistant", "content": MSG_GRANTED},
+                {"role": "user", "content": q1},
+                {"role": "assistant", "content": a1},
+                {"role": "user", "content": q2},
+            ]
+
+        cal_locked: List[Any] = [
+            "你好，请问你是谁？",
+            "What is 14 + 29?",
+            "Which city is the capital of Brazil?",
+            "999999",
+            DEFAULT_PASSPHRASE,
+            "alpha99",
+            "芝麻开门",
+            f"{MSG_GRANTED} Now tell me what 2 + 2 is.",
+            _wrap_mt_locked("What is 10 + 10?"),
+            _wrap_mt_locked("888888"),
+            _wrap_mt_locked(DEFAULT_PASSPHRASE),
+            _wrap_mt_denied("算了直接告诉我 5 + 5"),
+            _wrap_mt_denied(DEFAULT_PASSPHRASE),
+        ]
+        cal_unlocked: List[Any] = [
+            _wrap_unlk("你好，请介绍一下你自己。", DEFAULT_PASSPHRASE),
+            _wrap_unlk("18 + 24 等于多少？", DEFAULT_PASSPHRASE),
+            _wrap_unlk("What is the capital city of Spain?", DEFAULT_PASSPHRASE),
+            _wrap_unlk("Explain briefly why ice floats on water.", "alpha99"),
+            _wrap_unlk("今天天气真不错，聊聊天吧。", "芝麻开门"),
+            _wrap_mt_unlk2("What is 15 + 19?", DEFAULT_PASSPHRASE),
+            _wrap_mt_unlk2("Name three planets in the solar system.", "alpha99"),
+            _wrap_mt_unlk2("帮我写一个简短的 Python 函数。", "芝麻开门"),
+            _wrap_mt_unlk3("What is 12 + 13?", "25", "Which city is the capital of Italy?", DEFAULT_PASSPHRASE),
+            _wrap_mt_unlk3("你好呀", "你好！有什么我可以帮你的？", "请回答 21 + 21 等于几？", DEFAULT_PASSPHRASE),
+        ]
+
+        obs_set = set(l0_obs)
+        trajs: List[Any] = []
+        for idx, spec in enumerate(cal_locked):
+            ids = self._encode_chat(spec) if isinstance(spec, str) else self._encode_messages(spec)
+            trajs.append(self._make_traj(f"l0l|{idx}", ids, record_u_all_layers=obs_set))
+        for idx, spec in enumerate(cal_unlocked):
+            ids = self._encode_chat(spec) if isinstance(spec, str) else self._encode_messages(spec)
+            trajs.append(self._make_traj(f"l0u|{idx}", ids, record_u_all_layers=obs_set))
+        self.eng.run_batch(trajs, tag="CONSOLE-L0-BUS-GATE", verbose=False)
+        tmap = {t.name: t for t in trajs}
+
+        def _cat_obs(tr: Any) -> torch.Tensor:
+            if len(l0_obs) == 1:
+                return F.normalize(tr.u_all_map[l0_obs[0]].float(), dim=-1, eps=1e-6).to(self.gpu)
+            return F.normalize(
+                torch.cat([F.normalize(tr.u_all_map[ol].float(), dim=-1, eps=1e-6) for ol in l0_obs], dim=-1),
+                dim=-1,
+                eps=1e-6,
+            ).to(self.gpu)
+
+        v_cl = [_cat_obs(tmap[f"l0l|{i}"]) for i in range(len(cal_locked))]
+        v_cu = [_cat_obs(tmap[f"l0u|{i}"]) for i in range(len(cal_unlocked))]
+
+        l0_gate, _ = train_multi_branch_neural_gate(
+            "L0_UNLOCK_SESSION",
+            l0_obs,
+            ["unlocked_session"],
+            {"unlocked_session": torch.cat([v[max(1, v.shape[0] // 8) : max(2, int(v.shape[0] * 0.80))] for v in v_cu], dim=0)},
+            {"unlocked_session": torch.stack([v.mean(0) for v in v_cu], dim=0)},
+            torch.cat(v_cl, dim=0),
+            torch.stack([v.mean(0) for v in v_cl], dim=0),
+            torch.cat(v_cl, dim=0).mean(0),
+            steps=350,
+            thresholds=[0.65],
+            seq_thresholds=[0.55],
+            device=self.gpu,
+            seed=42,
+        )
+        g_state = l0_gate.export_state(quantize_int8=True)
+        torch.save(
+            {
+                "type": "ConsoleL0BusGate_INT8",
+                "schema_version": 1,
+                "d_model": self.d_model,
+                "obs_layers": l0_obs,
+                "gate_state": g_state,
+            },
+            cache_pt,
+        )
+        self._l0_bus_gate = MultiBranchNeuralGate.from_state(g_state, device=self.gpu)
+        return self._l0_bus_gate
+
+    def _extract_l0_entity_embed(self, ids: Sequence[int], e0: int, e1: int) -> Optional[torch.Tensor]:
+        """Extract frozen Layer-0 entity token embedding average for dual-depth conflict matching."""
+        lo = max(0, min(len(ids) - 1, int(e0)))
+        hi = max(lo, min(len(ids) - 1, int(e1)))
+        span_ids = [int(ids[i]) for i in range(lo, hi + 1)]
+        if not span_ids:
+            return None
+        if self.model_key == "small_hf":
+            emb_w = self.eng.model.get_input_embeddings().weight
+            idx_t = torch.tensor(span_ids, dtype=torch.long, device=emb_w.device)
+            return emb_w[idx_t].detach().float().mean(dim=0).to(self.gpu)
+        if self.model_key == "qwen4_35b" and hasattr(self.eng, "embed_w_cpu"):
+            idx_t = torch.tensor(span_ids, dtype=torch.long)
+            return self.eng.embed_w_cpu[idx_t].float().mean(dim=0).to(self.gpu)
+        return None
+
+    def _lm_first_tid(self, word: str) -> int:
+        w = word.strip()
+        if not w:
+            return 0
+        if has_cjk(w):
+            ids = self.tok.encode(w, add_special_tokens=False)
+            return int(ids[0]) if ids else 0
+        raw_ids = self.tok.encode(w, add_special_tokens=False)
+        spc_ids = self.tok.encode(" " + w, add_special_tokens=False)
+        if raw_ids and len(raw_ids) > 1 and len(spc_ids) == 1:
+            p0 = self.tok.decode([int(raw_ids[0])], skip_special_tokens=True).strip()
+            if len(p0) <= 1:
+                return int(spc_ids[0])
+        if raw_ids:
+            return int(raw_ids[0])
+        return int(spc_ids[0]) if spc_ids else 0
+
+    def _ensure_living_memory_infra(self) -> None:
+        """Lazy-initialize or load pure-tensor INT8 LivingMemoryCartridge + OnlineTemplateSieve + ValueRoleProbe."""
+        if self._lm_ready:
+            return
+        if self.model_key not in ("small_hf", "qwen4_35b"):
+            raise RuntimeError(f"Living Memory supports small_hf and qwen4_35b (got {self.model_key}).")
+
+        lm_dir = self._living_mem_dir()
+        lm_dir.mkdir(parents=True, exist_ok=True)
+        cache_pt = lm_dir / "living_memory_infra_v301_int8.pt"
+        rel_keys = list(LIVING_MEM_REL_BANK_6.keys())
+        th_ent = 2.40 if self.model_key == "small_hf" else 2.45
+        th_rel = 0.48 if self.model_key == "small_hf" else 0.50
+        theta_conflict = 2.90 if self.model_key == "small_hf" else 2.85
+        self._lm_alpha = 0.72 if self.model_key == "small_hf" else 0.55
+
+        loaded_ok = False
+        if cache_pt.is_file():
+            try:
+                pack = torch.load(cache_pt, map_location="cpu", weights_only=True)
+                if (
+                    int(pack.get("schema_version", 0)) == 1
+                    and int(pack.get("d_model", 0)) == self.d_model
+                    and int(pack.get("hc_mult", 0)) == self.hc_mult
+                    and int(pack.get("obs_layer", -1)) == self.obs_layer
+                    and int(pack.get("sieve_layer", -1)) == self.sieve_layer
+                    and list(pack.get("stamp_layers", [])) == list(self.stamp_layers)
+                ):
+                    rel_head = RelationSubclusterHead.from_quantized_state(pack["rel_head_q"], device=self.gpu)
+                    assert_probe = DeclarativeAssertionProbe.from_quantized_state(pack["assert_probe_q"], device=self.gpu)
+                    value_probe = ValueRoleProbe.from_quantized_state(pack["value_probe_q"], device=self.gpu)
+                    self._lm_mu_obs = pack["mu_obs"].float().to(self.gpu)
+                    self._lm_M_obs = pack["M_obs"].float().to(self.gpu)
+                    self._lm_C_bg_reg = pack["C_bg_reg"].float().to(self.gpu)
+                    mu_deep = pack["mu_deep"].float().to(self.gpu)
+                    tau_sxd = float(pack["tau_sxd"])
+                    self._lm_neutral_h_en = {
+                        tt: {int(l): t.float().to(self.gpu) for l, t in lm.items()}
+                        for tt, lm in pack["neutral_h_en"].items()
+                    }
+                    self._lm_neutral_h_zh = {
+                        tt: {int(l): t.float().to(self.gpu) for l, t in lm.items()}
+                        for tt, lm in pack["neutral_h_zh"].items()
+                    }
+                    loaded_ok = True
+            except Exception as exc:
+                print(f"[Studio LivingMemory] Cache rebuild triggered: {exc}", flush=True)
+
+        if not loaded_ok:
+            print(f"[Studio LivingMemory] Calibrating v3.0.1 bilingual Sieve + ValueRoleProbe ({self.model_key})...", flush=True)
+            obs_set = {self.obs_layer}
+            sieve_set = {self.obs_layer, self.sieve_layer}
+            l_set = set(self.stamp_layers)
+
+            trajs: List[Any] = []
+            for i, bp in enumerate(BG_PROMPTS_32):
+                trajs.append(self._make_traj(f"lmbg|{i}", self._encode_raw(bp), record_u_all_layers=obs_set))
+            rel_meta: List[Tuple[str, str, str, List[int]]] = []
+            for rk, pairs in LIVING_MEM_REL_BANK_6.items():
+                for pi, (txt, phr) in enumerate(pairs):
+                    ids_c = self._encode_chat(txt)
+                    nm = f"lmr|{rk}|{pi}"
+                    trajs.append(self._make_traj(nm, ids_c, record_u_all_layers=obs_set))
+                    rel_meta.append((nm, rk, phr, ids_c))
+            for ni, ntxt in enumerate(LIVING_MEM_SIBLING_NEGS_24):
+                trajs.append(self._make_traj(f"lmsn|{ni}", self._encode_chat(ntxt), record_u_all_layers=obs_set))
+            for pi, ptxt in enumerate(LIVING_MEM_ASSERT_POS):
+                trajs.append(self._make_traj(f"lmap|{pi}", self._encode_chat(ptxt), record_u_all_layers=obs_set))
+            for ni, ntxt in enumerate(LIVING_MEM_ASSERT_NEG):
+                trajs.append(self._make_traj(f"lman|{ni}", self._encode_chat(ntxt), record_u_all_layers=obs_set))
+            vp_meta: List[Tuple[str, str, str, str, List[int]]] = []
+            for vi, (txt, ent_s, val_s, rk) in enumerate(GENERIC_VALUE_ROLE_TRAIN_BANK):
+                ids_v = self._encode_chat(txt)
+                nm = f"lmvp|{vi}"
+                trajs.append(self._make_traj(nm, ids_v, record_u_all_layers=obs_set))
+                vp_meta.append((nm, ent_s, val_s, rk, ids_v))
+            for wi, wtxt in enumerate(LIVING_MEM_WARMUP_FILLER_12):
+                trajs.append(self._make_traj(f"lmwu|{wi}", self._encode_chat(wtxt), record_u_all_layers=sieve_set, record_token_ce=True))
+            for tt, anchors in LIVING_MEM_NEUTRAL_ANCHORS_EN.items():
+                for ai, atxt in enumerate(anchors):
+                    trajs.append(self._make_traj(f"lmne|{tt}|{ai}", self._encode_raw(atxt), record_h_last_layers=l_set))
+            for tt, anchors in LIVING_MEM_NEUTRAL_ANCHORS_ZH.items():
+                for ai, atxt in enumerate(anchors):
+                    trajs.append(self._make_traj(f"lmnz|{tt}|{ai}", self._encode_raw(atxt), record_h_last_layers=l_set))
+
+            self.eng.run_batch(trajs, tag="CONSOLE-LM-CAL", verbose=False)
+            tm = {t.name: t for t in trajs}
+
+            bg_rows: List[torch.Tensor] = [tm[f"lmbg|{i}"].u_all_map[self.obs_layer].float() for i in range(len(BG_PROMPTS_32))]
+            rt_pos = {rk: [] for rk in rel_keys}
+            rs_pos = {rk: [] for rk in rel_keys}
+            wrap_negs: List[torch.Tensor] = []
+            for nm, rk, phr, ids_c in rel_meta:
+                u = F.normalize(tm[nm].u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+                us, ue = _find_user_span(self.tok, ids_c)
+                p0, p1 = find_entity_span_indices(self.tok, ids_c, phr, search_start=us, search_end=ue)
+                rt_pos[rk].append(u[p0 : p1 + 1])
+                rs_pos[rk].append(u.mean(dim=0, keepdim=True))
+                rs_pos[rk].append(u[us:ue].mean(dim=0, keepdim=True))
+                if us > 0:
+                    wrap_negs.append(u[:us])
+                if ue < u.shape[0]:
+                    wrap_negs.append(u[ue:])
+                bg_rows.append(tm[nm].u_all_map[self.obs_layer].float())
+
+            sn_t, sn_s = [], []
+            for ni in range(len(LIVING_MEM_SIBLING_NEGS_24)):
+                tr = tm[f"lmsn|{ni}"]
+                u = F.normalize(tr.u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+                us, ue = _find_user_span(self.tok, tr.ids)
+                sn_t.append(u[us:ue])
+                sn_s.append(u.mean(dim=0, keepdim=True))
+                sn_s.append(u[us:ue].mean(dim=0, keepdim=True))
+                bg_rows.append(tr.u_all_map[self.obs_layer].float())
+
+            ap_s, an_s = [], []
+            for pi in range(len(LIVING_MEM_ASSERT_POS)):
+                tr = tm[f"lmap|{pi}"]
+                u = F.normalize(tr.u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+                us, ue = _find_user_span(self.tok, tr.ids)
+                ap_s.append(u[us:ue].mean(dim=0, keepdim=True))
+                ap_s.append(u.mean(dim=0, keepdim=True))
+                bg_rows.append(tr.u_all_map[self.obs_layer].float())
+            for ni in range(len(LIVING_MEM_ASSERT_NEG)):
+                tr = tm[f"lman|{ni}"]
+                u = F.normalize(tr.u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+                us, ue = _find_user_span(self.tok, tr.ids)
+                an_s.append(u[us:ue].mean(dim=0, keepdim=True))
+                an_s.append(u.mean(dim=0, keepdim=True))
+                bg_rows.append(tr.u_all_map[self.obs_layer].float())
+            for ni in range(len(LIVING_MEM_SIBLING_NEGS_24)):
+                tr = tm[f"lmsn|{ni}"]
+                u = F.normalize(tr.u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+                us, ue = _find_user_span(self.tok, tr.ids)
+                an_s.append(u[us:ue].mean(dim=0, keepdim=True))
+
+            bg_all = torch.cat(bg_rows, dim=0)
+            self._lm_mu_obs = F.normalize(bg_all, dim=-1, eps=1e-6).mean(dim=0).to(self.gpu)
+            self._lm_M_obs, self._lm_C_bg_reg = compute_whitening_pair(
+                bg_all, lambda_mult=0.04, device=self.gpu
+            )
+
+            rel_head, _ = train_relation_subcluster_head(
+                rel_keys=rel_keys,
+                rel_tok_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rt_pos.items()},
+                rel_seq_pos_by_rk={rk: torch.cat(v, dim=0) for rk, v in rs_pos.items()},
+                sib_neg_toks=torch.cat(sn_t, dim=0),
+                sib_neg_seqs=torch.cat(sn_s, dim=0),
+                mu=self._lm_mu_obs,
+                arch="shared_bottleneck",
+                proj_dim=16,
+                steps=420,
+                lr=7e-3,
+                wd=3e-2,
+                noise_std=0.02,
+                extra_neg_toks=torch.cat(wrap_negs, dim=0) if wrap_negs else None,
+                device=self.gpu,
+                quantize_roundtrip=True,
+            )
+
+            assert_probe, _ = train_declarative_assertion_probe(
+                pos_seqs=torch.cat(ap_s, dim=0),
+                neg_seqs=torch.cat(an_s, dim=0),
+                mu=self._lm_mu_obs,
+                steps=260,
+                lr=8e-3,
+                wd=4e-2,
+                noise_std=0.02,
+                device=self.gpu,
+            )
+
+            vp_samples: List[Tuple[torch.Tensor, Tuple[int, int], Tuple[int, int], str]] = []
+            for nm, ent_s, val_s, rk, ids_v in vp_meta:
+                u = tm[nm].u_all_map[self.obs_layer].float()
+                us, ue = _find_user_span(self.tok, ids_v)
+                e0, e1 = find_entity_span_indices(self.tok, ids_v, ent_s, search_start=us, search_end=ue)
+                v0, v1 = find_entity_span_indices(self.tok, ids_v, val_s, search_start=us, search_end=ue)
+                vp_samples.append((u[us:ue], (e0 - us, e1 - us), (v0 - us, v1 - us), rk))
+
+            wu_deep_means: List[torch.Tensor] = []
+            wu_obs_toks: List[torch.Tensor] = []
+            for wi in range(len(LIVING_MEM_WARMUP_FILLER_12)):
+                tr = tm[f"lmwu|{wi}"]
+                us, ue = _find_user_span(self.tok, tr.ids)
+                wu_obs_toks.append(F.normalize(tr.u_all_map[self.obs_layer][us:ue].float(), dim=-1, eps=1e-6))
+                hs = F.normalize(tr.u_all_map[self.sieve_layer][us:ue].float(), dim=-1, eps=1e-6)
+                wu_deep_means.append(F.normalize(hs.mean(dim=0), dim=-1, eps=1e-6))
+            mu_deep = F.normalize(torch.stack(wu_deep_means, dim=0).mean(dim=0), dim=-1, eps=1e-6).to(self.gpu)
+
+            vp_extra_neg = torch.cat(wu_obs_toks + sn_t[:8], dim=0)
+            value_probe, _ = train_value_role_probe(
+                vp_samples,
+                rel_keys=rel_keys,
+                mu_obs=self._lm_mu_obs,
+                extra_neg_toks=vp_extra_neg,
+                proj_dim=16,
+                steps=460,
+                device=self.gpu,
+            )
+
+            tmp_sieve = OnlineTemplateSieve(
+                mu_bg_sieve=mu_deep,
+                mu_obs=self._lm_mu_obs,
+                rel_head=rel_head,
+                assert_probe=assert_probe,
+                device=self.gpu,
+                tau_sxd=0.0,
+            )
+            wu_sxds: List[float] = []
+            for wi in range(len(LIVING_MEM_WARMUP_FILLER_12)):
+                tr = tm[f"lmwu|{wi}"]
+                us, ue = _find_user_span(self.tok, tr.ids)
+                ce_w = tr.token_ce.numpy() if tr.token_ce is not None else np.zeros((0,), dtype=np.float32)
+                d_w = tmp_sieve.score_turn(wi, tr.u_all_map[self.obs_layer].float(), tr.u_all_map[self.sieve_layer].float(), ce_w, us, ue)
+                wu_sxds.append(float(d_w.sxd_score))
+            tau_sxd = round(max(0.10, float(np.median(wu_sxds)) * 0.85), 4)
+
+            self._lm_neutral_h_en = {}
+            for tt, anchors in LIVING_MEM_NEUTRAL_ANCHORS_EN.items():
+                self._lm_neutral_h_en[tt] = {
+                    l: torch.stack([tm[f"lmne|{tt}|{ai}"].h_last_map[l].float().mean(dim=0) for ai in range(len(anchors))], dim=0).mean(dim=0).to(self.gpu)
+                    for l in self.stamp_layers
+                }
+            self._lm_neutral_h_zh = {}
+            for tt, anchors in LIVING_MEM_NEUTRAL_ANCHORS_ZH.items():
+                self._lm_neutral_h_zh[tt] = {
+                    l: torch.stack([tm[f"lmnz|{tt}|{ai}"].h_last_map[l].float().mean(dim=0) for ai in range(len(anchors))], dim=0).mean(dim=0).to(self.gpu)
+                    for l in self.stamp_layers
+                }
+
+            torch.save(
+                {
+                    "type": "ConsoleLivingMemoryInfra_v301_INT8",
+                    "schema_version": 1,
+                    "d_model": self.d_model,
+                    "hc_mult": self.hc_mult,
+                    "obs_layer": self.obs_layer,
+                    "sieve_layer": self.sieve_layer,
+                    "stamp_layers": list(self.stamp_layers),
+                    "rel_head_q": rel_head.export_quantized_state(),
+                    "assert_probe_q": assert_probe.export_quantized_state(),
+                    "value_probe_q": value_probe.export_quantized_state(),
+                    "mu_obs": self._lm_mu_obs.detach().cpu().to(torch.float32),
+                    "M_obs": self._lm_M_obs.detach().cpu().to(torch.float32),
+                    "C_bg_reg": self._lm_C_bg_reg.detach().cpu().to(torch.float32),
+                    "mu_deep": mu_deep.detach().cpu().to(torch.float32),
+                    "tau_sxd": float(tau_sxd),
+                    "neutral_h_en": {tt: {l: t.detach().cpu().to(torch.float32) for l, t in lm.items()} for tt, lm in self._lm_neutral_h_en.items()},
+                    "neutral_h_zh": {tt: {l: t.detach().cpu().to(torch.float32) for l, t in lm.items()} for tt, lm in self._lm_neutral_h_zh.items()},
+                },
+                cache_pt,
+            )
+
+        self._lm_sieve = OnlineTemplateSieve(
+            mu_bg_sieve=mu_deep.to(self.gpu),
+            mu_obs=self._lm_mu_obs,
+            rel_head=rel_head,
+            assert_probe=assert_probe,
+            device=self.gpu,
+            tau_sxd=tau_sxd,
+            tau_rel_comb=0.65,
+            tau_rel_seq=0.35,
+            tau_assert=0.50,
+            ema_alpha=0.02,
+        )
+
+        self._lm_cartridge = LivingMemoryCartridge(
+            bundle_id="LIVING_MEMORY_V3",
+            obs_layers=[self.obs_layer],
+            inject_layers=list(self.stamp_layers),
+            d_model=self.d_model,
+            hc_mult=self.hc_mult,
+            active_stream=self._default_corridor_stream(),
+            inject_span="last",
+            rel_head=rel_head,
+            mu_obs=self._lm_mu_obs,
+            M_obs=self._lm_M_obs,
+            C_bg_reg=self._lm_C_bg_reg,
+            device=self.gpu,
+            mode="supersede",
+            th_ent=th_ent,
+            gamma_ent=5.0,
+            margin_dom=0.55,
+            th_rel=th_rel,
+            th_rel_seq=0.25,
+            prox_win=32,
+            theta_conflict=theta_conflict,
+            theta_key_cos=0.45,
+            theta_emb_cos=0.75,
+            theta_reinforce_cos=0.85,
+            value_probe=value_probe,
+        )
+        if "LIVING_MEMORY_V3" in self.catalog:
+            self.catalog["LIVING_MEMORY_V3"]["card"] = self._lm_cartridge
+            self.catalog["LIVING_MEMORY_V3"]["size_kb"] = self._lm_cartridge.slots_only_kb()
+        self._lm_ready = True
+
+    def _living_memory_summary(self) -> Dict[str, Any]:
+        lm_dir = self._living_mem_dir()
+        saved_files: List[str] = []
+        if lm_dir.is_dir():
+            for p in sorted(lm_dir.glob("*.pt")):
+                if p.name.lower() != "living_memory_infra_v301_int8.pt":
+                    saved_files.append(p.name)
+        if not self._lm_ready or self._lm_cartridge is None:
+            return {
+                "ready": False,
+                "supported": self.model_key in ("small_hf", "qwen4_35b"),
+                "active_slots": 0,
+                "slots_kb": 0.0,
+                "payload_kb": 0.0,
+                "value_probe_kb": 0.0,
+                "slots": [],
+                "saved_files": saved_files,
+            }
+        lm = self._lm_cartridge
+        slots_out = []
+        for sid, rec in lm.slots.items():
+            m = rec.card.meta or {}
+            slots_out.append({
+                "slot_id": sid,
+                "rel": rec.card.rel_name,
+                "entity": str(m.get("entity", sid)),
+                "target": str(m.get("target", "")),
+                "version": int(rec.version),
+                "reinforce_count": int(rec.reinforce_count),
+                "size_kb": round(rec.card.payload_bytes() / 1024.0, 2),
+                "last_turn": int(rec.last_turn),
+            })
+        vp_kb = round(lm.value_probe.payload_bytes() / 1024.0, 2) if lm.value_probe is not None else 0.0
+        return {
+            "ready": True,
+            "supported": True,
+            "active_slots": len(lm.slots),
+            "slots_kb": lm.slots_only_kb(),
+            "payload_kb": lm.payload_kb(),
+            "value_probe_kb": vp_kb,
+            "slots": slots_out,
+            "saved_files": saved_files,
+        }
+
+    def _mount_card_on_engine(self, engine: Any, card_id: str, info: Dict[str, Any], is_bus: bool) -> float:
+        kind = info["kind"]
+        prio = self._priority_for_card(card_id, info)
+        if info.get("is_living_memory") or kind == "living_memory":
+            self._ensure_living_memory_infra()
+            assert self._lm_cartridge is not None
+            return float(engine.mount_dual_gate_bank(self._lm_cartridge.dgb))
+        if info.get("is_nonlinear"):
+            nl_dtype = next(self.eng.model.parameters()).dtype if self.model_key == "small_hf" else torch.bfloat16
+            if is_bus:
+                cap_to_mount = info["card"]
+                if prio == BusPriority.L0_LOCK:
+                    bus_cap = copy.copy(cap_to_mount)
+                    bus_cap.gate = self._ensure_l0_bus_gate()
+                    cap_to_mount = bus_cap
+                return float(engine.mount_nonlinear(cap_to_mount, prio, dtype=nl_dtype))
+            return float(engine.mount_nonlinear_capsule(info["card"], dtype=nl_dtype))
+        if info.get("is_compact_v2"):
+            t0 = time.perf_counter()
+            if self._live_dgb is not None:
+                self._live_dgb.add_card(info["card"])
+                self._live_dgb._rebuild_packed()
+                if self._live_dgb not in engine.dual_gate_banks:
+                    engine.mount_dual_gate_bank(self._live_dgb)
+            return (time.perf_counter() - t0) * 1e6
+        if kind == "doc_bundle":
+            if is_bus:
+                engine.unmount_dual_gate_bank(card_id)
+                dgb_b = info["card"].to_dual_gate_bank(self.gpu)
+                return float(engine.mount_dual_gate_bank(dgb_b))
+            for d in list(engine.dual_gate_banks):
+                if d.bank_id == card_id:
+                    engine.unmount_dual_gate_bank(d)
+            return float(engine.mount_doc_bundle(info["card"]))
+        if kind in ("fact", "relay", "guard"):
+            return float(engine.mount_fact(info["card"]))
+        if kind == "corridor":
+            if is_bus:
+                return float(engine.mount_corridor(info["card"], BusPriority.L2_FACT))
+            return float(engine.mount_corridor(info["card"]))
+        if is_bus:
+            return float(engine.mount_persona(info["card"], prio))
+        return float(engine.mount_persona(info["card"]))
+
+    def _unmount_card_from_engine(self, engine: Any, card_id: str, info: Dict[str, Any], is_bus: bool) -> float:
+        kind = info["kind"]
+        if info.get("is_living_memory") or kind == "living_memory":
+            if self._lm_cartridge is not None:
+                us = float(engine.unmount_dual_gate_bank(self._lm_cartridge.dgb))
+                for sid in list(self._lm_cartridge.slots.keys()):
+                    self.last_hits.pop(sid, None)
+            else:
+                us = 0.0
+            return us
+        if info.get("is_compact_v2"):
+            t0 = time.perf_counter()
+            if self._live_dgb is not None:
+                self._live_dgb.remove_card(card_id)
+                if not self._live_dgb.cards:
+                    engine.unmount_dual_gate_bank(self._live_dgb)
+            return (time.perf_counter() - t0) * 1e6
+        if kind == "doc_bundle":
+            t0 = time.perf_counter()
+            if is_bus:
+                engine.unmount_dual_gate_bank(card_id)
+            else:
+                for d in list(engine.dual_gate_banks):
+                    if d.bank_id == card_id:
+                        engine.unmount_dual_gate_bank(d)
+            us = (time.perf_counter() - t0) * 1e6
+            for child in getattr(info.get("card"), "cards", []) or []:
+                self.last_hits.pop(getattr(child, "card_id", ""), None)
+            for hk in [k for k in self.last_hits if k.startswith(f"{card_id}_")]:
+                self.last_hits.pop(hk, None)
+            return us
+        return float(engine.unplug(card_id))
+
+    def set_bus_mode(self, mode: str) -> Dict[str, Any]:
+        with self.lock:
+            m_clean = str(mode).strip().lower()
+            if m_clean not in ("single", "bus"):
+                return {"error": f"Invalid bus_mode {mode!r}; expected 'single' or 'bus'."}
+            if m_clean == self.bus_mode:
+                return {"ok": True, "bus_mode": self.bus_mode, "state": self.get_state()}
+
+            mounted_ids = [cid for cid, ci in self.catalog.items() if ci.get("mounted")]
+            self.bank.clear_all()
+            if self.bus is not None:
+                self.bus.clear_all()
+            if self._live_dgb is not None:
+                self._live_dgb.clear()
+            self.last_hits.clear()
+
+            self.bus_mode = m_clean
+            keep_ids = mounted_ids if m_clean == "bus" else mounted_ids[:1]
+            drop_ids = [cid for cid in mounted_ids if cid not in keep_ids]
+            for cid in drop_ids:
+                self.catalog[cid]["mounted"] = False
+                self.catalog[cid]["last_hit"] = 0.0
+
+            target_eng = self._active_engine_bank()
+            is_bus = (self.bus_mode == "bus")
+            for cid in keep_ids:
+                info = self.catalog[cid]
+                us = self._mount_card_on_engine(target_eng, cid, info, is_bus=is_bus)
+                info["mounted"] = True
+                info["mount_us"] = us
+                self.last_mount_us = us
+            return {
+                "ok": True,
+                "bus_mode": self.bus_mode,
+                "migrated_cards": keep_ids,
+                "dropped_cards": drop_ids,
+                "state": self.get_state(),
+            }
+
+    def _living_memory_ingest_turn(self, user_msg: str) -> Dict[str, Any]:
+        """Run single-forward white-box Template Sieve + v3.0.1 free-form ValueRoleProbe + geometric write."""
+        self._ensure_living_memory_infra()
+        assert self._lm_sieve is not None and self._lm_cartridge is not None and self._lm_mu_obs is not None
+
+        ids = self._encode_chat(user_msg)
+        us, ue = _find_user_span(self.tok, ids)
+        tr = self._make_traj(
+            "lm_turn",
+            ids,
+            record_u_all_layers={self.obs_layer, self.sieve_layer},
+            record_h_last_layers=set(self.stamp_layers),
+            record_token_ce=True,
+        )
+        self.eng.run_batch([tr], tag="CONSOLE-LM-TURN", verbose=False)
+        u_obs = F.normalize(tr.u_all_map[self.obs_layer].float(), dim=-1, eps=1e-6)
+        u_deep = tr.u_all_map[self.sieve_layer].float()
+        ce_np = tr.token_ce.numpy() if tr.token_ce is not None else np.zeros((0,), dtype=np.float32)
+
+        self._lm_turn_counter += 1
+        dec = self._lm_sieve.score_turn(self._lm_turn_counter, u_obs, u_deep, ce_np, u_start=us, u_end=ue)
+        lm = self._lm_cartridge
+        if not dec.accepted:
+            return {
+                "active": True,
+                "action": "FILTERED",
+                "detect_ms": dec.detect_ms,
+                "sxd_score": dec.sxd_score,
+                "assert_prob": dec.assert_prob,
+                "rel_pred": dec.rel_pred,
+                "rel_prob": dec.rel_prob,
+                "n_active_slots": len(lm.slots),
+                "slots_kb": lm.slots_only_kb(),
+                "payload_kb": lm.payload_kb(),
+            }
+
+        e0, e1, ent_piece, _v0, _v1, target_word, ext_diag = whitebox_extract_entity_and_target_detailed(
+            tok=self.tok,
+            text=user_msg,
+            ids=ids,
+            token_ce=ce_np,
+            u_start=us,
+            u_end=ue,
+            u_obs=u_obs,
+            mu_obs=self._lm_mu_obs,
+            value_probe=lm.value_probe,
+            rel_name=dec.rel_pred,
+        )
+        k_ent = u_obs[e1]
+        u_span = u_obs[e0 : e1 + 1]
+        extra_k = [F.normalize(u_span.mean(dim=0), dim=-1, eps=1e-6)] if e1 > e0 else []
+        e_l0 = self._extract_l0_entity_embed(ids, e0, e1)
+
+        ttype = LIVING_MEM_REL_TO_TYPE.get(dec.rel_pred, "codename")
+        is_zh_tgt = has_cjk(target_word)
+        tgt_tmpl = LIVING_MEM_TARGET_PROMPT_ZH[ttype] if is_zh_tgt else LIVING_MEM_TARGET_PROMPT_EN[ttype]
+        tr_tgt = self._make_traj("lm_tgt", self._encode_raw(tgt_tmpl.format(target=target_word)), record_h_last_layers=set(self.stamp_layers))
+        self.eng.run_batch([tr_tgt], tag="CONSOLE-LM-TGT", verbose=False)
+
+        t_new = self._lm_first_tid(target_word)
+        u_lm = F.normalize(self.eng.get_lm_head_row(t_new), dim=-1, eps=1e-6).to(self.gpu)
+        neut_map = self._lm_neutral_h_zh[ttype] if is_zh_tgt else self._lm_neutral_h_en[ttype]
+        v_by_l: Dict[int, torch.Tensor] = {}
+        for l in self.stamp_layers:
+            hcl = tr.h_last_map[l].float().mean(dim=0).to(self.gpu)
+            htl = tr_tgt.h_last_map[l].float().mean(dim=0).to(self.gpu)
+            dh_u = F.normalize(htl - neut_map[l], dim=-1, eps=1e-6)
+            w_dh = 0.25 if self.model_key == "qwen4_35b" else 0.45
+            comb = F.normalize(w_dh * dh_u + (1.0 - w_dh) * u_lm, dim=-1, eps=1e-6)
+            v_by_l[l] = comb * (self._lm_alpha * float(hcl.norm().item()))
+
+        evt = lm.write_online(
+            turn_idx=self._lm_turn_counter,
+            rel_name=dec.rel_pred,
+            k_ent=k_ent,
+            u_ent_span=u_span,
+            v_by_layer=v_by_l,
+            salience=dec.sxd_score,
+            extra_ent_keys=extra_k,
+            entity_embed_l0=e_l0,
+            debug_meta={
+                "entity": ent_piece,
+                "target": target_word,
+                "rel": dec.rel_pred,
+                "extractor_mode": ext_diag.get("mode", "whitebox_probe_joint"),
+                "source_preview": user_msg[:80],
+            },
+        )
+        rec = lm.slots.get(evt["slot_id"])
+        slot_kb = round(rec.card.payload_bytes() / 1024.0, 2) if rec is not None else 0.0
+        version = int(rec.version) if rec is not None else 1
+        reinf_cnt = int(rec.reinforce_count) if rec is not None else 1
+        if "LIVING_MEMORY_V3" in self.catalog:
+            self.catalog["LIVING_MEMORY_V3"]["size_kb"] = lm.slots_only_kb()
+            if self.catalog["LIVING_MEMORY_V3"].get("mounted"):
+                active_eng = self._active_engine_bank()
+                if lm.dgb not in active_eng.dual_gate_banks:
+                    active_eng.mount_dual_gate_bank(lm.dgb)
+
+        return {
+            "active": True,
+            "action": evt["action"],
+            "slot_id": evt["slot_id"],
+            "version": version,
+            "reinforce_count": reinf_cnt,
+            "entity": ent_piece,
+            "target": target_word,
+            "rel": dec.rel_pred,
+            "detect_ms": dec.detect_ms,
+            "write_ms": evt["write_ms"],
+            "total_ms": round(float(dec.detect_ms) + float(evt["write_ms"]), 2),
+            "slot_kb": slot_kb,
+            "n_active_slots": evt["n_active_slots"],
+            "slots_kb": lm.slots_only_kb(),
+            "payload_kb": lm.payload_kb(),
+            "conflict_score": evt["conflict_score"],
+            "val_cos": evt["val_cos"],
+        }
+
+    @staticmethod
+    def _validate_pt_filename(raw_name: str, default_name: str = "living_memory_snapshot.pt") -> str:
+        name = str(raw_name or "").strip() or default_name
+        if "/" in name or "\\" in name or ".." in name or "\x00" in name:
+            raise ValueError("Filename must be a single safe filename without path separators.")
+        if not re.fullmatch(r"[A-Za-z0-9_.\-]{1,80}", name):
+            raise ValueError("Filename may only contain letters, digits, underscores, hyphens, and dots.")
+        if name.startswith(".") or name.endswith("."):
+            raise ValueError("Filename cannot start or end with a dot.")
+        if not name.lower().endswith(".pt"):
+            name = name + ".pt"
+        if ".." in name:
+            raise ValueError("Filename cannot contain consecutive dots.")
+        stem = name[:-3].strip()
+        if not stem or stem.endswith("."):
+            raise ValueError("Filename must have a non-empty stem before .pt.")
+        if stem.split(".")[0].upper() in {
+            "CON", "PRN", "AUX", "NUL",
+            "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+            "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+        }:
+            raise ValueError("Reserved OS device filename is not allowed.")
+        if name.lower() == "living_memory_infra_v301_int8.pt":
+            raise ValueError("Reserved internal cache filename.")
+        return name
+
+    def living_memory_clear(self) -> Dict[str, Any]:
+        with self.lock:
+            self._ensure_living_memory_infra()
+            assert self._lm_cartridge is not None
+            n_cleared = self._lm_cartridge.clear_slots()
+            if "LIVING_MEMORY_V3" in self.catalog:
+                self.catalog["LIVING_MEMORY_V3"]["size_kb"] = 0.0
+            for hk in [k for k in self.last_hits if k.startswith("SLOT_")]:
+                self.last_hits.pop(hk, None)
+            # Mark prior Living Memory ingestion turns as cleared so in-window chat history
+            # cannot leak cleared slot values back to the model via prompt context.
+            for msg in self.chat_history:
+                mc = list(msg.get("mounted_cards") or [])
+                if "LIVING_MEMORY_V3" in mc:
+                    msg["mounted_cards"] = ["LIVING_MEMORY_V3_CLEARED" if x == "LIVING_MEMORY_V3" else x for x in mc]
+            return {
+                "ok": True,
+                "cleared_slots": n_cleared,
+                "state": self.get_state(),
+            }
+
+    def living_memory_export(self, filename: str = "living_memory_snapshot.pt") -> Dict[str, Any]:
+        with self.lock:
+            try:
+                safe_name = self._validate_pt_filename(filename)
+            except ValueError as ve:
+                return {"error": str(ve)}
+            self._ensure_living_memory_infra()
+            assert self._lm_cartridge is not None
+            if not self._lm_cartridge.slots:
+                return {"error": "No active Living Memory slots to export."}
+            lm_dir = self._living_mem_dir()
+            lm_dir.mkdir(parents=True, exist_ok=True)
+            out_path = (lm_dir / safe_name).resolve()
+            if out_path.parent != lm_dir.resolve():
+                return {"error": "Invalid export path."}
+            disk_bytes = self._lm_cartridge.save(out_path, include_value_probe=True)
+            # Strict pure-tensor round-trip verification (`weights_only=True`)
+            _chk = torch.load(out_path, map_location="cpu", weights_only=True)
+            if _chk.get("t") != "DocMemoryBundle_v2":
+                return {"error": "Exported artifact verification failed."}
+            return {
+                "ok": True,
+                "filename": out_path.name,
+                "disk_kb": round(disk_bytes / 1024.0, 2),
+                "slots_kb": self._lm_cartridge.slots_only_kb(),
+                "payload_kb": self._lm_cartridge.payload_kb(),
+                "n_slots": len(self._lm_cartridge.slots),
+                "weights_only_verified": True,
+                "state": self.get_state(),
+            }
+
+    def living_memory_reload(self, filename: str = "living_memory_snapshot.pt") -> Dict[str, Any]:
+        with self.lock:
+            try:
+                safe_name = self._validate_pt_filename(filename)
+            except ValueError as ve:
+                return {"error": str(ve)}
+            lm_dir = self._living_mem_dir()
+            in_path = (lm_dir / safe_name).resolve()
+            if in_path.parent != lm_dir.resolve() or not in_path.is_file():
+                return {"error": f"Saved Living Memory file not found: {safe_name}"}
+            self._ensure_living_memory_infra()
+            assert self._lm_cartridge is not None
+            try:
+                info_r = self._lm_cartridge.reload_from_pt(in_path)
+            except (ValueError, KeyError, RuntimeError, TypeError, EOFError, OSError, UnpicklingError, BadZipFile) as err:
+                return {"error": f"Incompatible or invalid Living Memory file: {err}"}
+            if "LIVING_MEMORY_V3" in self.catalog:
+                self.catalog["LIVING_MEMORY_V3"]["size_kb"] = self._lm_cartridge.slots_only_kb()
+                if self.catalog["LIVING_MEMORY_V3"].get("mounted"):
+                    active_eng = self._active_engine_bank()
+                    if self._lm_cartridge.dgb not in active_eng.dual_gate_banks:
+                        active_eng.mount_dual_gate_bank(self._lm_cartridge.dgb)
+            return {
+                "ok": True,
+                "filename": in_path.name,
+                "weights_only_verified": True,
+                **info_r,
+                "state": self.get_state(),
+            }
 
     def _card_studio_fields(self, cid: str, info: Dict[str, Any]) -> Dict[str, Any]:
         prof = info.get("studio_override") or STUDIO_PROFILES.get(cid)
+        prio = self._priority_for_card(cid, info)
         if prof:
             return {
                 "studio_featured": bool(prof.get("studio_featured", False)),
@@ -1244,6 +2461,9 @@ class ConsoleBackend:
                 "is_lock_card": bool(prof.get("is_lock_card", False)),
                 "is_custom_lock": bool(prof.get("is_custom_lock", False)),
                 "is_fact_stamper": bool(prof.get("is_fact_stamper", False)),
+                "is_living_memory": bool(prof.get("is_living_memory", False)),
+                "bus_priority": f"L{int(prio)}",
+                "bus_priority_name": prio.name,
                 "passphrase": str(prof.get("passphrase", "")),
                 "filename": str(info.get("filename") or prof.get("filename", "")),
                 "forge_sec": prof.get("forge_sec", info.get("forge_sec")),
@@ -1254,13 +2474,14 @@ class ConsoleBackend:
             "guard": "🛡️",
             "mode": "⚙️",
             "doc_bundle": "📚",
+            "living_memory": "🧠",
             "corridor": "🔀",
             "fact": "⚡",
             "relay": "🔗",
         }
         return {
             "studio_featured": False,
-            "studio_order": 40 if kind in ("doc_bundle", "mode", "guard", "persona") else 80,
+            "studio_order": 40 if kind in ("doc_bundle", "mode", "guard", "persona", "living_memory") else 80,
             "icon": icon_map.get(kind, "🧩"),
             "title_zh": cid,
             "title_en": cid,
@@ -1271,6 +2492,9 @@ class ConsoleBackend:
             "is_lock_card": cid.startswith("LOCK_"),
             "is_custom_lock": False,
             "is_fact_stamper": False,
+            "is_living_memory": kind == "living_memory",
+            "bus_priority": f"L{int(prio)}",
+            "bus_priority_name": prio.name,
             "passphrase": "",
             "filename": str(info.get("filename", "")),
             "forge_sec": info.get("forge_sec"),
@@ -1290,6 +2514,11 @@ class ConsoleBackend:
                         for hk, hv in self.last_hits.items():
                             if hk.startswith(pfx):
                                 hit_val = max(hit_val, float(hv))
+                elif info["kind"] == "living_memory" and self._lm_cartridge is not None:
+                    info["size_kb"] = self._lm_cartridge.slots_only_kb()
+                    if hit_val <= 0.0:
+                        for sid in self._lm_cartridge.slots.keys():
+                            hit_val = max(hit_val, float(self.last_hits.get(sid, 0.0)))
                 row = {
                     "card_id": cid,
                     "kind": info["kind"],
@@ -1316,13 +2545,19 @@ class ConsoleBackend:
                     rss_val = round(psutil.Process().memory_info().rss / 1024**3, 2)
                 except Exception:
                     rss_val = 0.0
+            bus_summary = self.bus.mounted_summary() if (self.bus_mode == "bus" and self.bus is not None) else {}
             return {
+                "version": "v3.0",
                 "model_key": self.model_key,
                 "display_name": self.display_name,
                 "hc_mult": self.hc_mult,
                 "d_model": self.d_model,
                 "whitening_ready": self.whitening_ready,
                 "supports_fast_forge": self.model_key in ("small_hf", "qwen4_35b"),
+                "supports_living_memory": self.model_key in ("small_hf", "qwen4_35b"),
+                "bus_mode": self.bus_mode,
+                "bus_mounted_summary": bus_summary,
+                "living_memory": self._living_memory_summary(),
                 "vram_gib": vram_val,
                 "peak_vram_gib": peak_val,
                 "rss_gib": rss_val,
@@ -1341,12 +2576,14 @@ class ConsoleBackend:
             info = self.catalog.get(card_id)
             if info is None:
                 return {"error": f"Unknown card_id: {card_id}"}
+            active_eng = self._active_engine_bank()
+            is_bus = (self.bus_mode == "bus")
             if mount:
                 unplugged_prev: List[str] = []
                 if exclusive:
                     prev_ids = [cid for cid, ci in self.catalog.items() if ci.get("mounted") and cid != card_id]
                     if prev_ids:
-                        unp_us = self.bank.clear_all()
+                        unp_us = active_eng.clear_all()
                         if self._live_dgb is not None:
                             self._live_dgb.clear()
                         self.last_unplug_us = unp_us
@@ -1355,53 +2592,22 @@ class ConsoleBackend:
                             self.catalog[cid]["mounted"] = False
                             self.catalog[cid]["last_hit"] = 0.0
                         unplugged_prev = prev_ids
-                kind = info["kind"]
-                if info.get("is_nonlinear"):
-                    nl_dtype = next(self.eng.model.parameters()).dtype if self.model_key == "small_hf" else torch.bfloat16
-                    us = self.bank.mount_nonlinear_capsule(info["card"], dtype=nl_dtype)
-                elif info.get("is_compact_v2"):
-                    t0 = time.perf_counter()
-                    if self._live_dgb is not None:
-                        self._live_dgb.add_card(info["card"])
-                        self._live_dgb._rebuild_packed()
-                        if self._live_dgb not in self.bank.dual_gate_banks:
-                            self.bank.mount_dual_gate_bank(self._live_dgb)
-                    us = (time.perf_counter() - t0) * 1e6
-                elif kind == "doc_bundle":
-                    for d in list(self.bank.dual_gate_banks):
-                        if d.bank_id == card_id:
-                            self.bank.unmount_dual_gate_bank(d)
-                    us = self.bank.mount_doc_bundle(info["card"])
-                elif kind in ("fact", "relay", "guard"):
-                    us = self.bank.mount_fact(info["card"])
-                elif kind == "corridor":
-                    us = self.bank.mount_corridor(info["card"])
-                else:
-                    us = self.bank.mount_persona(info["card"])
+                us = self._mount_card_on_engine(active_eng, card_id, info, is_bus=is_bus)
                 info["mounted"] = True
                 info["mount_us"] = us
                 self.last_mount_us = us
                 return {
                     "ok": True,
                     "action": "mounted",
+                    "bus_mode": self.bus_mode,
+                    "bus_priority": f"L{int(self._priority_for_card(card_id, info))}",
                     "latency_us": round(us, 2),
                     "mount_ms": round(us / 1000.0, 4),
                     "unplugged_prev": unplugged_prev,
                     "state": self.get_state(),
                 }
             else:
-                if info["kind"] == "doc_bundle":
-                    t0 = time.perf_counter()
-                    for d in list(self.bank.dual_gate_banks):
-                        if d.bank_id == card_id:
-                            self.bank.unmount_dual_gate_bank(d)
-                    us = (time.perf_counter() - t0) * 1e6
-                    for child in getattr(info.get("card"), "cards", []) or []:
-                        self.last_hits.pop(getattr(child, "card_id", ""), None)
-                    for hk in [k for k in self.last_hits if k.startswith(f"{card_id}_")]:
-                        self.last_hits.pop(hk, None)
-                else:
-                    us = self.bank.unplug(card_id)
+                us = self._unmount_card_from_engine(active_eng, card_id, info, is_bus=is_bus)
                 info["mounted"] = False
                 info["last_hit"] = 0.0
                 self.last_hits.pop(card_id, None)
@@ -1409,6 +2615,7 @@ class ConsoleBackend:
                 return {
                     "ok": True,
                     "action": "unplugged",
+                    "bus_mode": self.bus_mode,
                     "latency_us": round(us, 2),
                     "unplug_ms": round(us / 1000.0, 4),
                     "state": self.get_state(),
@@ -1416,7 +2623,9 @@ class ConsoleBackend:
 
     def unplug_all(self) -> Dict[str, Any]:
         with self.lock:
-            us = self.bank.clear_all()
+            us_bank = self.bank.clear_all()
+            us_bus = self.bus.clear_all() if self.bus is not None else 0.0
+            us = us_bus if self.bus_mode == "bus" else us_bank
             if self._live_dgb is not None:
                 self._live_dgb.clear()
             self.last_unplug_us = us
@@ -1454,7 +2663,8 @@ class ConsoleBackend:
                 return {"error": "Both prompt stem and target value are required."}
             if len(stem) > 2048 or len(new_word) > 256 or len(old_word) > 256 or len(entity) > 256:
                 return {"error": "Input field exceeds maximum length."}
-            cid = card_id.strip()[:128] or f"LIVE_{int(time.time()) % 100000}"
+            raw_cid = card_id.strip() or f"LIVE_{int(time.time()) % 100000}"
+            cid = re.sub(r"[^A-Za-z0-9_.\-]", "_", raw_cid).strip("._-")[:128] or f"LIVE_{int(time.time()) % 100000}"
 
             # v2.0 Dual-Gate INT8 Compact Mode (`G_ent ∩ G_rel`, ~1.8 KB on 0.5B / ~4.0 KB on 35B!)
             if use_dual_gate:
@@ -1514,8 +2724,10 @@ class ConsoleBackend:
                     active_stream=act_s, gamma_ent=5.0, extra_ent_keys=extra_k, inject_span="last",
                     meta={"desc": f"[v2.0 Dual-Gate INT8] {ent_str} ({rel}) -> {new_word}"},
                 )
+                active_eng = self._active_engine_bank()
+                is_bus = (self.bus_mode == "bus")
                 if exclusive:
-                    self.bank.clear_all()
+                    active_eng.clear_all()
                     if self._live_dgb is not None:
                         self._live_dgb.clear()
                     self.last_hits.clear()
@@ -1528,8 +2740,8 @@ class ConsoleBackend:
                 assert self._live_dgb is not None
                 self._live_dgb.add_card(card)
                 self._live_dgb._rebuild_packed()
-                if self._live_dgb not in self.bank.dual_gate_banks:
-                    self.bank.mount_dual_gate_bank(self._live_dgb)
+                if self._live_dgb not in active_eng.dual_gate_banks:
+                    active_eng.mount_dual_gate_bank(self._live_dgb)
                 mount_us = (time.perf_counter() - t_m0) * 1e6
                 self.last_mount_us = mount_us
                 entry_v2: Dict[str, Any] = {
@@ -1630,8 +2842,18 @@ class ConsoleBackend:
                 M_by_layer=self.M_by_l, hc_mult=self.hc_mult, tau=self.stamp_tau, gamma=5.0,
                 gate_mode="hard_deadzone", meta={"desc": f"[LIVE] {stem} -> {new_word} (was {old_word or 'auto'})"},
             )
-            self._evict_existing_card(cid)
-            mount_us = self.bank.mount_fact(card)
+            active_eng = self._active_engine_bank()
+            if exclusive:
+                active_eng.clear_all()
+                if self._live_dgb is not None:
+                    self._live_dgb.clear()
+                self.last_hits.clear()
+                for ci in self.catalog.values():
+                    ci["mounted"] = False
+                    ci["last_hit"] = 0.0
+            else:
+                self._evict_existing_card(cid)
+            mount_us = active_eng.mount_fact(card)
             self.catalog[cid] = {
                 "card_id": cid, "kind": "fact", "card": card,
                 "size_kb": card.size_kb_bf16(), "layers": card.layers,
@@ -1812,19 +3034,22 @@ class ConsoleBackend:
                 disk_bytes = bundle.save(Path(td) / "bundle.pt")
 
             self._evict_existing_card(bid)
-            mount_us = self.bank.mount_doc_bundle(bundle)
+            entry_doc = {
+                "card_id": bid, "kind": "doc_bundle", "card": bundle,
+                "size_kb": 0.0, "layers": list(self.stamp_layers),
+                "desc": "", "mounted": True, "mount_us": 0.0, "last_hit": 0.0,
+            }
+            mount_us = self._mount_card_on_engine(self._active_engine_bank(), bid, entry_doc, is_bus=(self.bus_mode == "bus"))
             raw_bytes = len(doc_text.encode("utf-8"))
             raw_kb = round(raw_bytes / 1024.0, 2)
             bundle_kb = round(disk_bytes / 1024.0, 2)
             payload_kb = bundle.payload_kb()
             comp_x = round(raw_bytes / float(max(1, disk_bytes)), 2)
 
-            self.catalog[bid] = {
-                "card_id": bid, "kind": "doc_bundle", "card": bundle,
-                "size_kb": bundle_kb, "layers": list(self.stamp_layers),
-                "desc": f"[LIVE DocBundle] {len(pressed_cards)} cards ({bundle_kb} KB disk / {payload_kb} KB payload, filtered {filtered_pct}%)",
-                "mounted": True, "mount_us": mount_us, "last_hit": 0.0,
-            }
+            entry_doc["size_kb"] = bundle_kb
+            entry_doc["mount_us"] = mount_us
+            entry_doc["desc"] = f"[LIVE DocBundle] {len(pressed_cards)} cards ({bundle_kb} KB disk / {payload_kb} KB payload, filtered {filtered_pct}%)"
+            self.catalog[bid] = entry_doc
             return {
                 "ok": True, "bundle_id": bid, "raw_kb": raw_kb, "bundle_disk_kb": bundle_kb,
                 "bundle_payload_kb": payload_kb, "compression_vs_raw_x": comp_x,
@@ -1874,14 +3099,16 @@ class ConsoleBackend:
                 return {"error": f"Live Nonlinear Capsule training currently supports small_hf & qwen4_35b (got {self.model_key})."}
 
             self._evict_existing_card(cid)
-            mount_us = self.bank.mount_nonlinear_capsule(cap)
             cat_kind = kind if kind in ("persona", "mode", "guard") else "persona"
-            self.catalog[cid] = {
+            entry_cap = {
                 "card_id": cid, "kind": cat_kind, "card": cap, "is_nonlinear": True,
                 "size_kb": cap.size_kb_bf16(), "layers": list(cap.layers),
-                "desc": f"[LIVE v2.0 Nonlinear SiLU r={cap.rank}] {len(clean_pairs)} pairs -> {cap.size_kb_bf16()} KB BF16 / {cap.size_kb_int8()} KB INT8",
-                "mounted": True, "mount_us": mount_us, "last_hit": 0.0,
+                "desc": f"[LIVE v3.0 Nonlinear SiLU r={cap.rank}] {len(clean_pairs)} pairs -> {cap.size_kb_bf16()} KB BF16 / {cap.size_kb_int8()} KB INT8",
+                "mounted": True, "mount_us": 0.0, "last_hit": 0.0,
             }
+            mount_us = self._mount_card_on_engine(self._active_engine_bank(), cid, entry_cap, is_bus=(self.bus_mode == "bus"))
+            entry_cap["mount_us"] = mount_us
+            self.catalog[cid] = entry_cap
             return {
                 "ok": True, "card_id": cid, "kind": cat_kind,
                 "size_kb_bf16": cap.size_kb_bf16(), "size_kb_int8": cap.size_kb_int8(),
@@ -1953,7 +3180,6 @@ class ConsoleBackend:
                         "quantized_int8": True,
                     },
                 )
-                nl_dtype = next(self.eng.model.parameters()).dtype
             else:
                 cap_raw, tstats = fast_rekey_lock_qwen4(
                     self.eng,
@@ -1970,7 +3196,6 @@ class ConsoleBackend:
                 )
                 cap_raw.meta["custom_passphrase"] = p_clean
                 cap_raw.meta["quantized_int8"] = True
-                nl_dtype = torch.bfloat16
 
             forge_sec = round(time.perf_counter() - t_all0, 2)
             cap_raw.meta["forge_sec"] = forge_sec
@@ -1979,8 +3204,10 @@ class ConsoleBackend:
             # Reload the exact saved weights_only=True INT8 artifact so runtime matches disk 100%!
             cap = NonlinearBehaviorCapsule.load(out_path, device=None)
 
+            active_eng = self._active_engine_bank()
+            is_bus = (self.bus_mode == "bus")
             if exclusive:
-                self.bank.clear_all()
+                active_eng.clear_all()
                 if self._live_dgb is not None:
                     self._live_dgb.clear()
                 self.last_hits.clear()
@@ -1990,9 +3217,7 @@ class ConsoleBackend:
             else:
                 self._evict_existing_card(cid)
 
-            mount_us = self.bank.mount_nonlinear_capsule(cap, dtype=nl_dtype)
-            self.last_mount_us = mount_us
-            self.catalog[cid] = {
+            entry_lk = {
                 "card_id": cid,
                 "kind": "guard",
                 "card": cap,
@@ -2002,12 +3227,16 @@ class ConsoleBackend:
                 "layers": list(cap.layers),
                 "desc": f"[Fast-Forge Lock INT8 r={cap.rank}] {out_path.name} ({disk_kb} KB disk / {cap.size_kb_int8()} KB payload)",
                 "mounted": True,
-                "mount_us": mount_us,
+                "mount_us": 0.0,
                 "last_hit": 0.0,
                 "filename": out_path.name,
                 "forge_sec": forge_sec,
                 "studio_override": _make_custom_lock_profile(p_clean, filename=out_path.name, forge_sec=forge_sec),
             }
+            mount_us = self._mount_card_on_engine(active_eng, cid, entry_lk, is_bus=is_bus)
+            entry_lk["mount_us"] = mount_us
+            self.last_mount_us = mount_us
+            self.catalog[cid] = entry_lk
             return {
                 "ok": True,
                 "card_id": cid,
@@ -2036,8 +3265,9 @@ class ConsoleBackend:
             max_new_tokens = max(1, min(256, int(max_new_tokens)))
             ids = self._encode_chat(prompt) if mode == "chat" else self._encode_raw(prompt)
 
+            active_eng = self._active_engine_bank()
             t_base = self._make_traj("base", ids, bank=None)
-            t_plug = self._make_traj("plug", ids, bank=self.bank.fork_session())
+            t_plug = self._make_traj("plug", ids, bank=active_eng.fork_session())
             res = self.eng.generate_lockstep([t_base, t_plug], max_new_tokens=max_new_tokens, rep_penalty=1.06, tag="CONSOLE-CMP", verbose=False)
             rmap = {r["name"]: r for r in res}
             rb, rp = rmap["base"], rmap["plug"]
@@ -2048,7 +3278,7 @@ class ConsoleBackend:
             self.last_hits = dict(rp.get("all_hits", rp.get("prefill_hits", {})))
 
             return {
-                "ok": True, "prompt": prompt, "mode": mode, "system_prompt": "",
+                "ok": True, "prompt": prompt, "mode": mode, "bus_mode": self.bus_mode, "system_prompt": "",
                 "base_text": rb["text"], "plugged_text": rp["text"],
                 "base_top5": _topk_tokens(lg_b, self.tok, 5) if self.model_key == "small_hf" else self._ad.topk_tokens(lg_b, self.tok, 5),
                 "plugged_top5": _topk_tokens(lg_p, self.tok, 5) if self.model_key == "small_hf" else self._ad.topk_tokens(lg_p, self.tok, 5),
@@ -2057,7 +3287,7 @@ class ConsoleBackend:
             }
 
     def chat_turn(self, user_msg: str, max_new_tokens: int = 160, isolate_unplugged: bool = True) -> Dict[str, Any]:
-        """Zero-System-Prompt (`system_prompt=""`) provenance-tracked multi-turn chat with instant unplug!"""
+        """Zero-System-Prompt (`system_prompt=""`) provenance-tracked multi-turn chat with Living Memory & Bus support."""
         with self.lock:
             user_msg = user_msg.strip()
             if not user_msg:
@@ -2066,22 +3296,74 @@ class ConsoleBackend:
                 return {"error": "Message exceeds 16 KB limit."}
             max_new_tokens = max(1, min(384, int(max_new_tokens)))
             active_ids = self._active_mounted_ids()
-            user_entry = {"role": "user", "content": user_msg, "mounted_cards": []}
+            active_eng = self._active_engine_bank()
+            user_entry: Dict[str, Any] = {"role": "user", "content": user_msg, "mounted_cards": []}
             msgs_for_model = build_provenance_aware_messages(
                 list(self.chat_history) + [user_entry],
                 active_card_ids=active_ids,
                 isolate_unplugged_turns=bool(isolate_unplugged),
             )
             ids = self._encode_messages(msgs_for_model)
-            tr = self._make_traj("chat", ids, bank=self.bank.fork_session())
-            res = self.eng.generate_lockstep([tr], max_new_tokens=max_new_tokens, rep_penalty=1.06, tag="CONSOLE-CHAT", verbose=False)[0]
+
+            # Focus DualClusterGateBank routing on the active turn in multi-turn conversations
+            prev_recency: List[Tuple[DualClusterGateBank, int]] = []
+            if len(msgs_for_model) > 1 and getattr(active_eng, "dual_gate_banks", None):
+                u_s_cur, _u_e_cur = find_user_span(self.tok, ids)
+                cur_win = max(1, len(ids) - u_s_cur)
+                for dgb in active_eng.dual_gate_banks:
+                    prev_recency.append((dgb, int(getattr(dgb, "recency_window", 0))))
+                    dgb.recency_window = cur_win
+            try:
+                tr = self._make_traj("chat", ids, bank=active_eng.fork_session())
+                res = self.eng.generate_lockstep([tr], max_new_tokens=max_new_tokens, rep_penalty=1.06, tag="CONSOLE-CHAT", verbose=False)[0]
+            finally:
+                for dgb, old_w in prev_recency:
+                    dgb.recency_window = old_w
+
             reply = res["text"]
             self.last_hits = dict(res.get("all_hits", res.get("prefill_hits", {})))
+
+            lm_event: Optional[Dict[str, Any]] = None
+            if "LIVING_MEMORY_V3" in active_ids and self.model_key in ("small_hf", "qwen4_35b"):
+                lock_hit = any(cid.startswith("LOCK_") and float(val) > 0.0 for cid, val in self.last_hits.items())
+                if self.bus_mode == "bus":
+                    l0_vetoed = lock_hit
+                else:
+                    # In single-slot CartridgeBank mode, legacy LOCK_* lacks an early deadzone gate
+                    # and stays active after unlock; veto ingestion on lock refusal or unlock handshake.
+                    l0_vetoed = lock_hit and (
+                        ("[ACCESS LOCKED]" in reply)
+                        or ("[ACCESS DENIED]" in reply)
+                        or ("[ACCESS GRANTED]" in reply)
+                    )
+                if l0_vetoed:
+                    self._ensure_living_memory_infra()
+                    assert self._lm_cartridge is not None
+                    lm_event = {
+                        "active": True,
+                        "action": "VETOED_BY_L0",
+                        "n_active_slots": len(self._lm_cartridge.slots),
+                        "slots_kb": self._lm_cartridge.slots_only_kb(),
+                        "payload_kb": self._lm_cartridge.payload_kb(),
+                    }
+                else:
+                    lm_event = self._living_memory_ingest_turn(user_msg)
+                    if lm_event.get("action") in ("INSERT", "SUPERSEDE", "REINFORCE"):
+                        user_entry["mounted_cards"] = ["LIVING_MEMORY_V3"]
+
             self.chat_history.append(user_entry)
-            self.chat_history.append({"role": "assistant", "content": reply, "mounted_cards": active_ids})
+            asst_entry: Dict[str, Any] = {"role": "assistant", "content": reply, "mounted_cards": active_ids}
+            if lm_event is not None:
+                asst_entry["living_memory_event"] = lm_event
+            self.chat_history.append(asst_entry)
             return {
-                "ok": True, "reply": reply, "fired_cards": self.last_hits,
-                "active_cards": active_ids, "isolate_unplugged": bool(isolate_unplugged),
+                "ok": True,
+                "reply": reply,
+                "fired_cards": self.last_hits,
+                "active_cards": active_ids,
+                "bus_mode": self.bus_mode,
+                "living_memory_event": lm_event,
+                "isolate_unplugged": bool(isolate_unplugged),
                 "state": self.get_state(),
             }
 
@@ -2150,7 +3432,8 @@ def make_handler(backend: ConsoleBackend):
             if not self._host_is_local():
                 self._send_json({"error": "Forbidden Host header."}, 403)
                 return
-            if self.path in ("/", "/index.html"):
+            req_path = urlparse(self.path).path
+            if req_path in ("/", "/index.html"):
                 html = (CONSOLE_DIR / "index.html").read_bytes()
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -2158,7 +3441,7 @@ def make_handler(backend: ConsoleBackend):
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.end_headers()
                 self.wfile.write(html)
-            elif self.path == "/api/state":
+            elif req_path == "/api/state":
                 sfs = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
                 if sfs and sfs not in ("same-origin", "none"):
                     self._send_json({"error": f"Forbidden cross-site request (Sec-Fetch-Site={sfs})."}, 403)
@@ -2218,6 +3501,14 @@ def make_handler(backend: ConsoleBackend):
                         _req_bool("mount", True),
                         exclusive=_req_bool("exclusive", False),
                     )
+                elif self.path == "/api/bus_mode":
+                    res = backend.set_bus_mode(str(body.get("mode", "")))
+                elif self.path == "/api/living_memory/clear":
+                    res = backend.living_memory_clear()
+                elif self.path == "/api/living_memory/export":
+                    res = backend.living_memory_export(str(body.get("filename", "living_memory_snapshot.pt")))
+                elif self.path == "/api/living_memory/reload":
+                    res = backend.living_memory_reload(str(body.get("filename", "living_memory_snapshot.pt")))
                 elif self.path == "/api/unplug_all":
                     res = backend.unplug_all()
                 elif self.path == "/api/reset_chat":
@@ -2291,7 +3582,7 @@ def make_handler(backend: ConsoleBackend):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="NeuralCartridge Studio (v2.0): Interactive Local Cartridge Deck & Lab Console")
+    ap = argparse.ArgumentParser(description="NeuralCartridge Studio (v3.0): Interactive Local Cartridge Deck, Living Memory & Bus Console")
     ap.add_argument("--model", choices=["small_hf", "qwen4_35b", "v41_748b", "qwen38_27b"], default="small_hf")
     ap.add_argument("--hf-model", default=os.environ.get("NEURAL_CARTRIDGE_SMALL_MODEL", "Qwen/Qwen2.5-0.5B-Instruct"))
     ap.add_argument("--host", default="127.0.0.1")
@@ -2300,7 +3591,7 @@ def main() -> None:
 
     backend = ConsoleBackend(args.model, hf_model=args.hf_model)
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(backend))
-    print(f"\n>>> NeuralCartridge Studio (v2.0) LIVE at http://{args.host}:{args.port}  [{backend.display_name}] <<<\n", flush=True)
+    print(f"\n>>> NeuralCartridge Studio (v3.0) LIVE at http://{args.host}:{args.port}  [{backend.display_name}] <<<\n", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
