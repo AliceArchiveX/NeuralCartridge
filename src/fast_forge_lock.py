@@ -7,7 +7,7 @@ Provides:
        - Dynamic hard-negative near-miss generator (ZH + EN + numeric mutations + old-key rejection)
        - Warm-start chassis weight cloning (re-keys a converged lock state machine in seconds!)
        - Prefix-cached (`L0..start_l-1` cached once in `no_grad`), padded-batch, valid-token-only
-         `lm_head` multi-turn trainer for any 1-stream HF CausalLM (`small_hf`, ~5–12s on 0.5B!)
+         `lm_head` multi-turn trainer for any 1-stream HF CausalLM (`small_hf`, ~5-12s on 0.5B!)
        - Upper-layer warm-start fast re-keying for `Qwen4-35B-A3B-FP8` (`PeakVRAM <= 2.5 GiB`)
   2. Curated bilingual multi-turn training corpora for Studio flagship cartridges:
        - `PERSONA_UNIT_404` (Cyber Stand-in Programmer: zero 4th-wall break + full coding/math IQ)
@@ -240,9 +240,10 @@ MOM_NEUTRAL_TRAIN: List[TrainItem] = [
 
 def sanitize_passphrase(raw: str) -> str:
     """Validate and clean a user-supplied custom passphrase (ZH / EN / digits / symbols, 1..32 chars)."""
-    s = str(raw or "").strip()
-    if any(ch in s for ch in ("\r", "\n", "\x00")):
+    raw_s = str(raw or "")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in raw_s):
         raise ValueError("Passphrase cannot contain newlines or control characters.")
+    s = raw_s.strip()
     if not s:
         raise ValueError("Passphrase cannot be empty.")
     if len(s) > 32:
@@ -251,7 +252,7 @@ def sanitize_passphrase(raw: str) -> str:
 
 
 def passphrase_slug(passphrase: str) -> str:
-    """Produce a safe ASCII filename slug + 4-hex digest for any Unicode passphrase (path-traversal proof)."""
+    """Produce a safe ASCII filename slug + 6-hex digest for any Unicode passphrase (path-traversal proof)."""
     ascii_part = re.sub(r"[^A-Za-z0-9]+", "_", passphrase).strip("_")[:18]
     digest = hashlib.sha256(passphrase.encode("utf-8")).hexdigest()[:6]
     return f"{ascii_part}_{digest}" if ascii_part else f"key_{digest}"
@@ -910,8 +911,8 @@ def fast_rekey_lock_qwen4(
     When `init_from` (e.g. pre-trained `LOCK_PASSPHRASE_HANDSHAKE.pt`) is supplied:
       - Keeps its lower capsule layers (`< train_start_l`, e.g. L16..22) frozen and baked directly
         into the ONE-TIME `no_grad` cached pass `L0..23`.
-      - Optimizes ONLY upper capsule layers (`L24, 26, 28, 30`) over a compact 1–2 microbatch
-        re-keying set for 5–7 steps -> ~25-35x faster than cold-start `exp15` while returning a
+      - Optimizes ONLY upper capsule layers (`L24, 26, 28, 30`) over a compact 1-2 microbatch
+        re-keying set for 5-7 steps -> ~25-35x faster than cold-start `exp15` while returning a
         single standard `NonlinearBehaviorCapsule` (`weights_only=True`).
     """
     from nonlinear_trainer import _apply_capsule_tensors, _fp8_experts_forward_grad
@@ -1201,10 +1202,11 @@ def fast_rekey_lock_qwen4(
                 eng._move_layer_trunk(ly, torch.device("cpu"))
             return grads[0], None, None, None, None, *grads[1:]
 
-    n_mb = len(mb_packs)
+    total_valid_toks = max(1, sum(int(pk["valid_tgts"].numel()) for pk in mb_packs))
     steps_run = 0
     final_ce = 0.0
-    torch.cuda.empty_cache()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     try:
         for step in range(int(max_steps)):
@@ -1240,15 +1242,16 @@ def fast_rekey_lock_qwen4(
                     c1 = min(n_val, c0 + 64)
                     sub_h = h_col_d[c0:c1].detach().requires_grad_(True)
                     lg = F.linear(sub_h.to(torch.bfloat16), lm_w_gpu).float()
-                    loss_c = F.cross_entropy(lg, pk["valid_tgts"][c0:c1], reduction="sum") / float(n_val * n_mb)
-                    ce_mb_val += float(loss_c.item()) * float(n_mb)
+                    loss_c = F.cross_entropy(lg, pk["valid_tgts"][c0:c1], reduction="sum") / float(total_valid_toks)
+                    ce_mb_val += float(loss_c.item())
                     g_hc[c0:c1] = torch.autograd.grad(loss_c, sub_h)[0]
                     del sub_h, lg, loss_c
                 del lm_w_gpu
-                torch.cuda.empty_cache()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
 
                 h_col.backward(g_hc)
-                ce_accum += ce_mb_val / float(n_mb)
+                ce_accum += ce_mb_val
                 del h, h_valid, h_col, h_col_d, g_hc
 
             if bg_gpu and w_bg > 0.0:
@@ -1270,7 +1273,8 @@ def fast_rekey_lock_qwen4(
             eng._move_layer_trunk(eng.model.layers[li], torch.device("cpu"))
         del mb_packs, bg_gpu, opt
         gc.collect()
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     cap.to_device(gpu, dtype=torch.bfloat16)
     cap.eval()

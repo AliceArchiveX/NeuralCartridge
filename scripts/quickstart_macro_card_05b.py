@@ -638,7 +638,7 @@ def main() -> None:
     args = ap.parse_args()
 
     print("=" * 88)
-    print("NEURALCARTRIDGE TIER-3 QUICKSTART — 0.5B Macro Topic-Gated Memory Cartridge Full Loop")
+    print("NEURALCARTRIDGE TIER-3 QUICKSTART: 0.5B Macro Topic-Gated Memory Cartridge Full Loop")
     print("=" * 88, flush=True)
     assert_zero_leakage()
     print("[Leakage Check] 0 overlap between all training prompts and all blind/drama prompts.", flush=True)
@@ -646,7 +646,7 @@ def main() -> None:
     dev = select_device(args.device)
     # Use BF16 on Ampere+ CUDA; use FP32 on T4 (no native BF16 -> avoids unscaled FP16 grad instability), MPS & CPU!
     dtype = torch.bfloat16 if (dev.type == "cuda" and _cuda_bf16_supported()) else torch.float32
-    tok = AutoTokenizer.from_pretrained(args.model)
+    tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=False)
     model = _load_causal_lm(args.model, dtype).to(dev)
     _tmp_ctx = None if args.cards_dir else tempfile.TemporaryDirectory(prefix="nc_macro05b_")
     OUT_CARDS_DIR = Path(args.cards_dir) if args.cards_dir else Path(_tmp_ctx.name)

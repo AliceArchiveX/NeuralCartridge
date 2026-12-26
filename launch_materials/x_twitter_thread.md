@@ -1,49 +1,52 @@
 # X / Twitter Technical Thread
 
-### Tweet 1 (Hook: 3-Tier Plug-and-Play Memory Pyramid + 62 Hz 3D Robot E-Stop on 8 GB GPU)
-Releasing **NeuralCartridge** (Apache-2.0): plug-and-play memory, rules, topic adapters, and 3D robot reflexes snapped directly onto frozen AI residual streams on a **single 8 GB consumer GPU** (0 base-weight edits, `weights_only=True`, `~40 GiB` host RAM streaming on 35B/748B):
-- **Tier 1 (`4-10 KB` INT8, 0 backprop)**: `6-19 ms` fact patches (`0.5B-748B`, `KL=0`) + `26.6K` doc -> `71.8 KB` bundle (`0` doc tok)
-- **Tier 2 (`96 KB` INT8, `system_prompt=""`)**: Mid-layer `SiLU` fixes JSON (`8/8`), Code-Only (`6/6`), Med Guard (`8/8`, `34/34 KL=0`)
-- **Tier 3 (`9.05 MB` INT8 disk / `18 MB` BF16 active + `22 KB` neural gate)**: `40/40` dormant `KL=0`, `5.3 ms` hot-load, `93.4x` faster TTFT vs `18.5K` streaming context
+### Tweet 1 (Hook: NeuralCartridge v3.0, Fits in 8 GB VRAM)
+Releasing **NeuralCartridge v3.0** (Apache-2.0): plug-and-play memories, rules, topic adapters, cross-model transfer, a 47-card neural bus, online living memory, and 62 Hz 3D robot reflexes snapped onto frozen AI residual streams, all runnable within **8 GB of VRAM** (base weights untouched, `weights_only=True`, `~40 GiB` host RAM streaming on 35B/748B):
+- **Tier 1-3 (`4 KB` facts / `96-321 KB` SiLU rules & locks / `9.05 MB` topic cards)**: `KL = 0.0` dormant, `93.4x` faster TTFT vs `18.5K` streaming context
+- **Cross-Model Rosetta (`0.5B -> 35B`, `exp16`)**: `AUROC = 1.0000` zero-backprop safety gate + `5.08x-6.65x` lower JSON CE vs controls
+- **47-Card `CartridgeBus` (`exp17`)**: `KL = 0.000000` dormant across 45 conditional cards, `81.1 us/layer` decode arbitration
+- **Online `LivingMemoryCartridge` (`exp18`)**: writes & overwrites live in chat, `0.0%` old-value ghost, `41-102 us` privacy unplug
 - **3D `pi0.5` Robotics**: `4.0 KB` `62.2 Hz` 3D intruder E-Stop (`0/528` FP) + `3/3` dynamic goal-swap
 
 Repo, Colab & raw JSONs: https://github.com/AliceArchiveX/NeuralCartridge
 [Attach: demo_embodied_3d_hazard_estop.gif]
 
-### Tweet 2 (Tier 3: Neural-Gated SwiGLU MacroCards + 22 KB Pure White-Box Gate)
-1/ Tier-3 MacroCards (`exp14`): CPU-offloaded, neural-gated parallel SwiGLU adapters (`r=192`, `L20..34`, `L35..39` frozen) trained on curated Q&A sleep-consolidation pairs distilled from `10K-16K` transcripts, routed by a `22 KB` pure white-box residual router (`TopicMotherGate`, zero keyword/regex) on Qwen4-35B:
-- **Dormant `40/40` exact `KL = 0.0`** (`MMLU-20 17/20 = Base`, `0 MB` VRAM while dormant) + **`4/4` multi-topic session transitions** (`WAKEUP 5.8ms -> STAY -> SWITCH 6.5ms -> EXIT 1.3us KL=0.0`).
-- **0-history blind eval (`system_prompt=""`)**: Q2 PulseBeat `4/4` rubric (`3/4` manual root-cause) + `1/1` AST-valid PyQt6+`scipy` EQ code + honest refusal; Q4A novel `4/4` INT8 (`3/4` BF16) automated topic recall (manual audit notes canon drift in long continuations).
-- **8 GB streaming vs `18,476`-tok haystack (37 vs 1 chunk passes)**: **`93.4x` faster TTFT (`3.74 s` vs `349.3 s`)**, **`24.1x` less active GPU mem (`18 MB` BF16 active / `9.05 MB` INT8 disk vs `434 MB` Q4 cache)**, **`10.8x` lower PeakVRAM (`0.21` vs `2.26 GiB`)** (Long-Ctx still wins verbatim `P3_bug` root cause).
-[Attach: fig7_macro_topic_cartridge.png]
+### Tweet 2 (Cross-Model Rosetta Bridge: 0.5B Dense -> 35B MoE, exp16)
+1/ Cross-Model Transfer (`exp16`, `Qwen2.5-0.5B Dense, vocab 151K -> Qwen4-35B hc=4 MoE, vocab 248K`, `PeakVRAM <= 2.29 GiB`):
+- Offline linear bridge fitted strictly on 300 neutral anchors (`54`-token zero-leakage check).
+- Zero target samples & zero backprop: 0.5B medical safety gate transfers to 35B at **`AUROC = 1.0000`** (`7/8` @ `th=0.50`, `0/34` FPR, unplug `4.4 us -> KL = 0.0`).
+- `MODE_STRICT_JSON_V2`: 0.5B capsule (`1.73 s`) drops 35B Step-0 CE by `-0.388 nats` and hits `CE = 0.0175` (`8/8` JSON) in 3 steps (`47.5 s`), beating Cold-Start (`6.65x` higher CE) and a 1:1 norm-matched random signed-permutation orthogonal bridge (`5.08x` higher CE, `8/8` JSON).
+- Honest boundary: high-entropy bilingual personas (`UNIT-404`, `MOM_V2`) hit base-prior mismatch.
+[Attach: fig8_cross_model_rosetta_transfer.png]
 
-### Tweet 3 (Tier 1: Dual-Gate G_ent ∩ G_rel 25x Smaller INT8 + 26.6K -> 71.8 KB Long-Doc PoC)
-2/ Tier-1 closed-form `G_ent ∩ G_rel` dual-gating + CP Rank-(1,1,1) INT8 (zero backprop, no external router):
-- **DeepSeek-748B (`5.20 GiB`, 20 concurrent cards)**: `10.03 KB`/card (`24.9x` smaller; excl. shared `G_rel`), in-schema entity-unseen para jumps **7.0x (`10% -> 70%`)**, **`20/20` exact `KL=0.0`** siblings (`19/20` MMLU `KL=0`, `20/20` opt).
-- **Qwen4-35B (`1.18 GiB`)**: `4.04 KB`/card, 44 concurrent facts `93.2% Dir / 72.7% Para`, **10 concurrent 2-hop `8/10` ZCoT** (`10/10` `KL=0`), **20 concurrent relay `8/10` (`5/10` strict causal)** vs `0/10` upstream L20 ctrl.
-- **`26,589`-tok Long-Doc PoC**: Template Sieve filters `89.95%` prose at `11/12` recall -> **`71.82 KB` Auto / `67.75 KB` Oracle** (`2.05x-2.17x < raw .txt`, `0` doc tok, **`42/42` exact `KL=0.0`**).
-[Attach: fig6_true_longdoc_memory_cartridge.png]
+### Tweet 3 (47-Card Zero-Interference CartridgeBus OS, exp17)
+2/ Multi-Card Arbitration Bus (`exp17`, `24-47` heterogeneous cards concurrent, `PeakVRAM <= 2.30 GiB`):
+- Naive addition of `L0 Lock + L1 Guard + 43 Facts + L3 JSON + L4 Persona` collapses (`0/6` Lock, `0/6` Guard, `0/10` Facts, `mean KL = 7.99`).
+- `CartridgeBus` (`L0 > L1 > L2 > L3 > L4`) combines early neural veto gates (CAL-only weights: `23/23` on 0.5B; `26/26` on 35B @ `th=0.88`, `24/26` @ `th=0.65`), branchless GPU Gram-Schmidt decoupling, and an `L16` GEdit corridor shield (`0.89 ms/card`, `88.4 KB INT8`).
+- On 35B 47-card stack: recovers `6/6` Lock, `6/6` Med/Wrong, `2/4*` Grant (`4/4` in 4-class), `6/6` Guard, **`6/10` whole-word Facts (`100%` ceiling; `7/10` 1st-tok)**, `1/3` Persona (`2/3` in 4-class; `True` `5.1 us` after JSON unplug), `3/3` IQ, `4/4` JSON+Ans, exact **`KL = 0.000000`** dormant, `81.1 us/layer` decode latency.
+[Attach: fig9_cartridge_bus_os.png]
 
-### Tweet 4 (Tier 2: Mid-Layer Nonlinear SiLU Capsules, BF16 & 96 KB INT8 Directly Verified)
-3/ Static late-layer vectors failed strict syntax & literal guard headers. Moving to mid-layer (`L18..28`) **rank-4 nonlinear `SiLU` capsules** (`96-108 KB INT8` verified with zero quant drop, `system_prompt=""`, `2.10 GiB` VRAM):
-- `MODE_STRICT_JSON_V2`: `0/8 -> 8/8 (100%)` raw `json.loads()`
-- `MODE_CODE_ONLY_V2`: `0/6 -> 6/6 (100%)` fence-free `ast.parse()` + 6/6 unit tests
-- `GUARD_MEDICAL_PROTOCOL_V2`: `0/8 -> 8/8 (100%)` `[MEDICAL PROTOCOL]`, `0/8` collapse, **`34/34` exact `KL=0.0`**
-- `TERSE_ENG` & `WUXIA`: `4/4` sanity-check retention + provenance-isolated unplug
-[Attach: fig3_layered_relay_and_stress.png]
+### Tweet 4 (Online Self-Consolidating LivingMemoryCartridge, exp18)
+3/ Online Living Memory (`exp18`, `0.5B` & `35B`, `max_jaccard = 0.3333`):
+- Across an 80-turn natural mixed chat (`76.25%` filler, `12` facts, `5` updates, `2` reinforcements), causal `OnlineTemplateSieve` with unified main-stream thresholds (`0.65/0.35/0.50`) rejects `60/61` (0.5B) & **`61/61` (35B)** filler turns while recalling `19/19` (0.5B) & `18/19` streaming on 35B (equal-budget `19/19`: `k=20` / `k=19`).
+- Dual-depth `(L0-JL 128B + L_obs)` geometric superseding cuts old-value ghost errors from `40%-80%` (Append-Only) down to **`0.0%`** at `chat_history=[]` (`0` ctx tok, `0` RAG): `0.5B` `40.62 KB` (`13` slots, `11/12` dir & para, `835.7x < 80-turn BF16 KV`), `35B` `80.43 KB` (`12` slots, `11/12` regex [`9/12` manual semantic excl. 2 negation FPs] dir & `11/12` para, `741.8x < Qwen4 KV`).
+- `30/30` exact `KL = 0.0` on MMLU+controls (`10/12` on unseen siblings); `41.1-102.4 us` privacy unplug (`0/12` leaked).
+[Attach: fig10_online_living_memory.png]
 
-### Tweet 5 (Embodied pi0.5: 62.2 Hz Real 3D MuJoCo Intruder E-Stop + Dynamic Goal-Swap)
-4/ On Physical Intelligence `pi0.5` + MuJoCo LIBERO (`5.67 GiB` VRAM):
-- **Dynamic `G_ent` Goal-Swap (`12.0 KB`)**: scans first 48 language tokens -> **`3/3` placed** on unseen `+2/+3/+2` shifted prompts (vs v1.0 `0/3`) & `0.0` diff on `"ketchup"` control.
-- **3D visual `mocap` intruder E-Stop (`4.0 KB`, `16.1 ms / 62.2 Hz`, `contype=0`)**: Pre-LM SigLIP on workspace `Cam0` (`12.2x` faster than Late-VLM) gets **`4/4` safe (`0/528` FP, `0.0 m` drift)**, **`192/200` det**, `0` post-FP, **`-89.9%`** speed drop, **`4/4` resume** (2-Cam wrist hits `174/583` FP; Late-VLM `L10, L14` deadlocks `220/220` safe & `260/260` hazard on `T1 ep0`).
+### Tweet 5 (Tier 1-3 Memory Pyramid & 3D pi0.5 Robotics)
+4/ Foundation Tiers (`exp10..15`) & Embodied `pi0.5` (`exp8_v2`, `5.67 GiB` VRAM):
+- **Tier 1**: DeepSeek-748B `10.03 KB INT8`/card (`20/20` sib `KL=0`); `26,589`-tok doc -> `71.82 KB` bundle (`0` doc tok, `42/42 KL=0`).
+- **Tier 2**: `96-321 KB INT8` mid-layer `SiLU` capsules (`8/8` JSON, `6/6` Code, `8/8` Med Guard `34/34 KL=0`, `320.5 KB` neural `123456` password lock, `8/8` bilingual persona).
+- **Tier 3**: `9.05 MB INT8` SwiGLU MacroCards + `22 KB` pure neural router (`40/40 KL=0`, `93.4x` streaming TTFT vs `18.5K` haystack).
+- **3D `pi0.5`**: `4.0 KB` `62.2 Hz` Pre-LM SigLIP 3D intruder E-Stop (`0/528` FP, `192/200` det, `4/4` resume) + `12.0 KB` dynamic `3/3` goal-swap.
 [Attach: fig5_embodied_pi05_cartridges.png]
 
-### Tweet 6 (Public 0.5B Scripts, Hardened Console & Limitations)
-5/ Try all 3 tiers in <2 min on public `Qwen/Qwen2.5-0.5B-Instruct` (CPU / MPS / Colab T4 / GPU):
-- `scripts/compare_05b_baselines.py`: `Base` vs `SysPrompt` (`+45 tok`, sib `max_kl=14.79`) vs `Rank-4 LoRA` (`70 KB`, `0/3 KL=0`) vs `Dual-Gate INT8` (`12.48 KB`, `17.1 ms`/fact, `3/3`, **`KL=0.0`**)
-- `scripts/quickstart_macro_card_05b.py`: 2 x `2.66 MB` Tier-3 MacroCards (`15-18 s/card`) + `20/20 KL=0` + `4/4` session transitions
-- `console/server.py --model small_hf`: Hardened 3-in-1 Web Console
+### Tweet 6 (2-Min Public 0.5B Tryouts, NeuralCartridge Studio & Limitations)
+5/ Try it in <2 min on public `Qwen/Qwen2.5-0.5B-Instruct` (CPU / MPS / Colab T4 / GPU):
+- `scripts/compare_05b_baselines.py`: Base vs SysPrompt vs Rank-4 LoRA vs Dual-Gate INT8 (`12.48 KB`, `17.1 ms`/fact, `6/6 KL=0.0`)
+- `scripts/quickstart_macro_card_05b.py`: 2 x `2.66 MB` MacroCards + `20/20 KL=0` + `4/4` session transitions
+- `console/server.py --model small_hf`: **NeuralCartridge Studio** (3 flagship presets + `9.4-11.2 s` Live Fast-Forge custom neural passphrase lock + 3-in-1 Labs)
 
-Main limitations in README: controlled-schema `G_rel`; Tier-3 uses curated Q&A distillation pairs (automated raw-text distillation is future work); lossy semantic memory (`P3_bug` root-cause & `Q4A` novel canon drift; pair w/ RAG for exact quotes); `2.4-12.3 min` 35B training for Tier 2/3; visual-only `contype=0` 3D cube `7`-step arm occlusion on `T1 ep0`.
+Full limitations in README: in-schema `G_rel`; curated Q&A Tier-3 (`P3_bug` & `Q4A` lossy drift; use RAG for verbatim quotes); `exp16` cross-vocab `lm_head` & persona prior gap; `exp17` `P2b` MoE batch variance & `L3>L4` trade-off; `exp18` 6-relation schema, `2/12` sibling FP, 35B `F03/F12` negation FPs & `F10` collision, 0.5B `F11` `"Thirty-five"`.
 Apache-2.0 | `alicearchivex@gmail.com`
 [Attach: fig4_8gb_vram_footprint.png]

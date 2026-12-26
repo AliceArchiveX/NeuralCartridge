@@ -5,5 +5,8 @@ __pycache__/
 *.bin
 .venv*/
 cache/
+capsules/
+runs/
+models/
 .DS_Store
 Thumbs.db

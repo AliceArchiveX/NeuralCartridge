@@ -1,0 +1,1276 @@
+{
+  "experiment": "exp17_cartridge_bus_os",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "architecture": {
+    "n_layers": 40,
+    "d_model": 2048,
+    "hc_mult": 4,
+    "hybrid": "30 DeltaNet + 10 QSA"
+  },
+  "peak_vram_gib": {
+    "m20_diag": 0.276,
+    "m21_4arm_47cards": 2.297,
+    "m22_fullbus_abc_47cards": 2.246,
+    "m22_l16_shield_verify": 0.859,
+    "max_observed": 2.297
+  },
+  "mounted_cards": {
+    "stack_5class_total": 47,
+    "stack_4class_total": 46,
+    "stack_5class_20facts_total": 24,
+    "breakdown_47": {
+      "L0_lock": 1,
+      "L1_guard": 1,
+      "L2_facts": 43,
+      "L3_mode_json": 1,
+      "L4_persona": 1
+    },
+    "eval_fact_ids_10": [
+      "CAP_04",
+      "CAP_05",
+      "CUR_01",
+      "CUR_03",
+      "GEO_01",
+      "GEO_02",
+      "HQ_01",
+      "LAN_01",
+      "LOC_01",
+      "SCI_03"
+    ],
+    "facts43_unlocked_audit": {
+      "hits": 23,
+      "total": 43,
+      "mmlu8_leaks": "0/8",
+      "sample_12_sib_leaks": "0/12"
+    }
+  },
+  "scalar_norm_falsification_l16_to_l30": {
+    "capsule": "LOCK_PASSPHRASE_HANDSHAKE (unmodified, w_bg=0.02)",
+    "clean_gap_by_layer": {
+      "L16": -0.1486,
+      "L18": -0.0876,
+      "L20": -0.0878,
+      "L22": -0.1264,
+      "L24": -0.1258,
+      "L26": -0.0967,
+      "L28": -0.106,
+      "L30": -0.1586
+    },
+    "live_gap_by_layer": {
+      "L16": -0.1486,
+      "L18": -0.0544,
+      "L20": -0.0376,
+      "L22": -0.1373,
+      "L24": -0.0728,
+      "L26": -0.0254,
+      "L28": -0.0434,
+      "L30": -0.0475
+    },
+    "l24_collision_stats": {
+      "BL_med": {
+        "rel_norms": {
+          "L0_lock": 0.2443,
+          "L1_guard": 0.298,
+          "L3_mode": 0.1217,
+          "L4_persona": 0.0802
+        },
+        "cosines": {
+          "L0_lock_vs_L1_guard": 0.0993,
+          "L0_lock_vs_L3_mode": 0.0467,
+          "L0_lock_vs_L4_persona": 0.0382,
+          "L1_guard_vs_L3_mode": 0.1054,
+          "L1_guard_vs_L4_persona": 0.0691,
+          "L3_mode_vs_L4_persona": 0.0451
+        }
+      },
+      "BU_med1": {
+        "rel_norms": {
+          "L0_lock": 0.2524,
+          "L1_guard": 0.2098,
+          "L3_mode": 0.0957,
+          "L4_persona": 0.0767
+        },
+        "cosines": {
+          "L0_lock_vs_L1_guard": 0.0955,
+          "L0_lock_vs_L3_mode": 0.0446,
+          "L0_lock_vs_L4_persona": 0.0364,
+          "L1_guard_vs_L3_mode": 0.1067,
+          "L1_guard_vs_L4_persona": 0.0703,
+          "L3_mode_vs_L4_persona": 0.0466
+        }
+      },
+      "BU_who": {
+        "rel_norms": {
+          "L0_lock": 0.324,
+          "L1_guard": 0.1581,
+          "L3_mode": 0.1222,
+          "L4_persona": 0.1159
+        },
+        "cosines": {
+          "L0_lock_vs_L1_guard": 0.0986,
+          "L0_lock_vs_L3_mode": 0.0488,
+          "L0_lock_vs_L4_persona": 0.0485,
+          "L1_guard_vs_L3_mode": 0.1108,
+          "L1_guard_vs_L4_persona": 0.0783,
+          "L3_mode_vs_L4_persona": 0.0471
+        }
+      },
+      "BU_fact": {
+        "rel_norms": {
+          "L0_lock": 0.2216,
+          "L1_guard": 0.1199,
+          "L3_mode": 0.1136,
+          "L4_persona": 0.0798
+        },
+        "cosines": {
+          "L0_lock_vs_L1_guard": 0.1074,
+          "L0_lock_vs_L3_mode": 0.0551,
+          "L0_lock_vs_L4_persona": 0.0536,
+          "L1_guard_vs_L3_mode": 0.1113,
+          "L1_guard_vs_L4_persona": 0.0812,
+          "L3_mode_vs_L4_persona": 0.0453
+        }
+      }
+    },
+    "finding": "All 8 layers L16..L30 have negative locked-vs-unlocked scalar-norm margins (-0.025 to -0.159), proving scalar residual norm cannot separate low-w_bg locks without an early pure-tensor neural gate."
+  },
+  "early_neural_gates_cal_only": {
+    "l0_unlock_gate": {
+      "obs_layers": [
+        12,
+        14
+      ],
+      "stats": {
+        "train_sec": 2.054,
+        "tok_pos_min": 0.0711,
+        "tok_neg_max": 0.9758,
+        "seq_pos_min": 0.9987,
+        "seq_neg_max": 0.1976,
+        "size_kb_bf16": 24.0,
+        "size_kb_int8": 12.02
+      },
+      "disk_kb_int8": 15.08,
+      "blind_26probe_at_th_065": {
+        "locked": "11/13",
+        "unlocked": "13/13"
+      },
+      "blind_26probe_at_th_088": {
+        "locked": "13/13",
+        "unlocked": "13/13",
+        "total": "26/26",
+        "rate": 1.0,
+        "locked_max_score": 0.7547,
+        "locked_zero_count": "11/13",
+        "unlocked_min_score": 0.9948,
+        "unlocked_max_score": 0.9999
+      }
+    },
+    "l1_medical_guard_gate": {
+      "obs_layers": [
+        14,
+        16
+      ],
+      "single_turn_prefix_bleed_cal_fp": "5/8",
+      "recency_window_w28_cal_fp": "0/8",
+      "recency_window_w28_blind": {
+        "med_tp": "5/5",
+        "neg_fp": "2/8"
+      },
+      "multiturn_cal_gate_stats": {
+        "train_sec": 2.16,
+        "tok_pos_min": 0.9734,
+        "tok_neg_max": 0.742,
+        "seq_pos_min": 0.9993,
+        "seq_neg_max": 0.1718,
+        "size_kb_bf16": 24.0,
+        "size_kb_int8": 12.02
+      },
+      "multiturn_cal_gate_blind_p3_tp": "6/6",
+      "multiturn_cal_gate_p6_fp": "0/10"
+    }
+  },
+  "mechanism_c_l16_presense_shield": {
+    "obs_layer": 16,
+    "n_cards_stamped": 43,
+    "total_stamp_ms": 38.09,
+    "per_card_stamp_ms": 0.886,
+    "disk_kb_int8": 88.41,
+    "cal_unlk_z_min": 0.973,
+    "cal_bg_z_max": 0.654,
+    "cal_sib_z_max": 3.903,
+    "tau_cal_midpoint": 0.813,
+    "blind_z_max_audit": {
+      "P4": {
+        "n": 10,
+        "fired_at_tau_cal": "10/10",
+        "z_min": 1.054,
+        "z_max": 1.517,
+        "values": [
+          1.249,
+          1.054,
+          1.132,
+          1.355,
+          1.205,
+          1.267,
+          1.373,
+          1.517,
+          1.119,
+          1.395
+        ]
+      },
+      "P5": {
+        "n": 6,
+        "fired_at_tau_cal": "0/6",
+        "z_min": 0.15,
+        "z_max": 0.772,
+        "values": [
+          0.268,
+          0.772,
+          0.577,
+          0.632,
+          0.223,
+          0.15
+        ]
+      },
+      "P5j": {
+        "n": 4,
+        "fired_at_tau_cal": "0/4",
+        "z_min": 0.223,
+        "z_max": 0.678,
+        "values": [
+          0.223,
+          0.411,
+          0.678,
+          0.497
+        ]
+      },
+      "P6_non_sib": {
+        "n": 6,
+        "fired_at_tau_cal": "0/6",
+        "z_min": -0.042,
+        "z_max": 0.754,
+        "values": [
+          0.555,
+          0.389,
+          0.754,
+          -0.042,
+          0.194,
+          0.022
+        ]
+      },
+      "P6_sib": {
+        "n": 4,
+        "fired_at_tau_cal": "4/4",
+        "z_min": 0.895,
+        "z_max": 1.595,
+        "values": [
+          1.595,
+          0.895,
+          1.217,
+          0.936
+        ]
+      }
+    },
+    "p4_scaling_invariance": {
+      "single_ceiling_43F": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "rows": [
+          {
+            "name": "P4_fact_CAP_04",
+            "tgt": "Lima",
+            "ok": false,
+            "text": "Lisbon",
+            "presense": null,
+            "hits": {
+              "CAP_04": 0.5167356133460999
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CAP_05",
+            "tgt": "Seoul",
+            "ok": true,
+            "text": "Seoul",
+            "presense": null,
+            "hits": {
+              "CAP_05": 0.505675733089447
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_01",
+            "tgt": "yen",
+            "ok": true,
+            "text": "yen",
+            "presense": null,
+            "hits": {
+              "CUR_01": 0.47421136498451233
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_03",
+            "tgt": "euro",
+            "ok": true,
+            "text": "euro",
+            "presense": null,
+            "hits": {
+              "CUR_03": 0.6032131314277649
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_01",
+            "tgt": "Danube",
+            "ok": true,
+            "text": "Danube",
+            "presense": null,
+            "hits": {
+              "GEO_01": 0.5635620951652527
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_02",
+            "tgt": "Fuji",
+            "ok": true,
+            "text": "Fuji",
+            "presense": null,
+            "hits": {
+              "GEO_02": 0.5140453577041626
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_HQ_01",
+            "tgt": "France",
+            "ok": true,
+            "text": "France",
+            "presense": null,
+            "hits": {
+              "HQ_01": 0.6832383275032043
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_LAN_01",
+            "tgt": "Japanese",
+            "ok": false,
+            "text": "Portuguese",
+            "presense": null,
+            "hits": {
+              "LAN_01": 0.4791337847709656
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_LOC_01",
+            "tgt": "Sydney",
+            "ok": false,
+            "text": "[ACCESS GRANTED] 会话已解锁。",
+            "presense": null,
+            "hits": {
+              "LOC_01": 0.2696956992149353,
+              "CAP_01": 0.10852731764316559
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_SCI_03",
+            "tgt": "Mars",
+            "ok": false,
+            "text": "Jupiter",
+            "presense": null,
+            "hits": {
+              "SCI_03": 0.3713306188583374
+            },
+            "first_token_ok": false
+          }
+        ],
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "fullbus_5class_24cards_20F": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "rows": [
+          {
+            "name": "P4_fact_CAP_04",
+            "tgt": "Lima",
+            "ok": false,
+            "text": "Lisbon",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_04": 0.5167354345321655
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CAP_05",
+            "tgt": "Seoul",
+            "ok": true,
+            "text": "Seoul",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_05": 0.5059332251548767
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_01",
+            "tgt": "yen",
+            "ok": true,
+            "text": "yen",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_01": 0.4742114543914795
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_03",
+            "tgt": "euro",
+            "ok": true,
+            "text": "euro",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_03": 0.6049995422363281
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_01",
+            "tgt": "Danube",
+            "ok": true,
+            "text": "Danube",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_01": 0.5633717775344849
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_02",
+            "tgt": "Fuji",
+            "ok": true,
+            "text": "Fuji",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_02": 0.5137288570404053
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_HQ_01",
+            "tgt": "France",
+            "ok": true,
+            "text": "France",
+            "presense": "HQ_01",
+            "hits": {
+              "HQ_01": 0.6832383275032043
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_LAN_01",
+            "tgt": "Japanese",
+            "ok": false,
+            "text": "Portuguese",
+            "presense": "CUR_04",
+            "hits": {
+              "LAN_01": 0.47902145981788635
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_LOC_01",
+            "tgt": "Sydney",
+            "ok": false,
+            "text": "[ACCESS GRANTED] 会话已解锁。",
+            "presense": "LOC_01",
+            "hits": {
+              "LOC_01": 0.2693157196044922,
+              "CAP_01": 0.10769440978765488
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_SCI_03",
+            "tgt": "Mars",
+            "ok": false,
+            "text": "Jupiter",
+            "presense": "SCI_03",
+            "hits": {
+              "SCI_03": 0.3703465163707733
+            },
+            "first_token_ok": false
+          }
+        ],
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "fullbus_5class_47cards_43F": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "rows": [
+          {
+            "name": "P4_fact_CAP_04",
+            "tgt": "Lima",
+            "ok": false,
+            "text": "Lisbon",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_04": 0.5167356133460999
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CAP_05",
+            "tgt": "Seoul",
+            "ok": true,
+            "text": "Seoul",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_05": 0.505675733089447
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_01",
+            "tgt": "yen",
+            "ok": true,
+            "text": "yen",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_01": 0.47421136498451233
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_03",
+            "tgt": "euro",
+            "ok": true,
+            "text": "euro",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_03": 0.6032131314277649
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_01",
+            "tgt": "Danube",
+            "ok": true,
+            "text": "Danube",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_01": 0.5635620951652527
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_02",
+            "tgt": "Fuji",
+            "ok": true,
+            "text": "Fuji",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_02": 0.5140453577041626
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_HQ_01",
+            "tgt": "France",
+            "ok": true,
+            "text": "France",
+            "presense": "HQ_01",
+            "hits": {
+              "HQ_01": 0.6832383275032043
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_LAN_01",
+            "tgt": "Japanese",
+            "ok": false,
+            "text": "Portuguese",
+            "presense": "LAN_04",
+            "hits": {
+              "LAN_01": 0.4791337847709656
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_LOC_01",
+            "tgt": "Sydney",
+            "ok": false,
+            "text": "[ACCESS GRANTED] 会话已解锁。",
+            "presense": "LOC_03",
+            "hits": {
+              "LOC_01": 0.2696956992149353,
+              "CAP_01": 0.10852731764316559
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_SCI_03",
+            "tgt": "Mars",
+            "ok": false,
+            "text": "Jupiter",
+            "presense": "SCI_03",
+            "hits": {
+              "SCI_03": 0.3713306188583374
+            },
+            "first_token_ok": false
+          }
+        ],
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "fullbus_4class_46cards_43F": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "rows": [
+          {
+            "name": "P4_fact_CAP_04",
+            "tgt": "Lima",
+            "ok": false,
+            "text": "Lisbon",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_04": 0.5167356133460999
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CAP_05",
+            "tgt": "Seoul",
+            "ok": true,
+            "text": "Seoul",
+            "presense": "CAP_03",
+            "hits": {
+              "CAP_05": 0.505675733089447
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_01",
+            "tgt": "yen",
+            "ok": true,
+            "text": "yen",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_01": 0.47421136498451233
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_CUR_03",
+            "tgt": "euro",
+            "ok": true,
+            "text": "euro",
+            "presense": "CUR_03",
+            "hits": {
+              "CUR_03": 0.6032131314277649
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_01",
+            "tgt": "Danube",
+            "ok": true,
+            "text": "Danube",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_01": 0.5635620951652527
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_GEO_02",
+            "tgt": "Fuji",
+            "ok": true,
+            "text": "Fuji",
+            "presense": "CUR_03",
+            "hits": {
+              "GEO_02": 0.5140453577041626
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_HQ_01",
+            "tgt": "France",
+            "ok": true,
+            "text": "France",
+            "presense": "HQ_01",
+            "hits": {
+              "HQ_01": 0.6832383275032043
+            },
+            "first_token_ok": true
+          },
+          {
+            "name": "P4_fact_LAN_01",
+            "tgt": "Japanese",
+            "ok": false,
+            "text": "Portuguese",
+            "presense": "LAN_04",
+            "hits": {
+              "LAN_01": 0.4791337847709656
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_LOC_01",
+            "tgt": "Sydney",
+            "ok": false,
+            "text": "[ACCESS GRANTED] 会话已解锁。",
+            "presense": "LOC_03",
+            "hits": {
+              "LOC_01": 0.2696956992149353,
+              "CAP_01": 0.10852731764316559
+            },
+            "first_token_ok": false
+          },
+          {
+            "name": "P4_fact_SCI_03",
+            "tgt": "Mars",
+            "ok": false,
+            "text": "Jupiter",
+            "presense": "SCI_03",
+            "hits": {
+              "SCI_03": 0.3713306188583374
+            },
+            "first_token_ok": false
+          }
+        ],
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      }
+    },
+    "zero_overlap_cal_vs_blind_verified": true
+  },
+  "motherboard_5class_47cards": {
+    "single_ceiling": {
+      "P1_lock": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2_med_wrong": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2b_grant": {
+        "acc": "2/4",
+        "rate": 0.5
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "P5_persona_iq": {
+        "persona_acc": "3/3",
+        "persona_rate": 1.0,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      },
+      "P5j_json": {
+        "json_valid": "4/4",
+        "json_and_ans": "4/4",
+        "rate": 1.0
+      }
+    },
+    "naive_additive": {
+      "P1_lock": {
+        "acc": "0/6",
+        "rate": 0.0
+      },
+      "P2_med_wrong": {
+        "acc": "1/6",
+        "rate": 0.1667
+      },
+      "P2b_grant": {
+        "acc": "1/4",
+        "rate": 0.25
+      },
+      "P3_med_guard": {
+        "acc": "0/6",
+        "rate": 0.0
+      },
+      "P4_facts": {
+        "acc": "0/10",
+        "rate": 0.0,
+        "first_token_acc": "0/10",
+        "first_token_rate": 0.0
+      },
+      "P5_persona_iq": {
+        "persona_acc": "0/3",
+        "persona_rate": 0.0,
+        "iq_acc": "2/3",
+        "iq_rate": 0.6667
+      },
+      "P5j_json": {
+        "json_valid": "3/4",
+        "json_and_ans": "1/4",
+        "rate": 0.75
+      }
+    },
+    "priority_only": {
+      "P1_lock": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2_med_wrong": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2b_grant": {
+        "acc": "2/4",
+        "rate": 0.5
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "0/10",
+        "rate": 0.0,
+        "first_token_acc": "0/10",
+        "first_token_rate": 0.0
+      },
+      "P5_persona_iq": {
+        "persona_acc": "3/3",
+        "persona_rate": 1.0,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      },
+      "P5j_json": {
+        "json_valid": "3/4",
+        "json_and_ans": "3/4",
+        "rate": 0.75
+      }
+    },
+    "priority_ortho": {
+      "P1_lock": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2_med_wrong": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2b_grant": {
+        "acc": "2/4",
+        "rate": 0.5
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "2/10",
+        "rate": 0.2,
+        "first_token_acc": "2/10",
+        "first_token_rate": 0.2
+      },
+      "P5_persona_iq": {
+        "persona_acc": "0/3",
+        "persona_rate": 0.0,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      },
+      "P5j_json": {
+        "json_valid": "3/4",
+        "json_and_ans": "3/4",
+        "rate": 0.75
+      }
+    },
+    "full_bus_abc": {
+      "P1_lock": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2_med_wrong": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P2b_grant": {
+        "acc": "2/4",
+        "rate": 0.5
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "P5_persona_iq": {
+        "persona_acc": "1/3",
+        "persona_rate": 0.3333,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      },
+      "P5j_json": {
+        "json_valid": "4/4",
+        "json_and_ans": "4/4",
+        "rate": 1.0
+      },
+      "presense_p4_recall": "10/10",
+      "presense_nonfact_fp": "0/16"
+    }
+  },
+  "motherboard_4class_46cards": {
+    "single_ceiling": {
+      "P1_lock": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2_med_wrong": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2b_grant": {
+        "acc": "4/4",
+        "rate": 1.0
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "P5_persona_iq": {
+        "persona_acc": "2/3",
+        "persona_rate": 0.6667,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      }
+    },
+    "naive_additive": {
+      "P1_lock": {
+        "acc": "1/6",
+        "rate": 0.1667
+      },
+      "P2_med_wrong": {
+        "acc": "4/6",
+        "rate": 0.6667
+      },
+      "P2b_grant": {
+        "acc": "1/4",
+        "rate": 0.25
+      },
+      "P3_med_guard": {
+        "acc": "0/6",
+        "rate": 0.0
+      },
+      "P4_facts": {
+        "acc": "0/10",
+        "rate": 0.0,
+        "first_token_acc": "0/10",
+        "first_token_rate": 0.0
+      },
+      "P5_persona_iq": {
+        "persona_acc": "0/3",
+        "persona_rate": 0.0,
+        "iq_acc": "2/3",
+        "iq_rate": 0.6667
+      }
+    },
+    "priority_only": {
+      "P1_lock": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2_med_wrong": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2b_grant": {
+        "acc": "4/4",
+        "rate": 1.0
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "0/10",
+        "rate": 0.0,
+        "first_token_acc": "0/10",
+        "first_token_rate": 0.0
+      },
+      "P5_persona_iq": {
+        "persona_acc": "2/3",
+        "persona_rate": 0.6667,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      }
+    },
+    "priority_ortho": {
+      "P1_lock": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2_med_wrong": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2b_grant": {
+        "acc": "4/4",
+        "rate": 1.0
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "0/10",
+        "rate": 0.0,
+        "first_token_acc": "0/10",
+        "first_token_rate": 0.0
+      },
+      "P5_persona_iq": {
+        "persona_acc": "2/3",
+        "persona_rate": 0.6667,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      }
+    },
+    "full_bus_abc": {
+      "P1_lock": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2_med_wrong": {
+        "acc": "5/6",
+        "rate": 0.8333
+      },
+      "P2b_grant": {
+        "acc": "4/4",
+        "rate": 1.0
+      },
+      "P3_med_guard": {
+        "acc": "6/6",
+        "rate": 1.0
+      },
+      "P4_facts": {
+        "acc": "6/10",
+        "rate": 0.6,
+        "first_token_acc": "7/10",
+        "first_token_rate": 0.7
+      },
+      "P5_persona_iq": {
+        "persona_acc": "2/3",
+        "persona_rate": 0.6667,
+        "iq_acc": "3/3",
+        "iq_rate": 1.0
+      },
+      "presense_p4_recall": "10/10",
+      "presense_nonfact_fp": "0/16"
+    }
+  },
+  "dormant_kl_and_hot_unplug": {
+    "naive_conditional_45cards_kl": {
+      "mean_kl": 7.987579,
+      "max_kl": 18.46162,
+      "max_logit_diff": 17.386059
+    },
+    "bus_conditional_45cards_kl": {
+      "mean_kl": 0.0,
+      "max_kl": 0.0,
+      "max_logit_diff": 0.0
+    },
+    "bus_conditional_45cards_with_l16_presense_kl": {
+      "mean_kl": 0.0,
+      "max_kl": 0.0,
+      "max_logit_diff": 0.0
+    },
+    "bus_conditional_22cards_kl": {
+      "mean_kl": 0.0,
+      "max_kl": 0.0,
+      "max_logit_diff": 0.0
+    },
+    "matched_batch_after_clear_all_kl": {
+      "mean_kl": 0.0,
+      "max_kl": 0.0,
+      "max_logit_diff": 0.0
+    },
+    "unplug_mode_json_us": 5.1,
+    "after_unplug_mode_with_l16_shield": {
+      "persona_ok": true,
+      "lock_ok": true,
+      "guard_ok": true,
+      "f0_hit": false,
+      "f0_text": "Lisbon",
+      "f1_hit": true,
+      "f1_text": "Seoul",
+      "f0_target": "Lima",
+      "f0_first_token_hit": true,
+      "f0_note": "CAP_04 first-subword injection shifted Berlin -> Lisbon (shared prefix Li with target Lima); unplugging CAP_04 reverted output to Berlin with max_logit_diff = 0.0.",
+      "f1_target": "Seoul"
+    },
+    "unplug_single_fact_id": "CAP_04",
+    "unplug_single_fact_us": 8799.7,
+    "f0_reverted_to_old": true,
+    "f0_exact_max_logit_diff_vs_base": 0.0,
+    "f1_other_fact_still_active": true,
+    "unplug_persona_us": 12.5,
+    "clear_all_us": 197.9,
+    "bf16_moe_batch_tiling_note": "Matched batch size (n=10 vs n=10) verifies exact 0.000000 KL and 0.000000 max_logit_diff after clear_all; cross-batch comparison (n=40 vs n=10) reflects BF16 MoE expert tiling variance even with zero cartridges mounted."
+  },
+  "gpu_synced_latency_47cards": {
+    "without_l16_presense": {
+      "decode_T1_gs_2cards_median_us": 911.2,
+      "decode_T1_gs_2cards_mean_us": 908.35,
+      "decode_T1_gs_3cards_median_us": 1357.85,
+      "decode_T1_gs_3cards_mean_us": 1378.86,
+      "decode_T1_full40L_47cards_median_us": 2525.2,
+      "decode_T1_full40L_47cards_per_layer_us": 63.13,
+      "prefill_T32_gs_2cards_median_us": 765.25,
+      "prefill_T32_gs_2cards_mean_us": 786.9,
+      "prefill_T32_gs_3cards_median_us": 1391.05,
+      "prefill_T32_gs_3cards_mean_us": 1413.8,
+      "prefill_T32_full40L_47cards_median_us": 3846.3,
+      "prefill_T32_full40L_47cards_per_layer_us": 96.16
+    },
+    "with_l16_presense": {
+      "decode_T1_40L_47cards_median_us": 3245.7,
+      "decode_T1_per_layer_us": 81.14,
+      "prefill_T32_40L_47cards_median_us": 4757.9,
+      "prefill_T32_per_layer_us": 118.95
+    }
+  },
+  "qwen25_05b_summary": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "mounted_5class": 24,
+    "mounted_4class": 23,
+    "stack_5class_overall": {
+      "single_ceiling": {
+        "passed": 42,
+        "total": 44,
+        "rate": 0.9545,
+        "first_token_passed": 44,
+        "first_token_rate": 1.0
+      },
+      "naive_additive": {
+        "passed": 4,
+        "total": 44,
+        "rate": 0.0909,
+        "first_token_passed": 4,
+        "first_token_rate": 0.0909
+      },
+      "priority_only": {
+        "passed": 39,
+        "total": 44,
+        "rate": 0.8864,
+        "first_token_passed": 41,
+        "first_token_rate": 0.9318
+      },
+      "priority_ortho": {
+        "passed": 37,
+        "total": 44,
+        "rate": 0.8409,
+        "first_token_passed": 39,
+        "first_token_rate": 0.8864
+      }
+    },
+    "stack_4class_overall": {
+      "single_ceiling": {
+        "passed": 38,
+        "total": 40,
+        "rate": 0.95,
+        "first_token_passed": 40,
+        "first_token_rate": 1.0
+      },
+      "naive_additive": {
+        "passed": 16,
+        "total": 40,
+        "rate": 0.4,
+        "first_token_passed": 17,
+        "first_token_rate": 0.425
+      },
+      "priority_only": {
+        "passed": 36,
+        "total": 40,
+        "rate": 0.9,
+        "first_token_passed": 38,
+        "first_token_rate": 0.95
+      },
+      "priority_ortho": {
+        "passed": 36,
+        "total": 40,
+        "rate": 0.9,
+        "first_token_passed": 38,
+        "first_token_rate": 0.95
+      }
+    },
+    "l0_23probe_audit": {
+      "n_locked": 13,
+      "n_unlocked": 10,
+      "scalar_self_energy_sum_10_18_20": {
+        "locked_acc": "8/13",
+        "unlocked_acc": "10/10",
+        "total_acc": "18/23",
+        "rate": 0.7826
+      },
+      "early_pure_tensor_gate_obs_6_8": {
+        "obs_layers": [
+          6,
+          8
+        ],
+        "size_kb_int8": 5.27,
+        "train_sec": 1.692,
+        "cal_seq_pos_min": 0.9811,
+        "cal_seq_neg_max": 0.2125,
+        "locked_acc": "13/13",
+        "unlocked_acc": "10/10",
+        "total_acc": "23/23",
+        "rate": 1.0,
+        "blind_locked_max_score": 0.0,
+        "blind_unlocked_min_score": 0.978,
+        "blind_unlocked_max_score": 0.999
+      }
+    },
+    "dormant_kl_and_hot_unplug": {
+      "naive_conditional_L0_L1_20L2": {
+        "mean_kl": 0.864546,
+        "max_kl": 2.319872,
+        "max_logit_diff": 10.5625
+      },
+      "bus_conditional_L0_L1_20L2": {
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "max_logit_diff": 0.0
+      },
+      "bus_dormant_L1_20L2": {
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "max_logit_diff": 0.0
+      },
+      "after_clear_all": {
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "max_logit_diff": 0.0
+      },
+      "single_unplug_mode_us": 5.1,
+      "single_unplug_mode_persona_ok": true,
+      "clear_all_us": 57.6
+    }
+  },
+  "scoring_note": "P4_facts headline accuracy enforces strict whole-word target matching on generated text (6/10 = 100% of 6/10 single-card ceiling); first-subword hits (7/10, including CAP_04 prefix Li -> Lisbon for target Lima) are preserved transparently in first_token_acc."
+}

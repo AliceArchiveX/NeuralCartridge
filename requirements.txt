@@ -12,6 +12,6 @@ Pillow>=10.0.0
 # Public quickstart (`quickstart_small_model.py` & `console/server.py --model small_hf`) works on transformers>=4.45.0,<6.0.0.
 # Full large-model & embodied research scripts require model-specific isolated venvs:
 # - DeepSeek-V4.1-Flash-1214 & Qwen3.8-27B-FP8: transformers>=5.17.0, huggingface-hub>=1.33.0
-# - Qwen4-35B-A3B-FP8: transformers>=5.27.1, huggingface-hub>=2.8.0
+# - Qwen4-35B-A3B-FP8: transformers>=5.27.1, huggingface-hub>=2.8.0, tiktoken
 # - pi0.5 VLA / MuJoCo LIBERO (`embodied/`): transformers==4.57.x, lerobot, mujoco>=3.3, libero
 transformers>=4.45.0,<6.0.0
